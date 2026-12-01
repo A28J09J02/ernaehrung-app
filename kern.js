@@ -99,7 +99,7 @@ const EK=(()=>{
  /* Ausgleich (Cheat Day): Was an einem abgeschlossenen Tag über dem (angepassten) Ziel liegt, wird auf die
     in kleinen Schritten auf die Folgetage verteilt (Richtwert: Überschuss ÷ 14 Tage, mindestens 3 Tage) und senkt dort das Ziel. Tage mit mehr
     Training (Plan: Lauf-km, Gym) tragen mehr. Pro Tag höchstens 20 % des Ziels bzw. 250 kcal; reicht das nicht, wird auf bis zu 21 Tage
-    verlängert, der Rest verfällt. Zurückgezahltes wird dem jüngsten Cheat Day zuerst gutgeschrieben (c.credit/c.open).
+    verlängert, der Rest verfällt. Zurückgezahltes wird dem ÄLTESTEN Cheat Day zuerst gutgeschrieben (c.credit/c.open).
     Liegt ein Ausgleichstag selbst wieder drüber, wird dessen Überschuss ebenso weiterverteilt – es geht nichts verloren.
     Liegt ein Tag UNTER seinem angepassten Ziel, senkt das den noch offenen Ausgleich der Folgetage (siehe saving()); was darüber
     hinausgeht, ist Bonus und wird nicht übertragen. opt.live=true: der laufende Tag wird schon als Einsparung mitgerechnet (Vorschau).
@@ -164,15 +164,15 @@ const EK=(()=>{
    const done=c.carriers.filter(([d])=>d<today),logged=done.filter(([d])=>L[idx[d]]&&L[idx[d]].has);
    c.state=c.left>0?"part":done.length<c.carriers.length?"run":logged.length===done.length?"full":"part";
    c.until=c.carriers.length?c.carriers[c.carriers.length-1][0]:k}
-  /* Gutschrift: Alles, was schon zurückgezahlt ist (Einsparungen + eingehaltene Ausgleichstage), geht zuerst an den JÜNGSTEN Cheat Day,
-     dann an den davor – so wird der letzte rote Tag als Erster wieder grün, und zwar nach und nach (c.credit, c.open = noch offen).
+  /* Gutschrift: Alles, was schon zurückgezahlt ist (Einsparungen + eingehaltene Ausgleichstage), geht zuerst an den ÄLTESTEN Cheat Day,
+     dann an den danach – so wird der am weitesten zurückliegende rote Tag als Erster wieder grün, und zwar nach und nach (c.credit, c.open = noch offen).
      Ein Ausgleichstag zählt nur so weit, wie er sein gesenktes Ziel eingehalten hat (liegt er selbst drüber, bleibt der Rest offen und wandert
      als neuer Überschuss weiter). Was nach 21 Tagen nicht mehr untergebracht werden konnte (c.left), verfällt und zählt nicht mehr. */
   const ck=Object.keys(cheats).filter(k=>cheats[k].state!=="off").sort();let pool=0;
   for(const k of ck){const c=cheats[k];pool+=c.paid||0;
    for(const[d,a]of c.carriers){const y=L[idx[d]];if(d>=today||!y||!y.has)continue;
     const sh=share[d]||0,o=cheats[d]?Math.max(0,y.eaten-(y.target-sh)):0;pool+=sh>0&&o>0?a*Math.max(0,sh-o)/sh:a}}
-  for(const k of ck.slice().reverse()){const c=cheats[k],want=Math.max(0,c.need-(c.left||0)),cr=Math.min(pool,want);pool-=cr;
+  for(const k of ck){const c=cheats[k],want=Math.max(0,c.need-(c.left||0)),cr=Math.min(pool,want);pool-=cr;
    c.credit=Math.round(cr);c.open=Math.max(0,Math.round(want-cr));
    if(c.open<1)c.state="full";else if(c.state==="full")c.state="run"}
   /* carry: zusammengefasst je Tag & Überschuss-Tag; Reste unter 1 kcal fallen weg */

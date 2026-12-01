@@ -137,10 +137,13 @@ const GZCOL={schlaf:"#646dff",tief:"#646dff",score:"#646dff",hrv:"#ff2d55",rhr:"
 /* Mini-Balken der letzten 7 Tage: grau, der letzte in der Kategoriefarbe (wie in Apple Health) */
 function gzMiniBars(vals){const v=vals.slice(-7).map(x=>x==null?null:+x),ok=v.filter(x=>x!=null);if(ok.length<2)return"";const hi=Math.max(...ok,1),W=110,H=48,bw=12,gap=(W-bw*7)/6;
  return`<svg class="mbars" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x,i)=>{const hh=x==null?3:Math.max(4,x/hi*H),last=i===v.length-1;return`<rect x="${(i*(bw+gap)).toFixed(1)}" y="${(H-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="3" class="${last?"mb on":"mb"}"/>`}).join("")}</svg>`}
+/* BMI (WHO-Grenzen): unter 18,5 Untergewicht, bis 24,9 normal, ab 25 Übergewicht, ab 30 Adipositas; Größe aus dem Profil */
+function gzBmi(w){const h=C.profil&&+C.profil.height;if(!h||!(w>0))return null;const b=w/((h/100)**2),c=b<18.5?["y","Untergewicht"]:b<25?["g","Normalgewicht"]:b<30?["y","Übergewicht"]:["r","Adipositas"];return{b,a:c[0],t:c[1]}}
 function gzCard(k){const M=GZM[k],l=gzLastM(k);let val="–",sub="";
  if(k==="intens"){const T=TODAY(),mon=EK.monday(T),L=[];for(let d=mon;d<=T;d=EK.add(d,1))L.push(d);const w=gzSer(k,L).reduce((a,b)=>a+(b||0),0);
   val=n0(w);sub=tone(w>=150?"g":w>=75?"y":"r",w>=150?"Wochenziel erreicht":`${n0(150-w)} Min bis 150 diese Woche`)}
- else if(l){val=M.f(l.v);const rt=gzRate(k,l.v,l.d,l.r);sub=rt?rt[0]==="n"?`<span class="tone t-n">${rt[1]}</span>`:tone(rt[0],rt[1]):k==="gewicht"?gzWTrend():""}
+ else if(l){val=M.f(l.v);const rt=gzRate(k,l.v,l.d,l.r);sub=rt?rt[0]==="n"?`<span class="tone t-n">${rt[1]}</span>`:tone(rt[0],rt[1]):k==="gewicht"?gzWTrend():"";
+  if(k==="gewicht"){const bm=gzBmi(l.v);if(bm)sub+=`<br>`+tone(bm.a,`BMI ${n1(bm.b)} · ${bm.t}`)}}
  const ser=gzSer(k,gzRange(14)),sp=`<span class="mini-o">${gzSpark(ser)}</span><span class="mini-a">${M.ty==="bar"?gzMiniBars(ser):gzSpark(ser)}</span>`;
  return`<button class="card mcard gztap" data-gzm="${k}" style="--amc:${GZCOL[k]||"var(--acc)"}"><span class="mch"><span class="ct">${ic(M.i)}${M.t}</span><small>${l&&l.d?tdLong(l.d):k==="intens"?"diese Woche":""} ${ic("chev")}</small></span>
  <span class="mcb"><span><b>${val}${M.u&&val!=="–"?`<small>${M.u==="h"?"Std.":M.u}</small>`:""}</b>${sub}</span>${sp}</span></button>`}
@@ -184,7 +187,8 @@ function gzDetail(){const k=GZD.k,M=GZM[k],sh=$("sheet");if(!M)return;sh.classLi
  let verdict;if(k==="intens"){const T=TODAY(),mon=EK.monday(T),wk=[];for(let d=mon;d<=T;d=EK.add(d,1))wk.push(d);const w=gzSer(k,wk).reduce((a,b)=>a+(b||0),0);
   verdict=[w>=150?"g":"y",`Diese Woche ${n0(w)} von 150 Minuten. ${avg!=null?`Im Schnitt ${n0(avg*7)} Minuten pro Woche.`:""}`]}
  else if(k==="gewicht"){const goal=C.profil&&C.profil.zielGewicht,good=goal&&ok.length>1?(goal<ok[ok.length-1]?change<0:change>0):null;
-  verdict=[flat?"n":good?"g":"y",flat?`Dein Gewicht ist in den letzten ${GZD.r} Tagen stabil (${fmtD(change)} kg).`:`In den letzten ${GZD.r} Tagen ${change<0?"runter":"rauf"}: ${fmtD(change)} kg${goal?good?" – in Richtung deines Ziels.":" – weg von deinem Ziel.":"."}`]}
+  verdict=[flat?"n":good?"g":"y",flat?`Dein Gewicht ist in den letzten ${GZD.r} Tagen stabil (${fmtD(change)} kg).`:`In den letzten ${GZD.r} Tagen ${change<0?"runter":"rauf"}: ${fmtD(change)} kg${goal?good?" – in Richtung deines Ziels.":" – weg von deinem Ziel.":"."}`];
+  const bm=gzBmi(l&&l.v);if(bm)verdict[1]+=` BMI ${n1(bm.b)}: ${bm.t}.`}
  else if(ok.length<3)verdict=["n","Noch zu wenige Messungen für eine Einordnung."];
  else{const share=rates.length?cnt.g/rates.length:null,tt=flat?"n":dirTone(change);
   verdict=[share==null?(flat?"g":tt==="r"?"y":"g"):share>=.7&&tt!=="r"?"g":share>=.4?"y":"r",
