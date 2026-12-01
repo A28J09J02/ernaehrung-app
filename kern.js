@@ -172,7 +172,9 @@ const EK=(()=>{
   for(const k of ck){const c=cheats[k];pool+=c.paid||0;
    for(const[d,a]of c.carriers){const y=L[idx[d]];if(d>=today||!y||!y.has)continue;
     const sh=share[d]||0,o=cheats[d]?Math.max(0,y.eaten-(y.target-sh)):0;pool+=sh>0&&o>0?a*Math.max(0,sh-o)/sh:a}}
-  for(const k of ck){const c=cheats[k],want=Math.max(0,c.need-(c.left||0)),cr=Math.min(pool,want);pool-=cr;
+  /* Reihenfolge: zuerst die Cheat Days der letzten 21 Tage (ältester zuerst), erst danach ältere – die sind längst verfallen und dürfen dem aktuellen Tag nichts wegnehmen */
+  const cut=add(today,-AUS.MAXDAYS),order=[...ck.filter(k=>k>=cut),...ck.filter(k=>k<cut)];
+  for(const k of order){const c=cheats[k],want=Math.max(0,c.need-(c.left||0)),cr=Math.min(pool,want);pool-=cr;
    c.credit=Math.round(cr);c.open=Math.max(0,Math.round(want-cr));
    if(c.open<1)c.state="full";else if(c.state==="full")c.state="run"}
   /* carry: zusammengefasst je Tag & Überschuss-Tag; Reste unter 1 kcal fallen weg */
