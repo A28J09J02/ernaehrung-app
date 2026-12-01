@@ -119,12 +119,19 @@ const GZM={
  spo2:{t:"Blutsauerstoff",i:"drop",u:"%",g:r=>r.spo2,f:v=>n0(v),ty:"line",b:1,
   r:v=>v>=95?["g","normal"]:v>=92?["y","etwas niedrig"]:["r","niedrig"],info:"Sauerstoffsättigung (SpO₂) laut Uhr. 95–100 % ist normal. Einzelne niedrige Werte sind bei Uhren häufig Messfehler (Armhaltung, Sitz der Uhr)."},
  gewicht:{t:"Gewicht",i:"scale",u:"kg",g:(r,d)=>(tdWaage()[d])||r.weight,f:v=>n1(v),ty:"line",b:0,
-  r:null,info:"Gewicht von deiner Garmin-Waage oder selbst eingetragen. Tägliche Schwankungen von 0,5–1 kg sind normal (Wasser, Essen) – entscheidend ist die Tendenz über Wochen."}};
-const GZG=[["Erholung",["schlaf","tief","score","hrv","rhr","bb","stress"]],["Aktivität",["schritte","intens"]],["Atmung",["atmung","spo2"]],["Körper",["gewicht"]]];
+  r:null,info:"Gewicht von deiner Garmin-Waage oder selbst eingetragen. Tägliche Schwankungen von 0,5–1 kg sind normal (Wasser, Essen) – entscheidend ist die Tendenz über Wochen."},
+ bmi:{t:"BMI",i:"scale",u:"",g:(r,d)=>{const w=(tdWaage()[d])||r.weight,h=gzH();return w&&h?w/((h/100)**2):null},f:v=>n1(v),ty:"line",b:0,
+  r:v=>v<18.5?["y","Untergewicht"]:v<25?["g","Normalgewicht"]:v<30?["y","Übergewicht"]:["r","Adipositas"],
+  info:"Body-Mass-Index = Gewicht ÷ Größe². WHO-Einteilung: unter 18,5 Untergewicht, 18,5–24,9 Normalgewicht, ab 25 Übergewicht, ab 30 Adipositas. Der BMI unterscheidet nicht zwischen Muskeln und Fett – wer viel Muskeln aufbaut, liegt eher höher, ohne zu viel Fett zu haben."}};
+const gzH=()=>{const h=C.profil&&+C.profil.height;return h>0?h:null};
+/* Abstand zum Normalbereich (BMI 18,5–24,9) in kg: positiv = abnehmen, negativ = zunehmen, 0 = im Bereich */
+function gzBmiGap(b){const h=gzH();if(!h||b==null)return null;const q=(h/100)**2;return b>=25?Math.max(0,(b-24.9)*q):b<18.5?-(18.5-b)*q:0}
+const GZG=[["Erholung",["schlaf","tief","score","hrv","rhr","bb","stress"]],["Aktivität",["schritte","intens"]],["Atmung",["atmung","spo2"]],["Körper",["gewicht","bmi"]]];
 /* Werte einer Kennzahl für eine Liste von Tagen */
 const gzSer=(k,L)=>{const M=GZM[k],D=gzDaysAll();return L.map(d=>{const r=D[d]||{},v=M.g(r,d);return v==null||!isFinite(v)?null:+v})};
 function gzLastM(k,maxAge=2){const M=GZM[k],D=gzDaysAll();for(let j=0;j<=maxAge;j++){const d=EK.add(TODAY(),-j),r=D[d]||{},v=M.g(r,d);if(v!=null)return{v,d,r}}
- if(k==="gewicht"){const w=GW();if(w)return{v:w,d:null,r:{}}}return null}
+ if(k==="gewicht"){const w=GW();if(w)return{v:w,d:null,r:{}}}
+ if(k==="bmi"){const w=GW(),h=gzH();if(w&&h)return{v:w/((h/100)**2),d:null,r:{}}}return null}
 function gzRate(k,v,d,r){const M=GZM[k];if(!M.r||v==null)return null;if(k==="schritte"&&d===TODAY()&&new Date().getHours()<21&&v<((r&&r.steps_goal)||8000))return["n","Tag läuft noch"];return M.r(v,d,r)}
 /* Mini-Verlauf für die Karte: eine Linie, ein Punkt */
 function gzSpark(vals){const v=vals.map(x=>x==null?null:+x),ok=v.filter(x=>x!=null);if(ok.length<2)return"";const lo=Math.min(...ok),hi=Math.max(...ok),W=96,H=34,r=(hi-lo)||1;
@@ -133,7 +140,7 @@ function gzSpark(vals){const v=vals.map(x=>x==null?null:+x),ok=v.filter(x=>x!=nu
  return`<svg class="spk2" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${p}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X}" cy="${Y}" r="3" fill="var(--acc)"/></svg>`}
 /* Kategorie-Farben wie in Apple Health (nur im Stil „Apple Health“ sichtbar, sonst Akzentfarbe) */
 /* gemessen an der Health-App: Schlaf #646dff, Herz #ff2d55, Aktivität #ff4f12, Körpermaße #d22ff0, Atmung #5ac8fa, Achtsamkeit #64d2ff */
-const GZCOL={schlaf:"#646dff",tief:"#646dff",score:"#646dff",hrv:"#ff2d55",rhr:"#ff2d55",bb:"#30d158",stress:"#64d2ff",schritte:"#ff4f12",intens:"#ff4f12",atmung:"#5ac8fa",spo2:"#5ac8fa",gewicht:"#d22ff0"};
+const GZCOL={schlaf:"#646dff",tief:"#646dff",score:"#646dff",hrv:"#ff2d55",rhr:"#ff2d55",bb:"#30d158",stress:"#64d2ff",schritte:"#ff4f12",intens:"#ff4f12",atmung:"#5ac8fa",spo2:"#5ac8fa",gewicht:"#d22ff0",bmi:"#d22ff0"};
 /* Mini-Balken der letzten 7 Tage: grau, der letzte in der Kategoriefarbe (wie in Apple Health) */
 function gzMiniBars(vals){const v=vals.slice(-7).map(x=>x==null?null:+x),ok=v.filter(x=>x!=null);if(ok.length<2)return"";const hi=Math.max(...ok,1),W=110,H=48,bw=12,gap=(W-bw*7)/6;
  return`<svg class="mbars" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x,i)=>{const hh=x==null?3:Math.max(4,x/hi*H),last=i===v.length-1;return`<rect x="${(i*(bw+gap)).toFixed(1)}" y="${(H-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="3" class="${last?"mb on":"mb"}"/>`}).join("")}</svg>`}
@@ -143,7 +150,8 @@ function gzCard(k){const M=GZM[k],l=gzLastM(k);let val="–",sub="";
  if(k==="intens"){const T=TODAY(),mon=EK.monday(T),L=[];for(let d=mon;d<=T;d=EK.add(d,1))L.push(d);const w=gzSer(k,L).reduce((a,b)=>a+(b||0),0);
   val=n0(w);sub=tone(w>=150?"g":w>=75?"y":"r",w>=150?"Wochenziel erreicht":`${n0(150-w)} Min bis 150 diese Woche`)}
  else if(l){val=M.f(l.v);const rt=gzRate(k,l.v,l.d,l.r);sub=rt?rt[0]==="n"?`<span class="tone t-n">${rt[1]}</span>`:tone(rt[0],rt[1]):k==="gewicht"?gzWTrend():"";
-  if(k==="gewicht"){const bm=gzBmi(l.v);if(bm)sub+=`<br>`+tone(bm.a,`BMI ${n1(bm.b)} · ${bm.t}`)}}
+  if(k==="gewicht"){const bm=gzBmi(l.v);if(bm)sub+=`<br>`+tone(bm.a,`BMI ${n1(bm.b)} · ${bm.t}`)}
+  if(k==="bmi"){const g=gzBmiGap(l.v);if(g!=null)sub+=`<br>`+(g>0?tone("y",`noch ${n1(g)} kg bis Normalgewicht`):g<0?tone("y",`${n1(-g)} kg zu wenig`):tone("g","im Normalbereich"))}}
  const ser=gzSer(k,gzRange(14)),sp=`<span class="mini-o">${gzSpark(ser)}</span><span class="mini-a">${M.ty==="bar"?gzMiniBars(ser):gzSpark(ser)}</span>`;
  return`<button class="card mcard gztap" data-gzm="${k}" style="--amc:${GZCOL[k]||"var(--acc)"}"><span class="mch"><span class="ct">${ic(M.i)}${M.t}</span><small>${l&&l.d?tdLong(l.d):k==="intens"?"diese Woche":""} ${ic("chev")}</small></span>
  <span class="mcb"><span><b>${val}${M.u&&val!=="–"?`<small>${M.u==="h"?"Std.":M.u}</small>`:""}</b>${sub}</span>${sp}</span></button>`}
@@ -189,6 +197,9 @@ function gzDetail(){const k=GZD.k,M=GZM[k],sh=$("sheet");if(!M)return;sh.classLi
  else if(k==="gewicht"){const goal=C.profil&&C.profil.zielGewicht,good=goal&&ok.length>1?(goal<ok[ok.length-1]?change<0:change>0):null;
   verdict=[flat?"n":good?"g":"y",flat?`Dein Gewicht ist in den letzten ${GZD.r} Tagen stabil (${fmtD(change)} kg).`:`In den letzten ${GZD.r} Tagen ${change<0?"runter":"rauf"}: ${fmtD(change)} kg${goal?good?" – in Richtung deines Ziels.":" – weg von deinem Ziel.":"."}`];
   const bm=gzBmi(l&&l.v);if(bm)verdict[1]+=` BMI ${n1(bm.b)}: ${bm.t}.`}
+ else if(k==="bmi"){const b=ok.length?ok[ok.length-1]:null,g=gzBmiGap(b),h=gzH(),lo=h?18.5*(h/100)**2:null,hi=h?24.9*(h/100)**2:null;
+  verdict=b==null?["n","Noch kein BMI – es fehlt Gewicht oder Größe."]:[g>0?"y":g<0?"y":"g",
+   (g>0?`BMI ${n1(b)}: Übergewicht. Bis zum Normalgewicht (BMI 24,9) fehlen noch ${n1(g)} kg`:g<0?`BMI ${n1(b)}: Untergewicht. Bis zum Normalgewicht fehlen ${n1(-g)} kg Zunahme`:`BMI ${n1(b)}: Normalgewicht`)+` – bei ${n0(h)} cm liegt der Normalbereich bei ${n1(lo)}–${n1(hi)} kg.`+(!flat&&ok.length>1?` In den letzten ${GZD.r} Tagen ${change<0?"gesunken":"gestiegen"} (${fmtD(change)}).`:"")]}
  else if(ok.length<3)verdict=["n","Noch zu wenige Messungen für eine Einordnung."];
  else{const share=rates.length?cnt.g/rates.length:null,tt=flat?"n":dirTone(change);
   verdict=[share==null?(flat?"g":tt==="r"?"y":"g"):share>=.7&&tt!=="r"?"g":share>=.4?"y":"r",
