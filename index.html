@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=54ff76f"></script>
+<script src="design.js?v=aab7d56"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=54ff76f"></script>
-<script src="todos.js?v=54ff76f"></script>
-<script src="gesund.js?v=54ff76f"></script>
-<script src="lauf.js?v=54ff76f"></script>
-<script src="mitteilungen.js?v=54ff76f"></script>
-<script src="suche.js?v=54ff76f"></script>
-<script src="gefuehl.js?v=54ff76f"></script>
+<script src="kern.js?v=aab7d56"></script>
+<script src="todos.js?v=aab7d56"></script>
+<script src="gesund.js?v=aab7d56"></script>
+<script src="lauf.js?v=aab7d56"></script>
+<script src="mitteilungen.js?v=aab7d56"></script>
+<script src="suche.js?v=aab7d56"></script>
+<script src="gefuehl.js?v=aab7d56"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1367,12 +1367,17 @@ function copyEntries(list,days,meal){const made=[];
 /* Anteil der Mahlzeit am Tagesziel (wie Yazio): Frühstück 30 %, Mittag 40 %, Abend 25 %, Snacks 5 % */
 const MSHARE={fr:.3,mi:.4,ab:.25,sn:.05},MEMO={fr:ic("coffee"),mi:ic("bowl"),ab:ic("leaf"),sn:ic("fruit")};
 const mealGoal=(i,k,f="kcal")=>(f==="kcal"?i.t.kcal:i.m[f])*MSHARE[k];
-/* Zwischenablage: kopierte Mahlzeit bleibt (auch nach Neustart), bis eine neue kopiert oder sie verworfen wird */
+/* Zwischenablage: kopierte Mahlzeit bleibt (auch nach Neustart), bis sie eingefügt, neu kopiert oder verworfen wird */
 const CLIP=()=>LS.get("clip",null);
 function copyMeal(k){const e=mealOf(cur,k);if(!e.length)return;const l=EK.MEALS.find(m=>m[0]===k)[1];
  LS.set("clip",{label:`${l} vom ${ddm(cur)}`,items:e.map(({id,ts,...x})=>x),ts:Date.now()});
- toast(`${l} kopiert – jetzt zu einem anderen Tag wechseln und einfügen`,4000);renderMeal()}
-function pasteMeal(k){const c=CLIP();if(!c)return;copyEntries(c.items,[cur],k)}
+ if(cur!==TODAY())toast(`${l} kopiert`,7000,"Heute einfügen",()=>pasteToday(k));
+ else toast(`${l} kopiert – jetzt zu einem anderen Tag wechseln und einfügen`,4000);renderMeal()}
+/* Einfügen beendet die Kopie: danach ist die Zwischenablage leer (neu kopieren für ein weiteres Mal) */
+function pasteMeal(k){const c=CLIP();if(!c)return;LS.set("clip",null);copyEntries(c.items,[cur],k)}
+/* Direkt zu heute: Mahlzeit von einem anderen Tag in dieselbe Mahlzeit von heute einfügen, ohne Umweg über die Zwischenablage */
+function pasteToday(k){const c=CLIP();if(!c)return;LS.set("clip",null);copyEntries(c.items,[TODAY()],k)}
+function copyToday(k){const e=mealOf(cur,k);if(!e.length)return;copyEntries(e.map(({id,ts,...x})=>x),[TODAY()],k)}
 let MRET=null;
 function openMeal(k){MRET=k;renderMeal()}
 function renderMeal(){const k=MRET;if(!k)return;const sh=$("sheet");sh.classList.add("on");const i=info(cur),l=EK.MEALS.find(m=>m[0]===k)[1],e=i.e.filter(x=>x.meal===k),s=EK.sum(e),T=TODAY(),clip=CLIP(),pv=e.length?null:prevMeal(k);
@@ -1381,7 +1386,7 @@ function renderMeal(){const k=MRET;if(!k)return;const sh=$("sheet");sh.classList
  sh.innerHTML=`<div class="top"><button class="ib" data-mclose="1" aria-label="Zurück">‹</button><h1>${l}</h1><span style="min-width:44px"></span></div><main class="mdet">
  <div class="mhero"><i>${MEMO[k]}</i><small>${new Date(cur+"T12:00:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</small></div>
  <div class="mgrid"><div><b>${n0(s.kcal)} kcal</b><span>Kalorien</span></div><div><b>${n1(s.c)} g</b><span>Kohlenhydrate</span></div><div><b>${n1(s.p)} g</b><span>Eiweiß</span></div><div><b>${n1(s.f)} g</b><span>Fett</span></div></div>
- <div class="mact">${e.length?`<button data-mcopy="${k}">${svg("copy")}Kopieren</button>`:""}${clip?`<button data-mpaste="${k}">${ic("clip")} Einfügen<small>${h(clip.label)}</small></button>`:""}${cur>=T?`<button data-imealgo="${k}">${ic("spark")}Ideen</button>`:""}</div>
+ <div class="mact">${e.length?`<button data-mcopy="${k}">${svg("copy")}Kopieren</button>`:""}${e.length&&cur!==T?`<button data-mtoday="${k}">${ic("clip")} Heute einfügen</button>`:""}${clip?`<button data-mpaste="${k}">${ic("clip")} Einfügen<small>${h(clip.label)}</small></button>`:""}${cur>=T?`<button data-imealgo="${k}">${ic("spark")}Ideen</button>`:""}</div>
  ${pv?`<button class="cpy" data-cpfrom="${pv.d}|${k}">⧉ Wie ${relDay(pv.d)} übernehmen · ${n0(EK.sum(pv.e).kcal)} kcal<small>${h(pv.e.map(x=>x.name).join(", "))}</small></button>`:""}
  <div class="card list"><h2>Einträge<small>${e.length}</small></h2>${e.length?e.map(x=>swRow(`data-ent="${h(x.id)}"`,`<span>${h(x.name)} <small>${unitText(x)}</small></span><span>${n0(x.n&&x.n.kcal)} <small>kcal</small></span>`,`data-delent="${h(x.id)}"`)).join(""):`<p class="empty">Noch nichts eingetragen.</p>`}</div>
  <h2 class="mh">Nährwerte</h2><div class="card">${bar("Kalorien","kcal","kcal")}${bar("Kohlenhydrate","c","g")}${bar("Eiweiß","p","g")}${bar("Fett","f","g")}
@@ -2518,6 +2523,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-mopen]"))openMeal(x.dataset.mopen);
  else if(b("[data-mclose]")){MRET=null;closeSheet()}
  else if(x=b("[data-mcopy]"))copyMeal(x.dataset.mcopy);
+ else if(x=b("[data-mtoday]"))copyToday(x.dataset.mtoday);
  else if(b("[data-clipx]")){LS.set("clip",null);render();toast("Kopie verworfen")}
  else if(x=b("[data-cpfrom]")){const[d,k]=x.dataset.cpfrom.split("|"),L=mealOf(d,k);if(!L.length)return;copyEntries(L,[cur],k)}
  else if(b("[data-addnow]")){if(view!=="tag"){cur=TODAY();go("tag")}openAdd(mealNow())}
@@ -2623,7 +2629,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="54ff76f";
+const APPV="aab7d56";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
