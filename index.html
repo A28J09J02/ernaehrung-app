@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=72b4bda"></script>
+<script src="design.js?v=45f8ef3"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=72b4bda"></script>
-<script src="todos.js?v=72b4bda"></script>
-<script src="gesund.js?v=72b4bda"></script>
-<script src="lauf.js?v=72b4bda"></script>
-<script src="mitteilungen.js?v=72b4bda"></script>
-<script src="suche.js?v=72b4bda"></script>
-<script src="gefuehl.js?v=72b4bda"></script>
+<script src="kern.js?v=45f8ef3"></script>
+<script src="todos.js?v=45f8ef3"></script>
+<script src="gesund.js?v=45f8ef3"></script>
+<script src="lauf.js?v=45f8ef3"></script>
+<script src="mitteilungen.js?v=45f8ef3"></script>
+<script src="suche.js?v=45f8ef3"></script>
+<script src="gefuehl.js?v=45f8ef3"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1430,24 +1430,18 @@ function waageTrend(){const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.ta
  if(pts.length<6)return null;const n=pts.length,mx=pts.reduce((a,x)=>a+x[0],0)/n,my=pts.reduce((a,x)=>a+x[1],0)/n;
  let sxy=0,sxx=0;for(const[x,y]of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx)}if(!sxx)return null;
  const sl=sxy/sxx;return{perWeek:sl*7,now:my+sl*(0-mx),n}}
-/* Letzte 7 Tage (gleitend): Rechnung aus Essen und Garmin-Verbrauch, dazu Waage-Trend und Prognose aus deinem echten Schnitt */
+/* Letzte 7 Tage (gleitend): ein Balken, ein Urteil – Details nur klein darunter */
 function weekCard(){const p=prof(),adj=EK.goalAdj(p),{bal,n}=balance(7,adj);
- if(!n)return"";
- /* alles in Gramm Körpergewicht: 7.700 kcal ≈ 1 kg Körperfett; erst runden, dann rechnen – damit die Zahlen auf der Karte zusammenpassen */
+ if(!n||!(adj<0))return"";
+ /* alles in Gramm Körpergewicht: 7.700 kcal ≈ 1 kg Körperfett */
  const g=v=>Math.round(-v/7.7),fg=x=>{x=Math.abs(x);return x>=1000?n1(x/1000)+" kg":n0(x)+" g"},
-  loss=adj<0,plan=n*adj,gB=g(bal),gP=g(plan),gG=g(7*adj),dg=gP-gB,
-  fill=loss?Math.max(0,Math.min(1,gB/gG)):0,tick=loss?Math.max(0,Math.min(1,gP/gG)):0,
-  verd=dg>26?["Hinter dem Plan",fg(dg),"var(--y)"]:dg<-26?["Vor dem Plan",fg(dg),"var(--g)"]:["Genau im Plan","","var(--g)"],
-  b14=balance(14,adj),per=b14.n>=5?b14.bal/b14.n:null,gX=per!=null?g(per*7):null,wt=waageTrend(),
-  sg=x=>(x<0?"−":"+")+fg(x);
- return`<div class="card"><h2>Letzte 7 Tage <small>${n} von 7 Tagen erfasst</small></h2>
- <div class="wt"><div><span>Rechnerisch ${gB>=0?"abgenommen":"zugenommen"}</span><b>${fg(gB)}</b></div>${loss?`<div><span>Wochenziel</span><b>${fg(gG)}</b></div>`:""}</div>
- ${loss?`<div class="wkbar"><i style="width:${fill*100}%"></i><s style="left:${tick*100}%"></s></div>
- <div class="wkr"><span>Soll für ${n} Tage <small class="mute">(Strich)</small></span><b>${fg(gP)}</b></div>
- <div class="wkr"><span>${verd[0]}</span><b style="color:${verd[2]}">${verd[1]}</b></div>`:""}
- ${wt?`<div class="wkr"><span>Waage-Trend <small class="mute">(${wt.n} Wägungen, 3 Wochen)</small></span><b>${sg(wt.perWeek*1000)} / Woche</b></div>`:""}
- ${gX!=null?`<div class="wkr"><span>Nächste 7 Tage bei deinem Schnitt</span><b>≈ ${fg(gX)}${gX<0?" zugenommen":""}</b></div>`:""}
- <p class="s mute" style="margin:10px 0 0">Rechnung: gegessen − Garmin-Verbrauch der letzten 7 Tage (7.700 kcal ≈ 1 kg), heute zählt nicht. Prognose: dein echter Tagesschnitt der letzten 14 Tage, nicht das Ziel. Die Waage schwankt durch Wasser – darum zählt nur der Trend über 3 Wochen.</p></div>`}
+  gB=g(bal),gP=g(n*adj),gG=g(7*adj),dg=gP-gB,
+  fill=Math.max(0,Math.min(1,gB/gG)),tick=Math.max(0,Math.min(1,gP/gG)),
+  [word,col]=dg<=26?(dg<-26?["Vor dem Plan","var(--g)"]:["Auf Kurs","var(--g)"]):dg<=gG*.3?["Knapp dahinter","var(--y)"]:["Hinter dem Plan","var(--r)"],
+  b14=balance(14,adj),gX=b14.n>=5?g(b14.bal/b14.n*7):null,wt=waageTrend(),sg=x=>(x<0?"−":"+")+fg(x);
+ return`<div class="card"><h2 style="margin-bottom:2px"><span style="color:${col}">${word}</span><small>${fg(Math.max(0,gB))} von ${fg(gG)}</small></h2>
+ <div class="wkbar"><i style="width:${fill*100}%;background:${col}"></i><s style="left:${tick*100}%"></s></div>
+ <p class="s mute" style="margin:0">Letzte 7 Tage${n<7?` (${n} erfasst)`:""}${wt?` · Waage ${sg(wt.perWeek*1000)}/Woche`:""}${gX!=null?` · so weiter: ${gX>=0?"−":"+"}${fg(gX)}`:""}</p></div>`}
 /* Heute, aber der letzte Garmin-Sync ist von gestern → Ziel noch ohne heutige Aktivkalorien */
 const noGarmin=i=>{const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null;return i.d===TODAY()&&sy&&EK.day(sy)!==i.d};
 /* Verbrannt laut Garmin – Aktivkalorien hervorgehoben */
@@ -2637,7 +2631,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="72b4bda";
+const APPV="45f8ef3";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
