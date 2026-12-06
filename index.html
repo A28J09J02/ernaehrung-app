@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=aab7d56"></script>
+<script src="design.js?v=4d3e049"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=aab7d56"></script>
-<script src="todos.js?v=aab7d56"></script>
-<script src="gesund.js?v=aab7d56"></script>
-<script src="lauf.js?v=aab7d56"></script>
-<script src="mitteilungen.js?v=aab7d56"></script>
-<script src="suche.js?v=aab7d56"></script>
-<script src="gefuehl.js?v=aab7d56"></script>
+<script src="kern.js?v=4d3e049"></script>
+<script src="todos.js?v=4d3e049"></script>
+<script src="gesund.js?v=4d3e049"></script>
+<script src="lauf.js?v=4d3e049"></script>
+<script src="mitteilungen.js?v=4d3e049"></script>
+<script src="suche.js?v=4d3e049"></script>
+<script src="gefuehl.js?v=4d3e049"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1422,37 +1422,32 @@ function carrierNote(i){const ez=i.t.eased||[],ezs=ez.reduce((a,[,x])=>a+x,0);
  return`<div class="card acc"><h2>↺ Ausgleich ${i.d>=TODAY()?"geplant":""}<small>−${n0(i.t.aus)} kcal</small></h2>
  <p class="s p6">Von ${from}${ezs>=1?` (durch deine Einsparung von ${n0(i.t.aus+ezs)} gesenkt)`:""}. Mit Bewegung hebst du dein Ziel wieder an: ${rest?"45 Min Spaziergang ≈ 150 kcal":"30 Min lockeres Rad ≈ 200 kcal"} (auf der Uhr aufzeichnen).</p>
  ${i.d>=TODAY()?`<button class="btn w mt10" data-cheat="${i.d}|1">${ic("pizza")} ${i.d===TODAY()?"Heute ist":"Das wird"} auch ein Cheat Day</button>`:""}</div>`}
-/* Woche Mo–So: Bilanz gegessen gegen Garmin-Verbrauch und gegen das Wochenziel */
-function weekCard(){const T=TODAY(),mon=EK.monday(T),p=prof(),adj=EK.goalAdj(p),sun=EK.add(mon,6);
- let bal=0,n=0,plan=0;for(let k=0;k<7;k++){const d=EK.add(mon,k);if(d>=T)break;const i=info(d);if(!i.full)continue;n++;
-  const use=i.gk!=null?i.gk:i.t.orig-adj;bal+=i.s.kcal-use;plan+=adj}
+/* Gleitende Bilanz: Kalorienbilanz (gegessen − Garmin-Verbrauch) über Tage vor heute; nur vollständig eingetragene Tage */
+function balance(days,adj){let bal=0,n=0;for(let k=1;k<=days;k++){const i=info(EK.add(TODAY(),-k));if(!i.full)continue;n++;bal+=i.s.kcal-(i.gk!=null?i.gk:i.t.orig-adj)}return{bal,n}}
+/* Waage: Trend per Ausgleichsgerade über die letzten 21 Tage (Tagesgewicht schwankt durch Wasser um ±1 kg) → kg/Woche und geglätteter Wert */
+function waageTrend(){const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},T=TODAY(),pts=[];
+ for(let k=0;k<21;k++){const day=EK.add(T,-k),v=w[day]||(d[day]&&d[day].weight);if(v)pts.push([-k,+v])}
+ if(pts.length<6)return null;const n=pts.length,mx=pts.reduce((a,x)=>a+x[0],0)/n,my=pts.reduce((a,x)=>a+x[1],0)/n;
+ let sxy=0,sxx=0;for(const[x,y]of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx)}if(!sxx)return null;
+ const sl=sxy/sxx;return{perWeek:sl*7,now:my+sl*(0-mx),n}}
+/* Letzte 7 Tage (gleitend): Rechnung aus Essen und Garmin-Verbrauch, dazu Waage-Trend und Prognose aus deinem echten Schnitt */
+function weekCard(){const p=prof(),adj=EK.goalAdj(p),{bal,n}=balance(7,adj);
  if(!n)return"";
  /* alles in Gramm Körpergewicht: 7.700 kcal ≈ 1 kg Körperfett; erst runden, dann rechnen – damit die Zahlen auf der Karte zusammenpassen */
  const g=v=>Math.round(-v/7.7),fg=x=>{x=Math.abs(x);return x>=1000?n1(x/1000)+" kg":n0(x)+" g"},
-  loss=adj<0,open=Math.round(Object.entries(AUSR.share).filter(([d])=>d>=T&&d<=sun).reduce((a,[,v])=>a+v,0)),
-  rem=Math.round((new Date(sun+"T12:00:00")-new Date(T+"T12:00:00"))/864e5)+1,
-  gB=g(bal),gP=g(plan),gG=g(7*adj),gX=g(bal+rem*adj-open),dg=gP-gB,
+  loss=adj<0,plan=n*adj,gB=g(bal),gP=g(plan),gG=g(7*adj),dg=gP-gB,
   fill=loss?Math.max(0,Math.min(1,gB/gG)):0,tick=loss?Math.max(0,Math.min(1,gP/gG)):0,
-  verd=dg>26?["Hinter dem Plan",fg(dg),"var(--y)"]:dg<-26?["Vor dem Plan",fg(dg),"var(--g)"]:["Genau im Plan","","var(--g)"];
- return`<div class="card"><h2>Diese Woche <small>${n} von 7 Tagen</small></h2>
- <div class="wt"><div><span>Bisher ${gB>=0?"abgenommen":"zugenommen"}</span><b>${fg(gB)}</b></div>${loss?`<div><span>Wochenziel</span><b>${fg(gG)}</b></div>`:""}</div>
+  verd=dg>26?["Hinter dem Plan",fg(dg),"var(--y)"]:dg<-26?["Vor dem Plan",fg(dg),"var(--g)"]:["Genau im Plan","","var(--g)"],
+  b14=balance(14,adj),per=b14.n>=5?b14.bal/b14.n:null,gX=per!=null?g(per*7):null,wt=waageTrend(),
+  sg=x=>(x<0?"−":"+")+fg(x);
+ return`<div class="card"><h2>Letzte 7 Tage <small>${n} von 7 Tagen erfasst</small></h2>
+ <div class="wt"><div><span>Rechnerisch ${gB>=0?"abgenommen":"zugenommen"}</span><b>${fg(gB)}</b></div>${loss?`<div><span>Wochenziel</span><b>${fg(gG)}</b></div>`:""}</div>
  ${loss?`<div class="wkbar"><i style="width:${fill*100}%"></i><s style="left:${tick*100}%"></s></div>
- <div class="wkr"><span>Soll bis jetzt <small class="mute">(Strich)</small></span><b>${fg(gP)}</b></div>
- <div class="wkr"><span>${verd[0]}</span><b style="color:${verd[2]}">${verd[1]}</b></div>
- <div class="wkr"><span>Prognose bis Sonntag</span><b>≈ ${fg(gX)}${gX<0?" zugenommen":""}</b></div>`:""}
- <p class="s mute" style="margin:10px 0 0">Rechnerisch aus gegessen − Garmin-Verbrauch, Mo bis gestern (7.700 kcal ≈ 1 kg). Prognose: du triffst jeden Tag dein Ziel.</p></div>`}
-/* Heute, aber der letzte Garmin-Sync ist von gestern → Ziel noch ohne heutige Aktivkalorien */
-const noGarmin=i=>{const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null;return i.d===TODAY()&&sy&&EK.day(sy)!==i.d};
-/* Verbrannt laut Garmin – Aktivkalorien hervorgehoben */
-/* So entsteht das Tagesziel: Grundziel (inkl. Ausgleich) + Aktivkalorien = Ziel heute */
-function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.orig:t.kcal)-t.train,bonusL=t.bonusAll?"aktiv verbrannt":"Training";
- const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null,isT=i.d===TODAY(),
-  /* Der letzte Sync stammt von einem früheren Tag: für heute gibt es noch keine Garmin-Werte – nicht „0 · Stand 22:52“ zeigen */
-  noData=isT&&sy&&EK.day(sy)!==i.d,
-  syn=isT&&sy?(noData?"noch keine Werte von heute<br>letzter Sync "+sy.toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"Stand "+sy.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})):"";
- return`<div class="burn${t.aus?" b4":""}"><div><b>${n0(grund)}</b><span>Grundziel</span></div>${t.aus?`<div><b style="color:var(--y)">− ${n0(t.aus)}</b><span>↺ Ausgleich</span></div>`:""}
- <div class="fire${noData?" na":""}"><b>+ ${ic("flame")} ${noData?"–":n0(t.train)}</b><span>${noData?"":bonusL}${syn?`${noData?"":"<br>"}${syn}`:""}</span></div>
- <div><b>= ${n0(t.kcal)}</b><span>dein Ziel ${isT?(noData?"(vorläufig)":"heute"):""}</span></div></div>`}
+ <div class="wkr"><span>Soll für ${n} Tage <small class="mute">(Strich)</small></span><b>${fg(gP)}</b></div>
+ <div class="wkr"><span>${verd[0]}</span><b style="color:${verd[2]}">${verd[1]}</b></div>`:""}
+ ${wt?`<div class="wkr"><span>Waage-Trend <small class="mute">(${wt.n} Wägungen, 3 Wochen)</small></span><b>${sg(wt.perWeek*1000)} / Woche</b></div>`:""}
+ ${gX!=null?`<div class="wkr"><span>Nächste 7 Tage bei deinem Schnitt</span><b>≈ ${fg(gX)}${gX<0?" zugenommen":""}</b></div>`:""}
+ <p class="s mute" style="margin:10px 0 0">Rechnung: gegessen − Garmin-Verbrauch der letzten 7 Tage (7.700 kcal ≈ 1 kg), heute zählt nicht. Prognose: dein echter Tagesschnitt der letzten 14 Tage, nicht das Ziel. Die Waage schwankt durch Wasser – darum zählt nur der Trend über 3 Wochen.</p></div>`}
 /* Gewicht: Wochen bis zum Ziel – nach Plan-Tempo und nach deinem echten Schnitt der letzten 14 Tage */
 function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;if(!w&&!goal)return"";
  let est="";if(goal&&w&&Math.abs(w-goal)>=0.2){const need=w-goal,dir=need>0?-1:1,fmtW=x=>x>52?"über ein Jahr":`ca. ${Math.ceil(x)} Woche${Math.ceil(x)>1?"n":""} (bis ${new Date(Date.now()+x*7*864e5).toLocaleDateString("de-DE",{day:"numeric",month:"short"})})`;
@@ -1460,6 +1455,7 @@ function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;
   let b=0,n=0;for(let k=1;k<=14;k++){const i=info(EK.add(TODAY(),-k));if(i.full&&i.gk!=null){b+=i.s.kcal-i.gk;n++}}
   if(n>=5){const kgw=b/n*7/7700;lines.push(Math.sign(kgw)===dir&&Math.abs(kgw)>0.02?`Nach deinem echten Schnitt (${b/n>0?"+":"−"}${n0(Math.abs(b/n))} kcal/Tag, ${n} Tage): <b>${fmtW(Math.abs(need/kgw))}</b>`:`Nach deinem echten Schnitt der letzten ${n} Tage geht es gerade nicht Richtung Ziel.`)}
   else lines.push(`Echter Schnitt: ab 5 erfassten Tagen mit Garmin-Werten.`);
+  const wt=waageTrend();if(wt){const kg=-wt.perWeek;lines.push(Math.sign(kg)===-dir&&Math.abs(kg)>0.05?`Nach Waage-Trend (${(kg>0?"−":"+")}${n0(Math.abs(kg)*1000)} g/Woche): <b>${fmtW(Math.abs(need/kg))}</b>`:`Waage-Trend: aktuell kaum Veränderung (${n1(wt.now)} kg geglättet).`)}
   est=`<div class="s west">${lines.map(x=>`<div>${ic("clock")} ${x}</div>`).join("")}</div>`}
  return`<div class="card"><div class="wt"><div><span>Aktuell</span><b>${w?n1(w):"–"}</b> <small class="mute">kg</small></div><div><span>Ziel</span><b>${goal?n1(goal):"–"}</b> <small class="mute">kg</small></div>
  <div><span>${goal&&w?(w>goal?"noch abnehmen":w<goal?"noch zunehmen":"erreicht"):"Zielgewicht"}</span><b>${goal&&w?n1(Math.abs(w-goal)):`<button class="btn sm" data-go="profil">eintragen</button>`}</b>${goal&&w?' <small class="mute">kg</small>':""}</div></div>${est}</div>`}
@@ -2629,7 +2625,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="aab7d56";
+const APPV="4d3e049";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
