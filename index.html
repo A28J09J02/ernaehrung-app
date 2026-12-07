@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=901d160"></script>
+<script src="design.js?v=c74576d"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=901d160"></script>
-<script src="todos.js?v=901d160"></script>
-<script src="gesund.js?v=901d160"></script>
-<script src="lauf.js?v=901d160"></script>
-<script src="mitteilungen.js?v=901d160"></script>
-<script src="suche.js?v=901d160"></script>
-<script src="gefuehl.js?v=901d160"></script>
+<script src="kern.js?v=c74576d"></script>
+<script src="todos.js?v=c74576d"></script>
+<script src="gesund.js?v=c74576d"></script>
+<script src="lauf.js?v=c74576d"></script>
+<script src="mitteilungen.js?v=c74576d"></script>
+<script src="suche.js?v=c74576d"></script>
+<script src="gefuehl.js?v=c74576d"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1114,7 +1114,15 @@ let CFG=LS.get("cfg",{token:"",repo:"A28J09J02/garmin-dashboard",branch:"main"})
 let C=LS.get("cache",{profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,ts:0});
 let Q=LS.get("queue",[]);
 let BLS=null;
-const saveC=()=>{if(!LS.set("cache",C))console.warn("Cache voll")},saveQ=()=>LS.set("queue",Q);
+/* Zwischenstand (≈1 MB) nicht bei jedem Tipp synchron schreiben, sondern gebündelt kurz danach bzw. spätestens beim Verlassen der App.
+   Die Warteschlange Q wird weiterhin sofort gesichert – es geht also nichts verloren. Ist der Speicher voll, werden alte Monate
+   (liegen ja im Repo) aus der Kopie weggelassen, statt gar nicht zu speichern (07.12.2026). */
+function saveCNow(){clearTimeout(saveC.t);saveC.t=0;if(LS.set("cache",C))return;
+ const keep=EK.add(TODAY(),-62).slice(0,7),months={};for(const m in C.months)if(m>=keep)months[m]=C.months[m];
+ if(!LS.set("cache",{...C,months}))console.warn("Cache voll")}
+const saveC=()=>{if(!saveC.t)saveC.t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(saveCNow)},400)},saveQ=()=>LS.set("queue",Q);
+addEventListener("pagehide",()=>{if(saveC.t)saveCNow()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&saveC.t)saveCNow()});
 const $=id=>document.getElementById(id),h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Absicherung: ein ungültiges Datum zeigt „–“ statt „Invalid Date“ und wird gemeldet */
 for(const m of ["toLocaleDateString","toLocaleString","toLocaleTimeString"]){const o=Date.prototype[m];Date.prototype[m]=function(...a){if(isNaN(this)){console.warn("Ungültiges Datum",new Error().stack);return"–"}return o.apply(this,a)}}
@@ -1237,9 +1245,9 @@ async function loadBls(force){
  catch(e){if(c)try{BLS=JSON.parse(c);if(m)BLSM=JSON.parse(m)}catch(x){}}}
 function setStatus(){const e=$("st");if(!e)return;
  const syn=C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):null;
- e.className="stat"+(status==="offline"||Q.length?" w":"")+(BIGT.includes(view)?" q":"");
+ e.className="stat"+(status==="offline"||Q.length||(uhrStand()&&uhrStand().stale&&!BIGT.includes(view))?" w":"")+(BIGT.includes(view)?" q":"");
  e.innerHTML=busy?`<span class="spin">↻</span> speichert …`:status==="lädt"?`<span class="spin">↻</span> aktualisiert …`:
-  status==="offline"?`Offline – ${Q.length?Q.length+" Änderung(en) warten":"letzter Stand"}`:Q.length?`${Q.length} Änderung(en) warten`:syn?`Garmin-Stand ${syn}${syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""}`:""}
+  status==="offline"?`Offline – ${Q.length?Q.length+" Änderung(en) warten":"letzter Stand"}`:Q.length?`${Q.length} Änderung(en) warten`:syn?(uhrStand()&&uhrStand().stale?`Uhr zuletzt ${uhrStand().t} synchronisiert`:`Garmin-Stand ${syn}`)+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
 
 /* ===== Berechnungen ===== */
 const GW=()=>{const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},k=Object.keys(d).filter(x=>d[x].weight).sort().pop(),m=Object.keys(w).filter(x=>w[x]).sort().pop();
@@ -1298,6 +1306,13 @@ function closeDrawer(){$("drawer").classList.remove("on");$("scrim").classList.r
 const TABS=[["tag","book","Heute"],["meintag","run","Training"],["todos","todo","Todos"],["gesund","pulse","Gesundheit"],["mehr","grid","Mehr"]];
 const tabOf=v=>v==="plan"?"meintag":TABS.some(t=>t[0]===v)?v:"mehr";
 function tabDir(a,b){const i=TABORD.indexOf(a),j=TABORD.indexOf(b);return i<0||j<0||i===j?"":j>i?" tnl":" tnr"}
+/* Absturzschutz (07.12.2026): Fehler in einer Ansicht zeigen eine Karte statt einer leeren/abgestürzten App; Fehler werden
+   lokal protokolliert (Profil → „Fehlerprotokoll“), damit man sie nachvollziehen kann. */
+function errLog(msg,stack){try{const L=LS.get("errlog",[]);if(L.length&&L[L.length-1].m===msg){L[L.length-1].n=(L[L.length-1].n||1)+1}else L.push({t:Date.now(),m:String(msg).slice(0,300),s:String(stack||"").split("\n").slice(0,4).join(" | ").slice(0,500),v:view});LS.set("errlog",L.slice(-20))}catch(e){}}
+addEventListener("error",e=>{if(e&&e.message)errLog(e.message,e.error&&e.error.stack)});
+addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&!r.auth)errLog("Promise: "+(r.message||r),r&&r.stack)});
+function safeView(f){try{return f()}catch(e){console.error(e);errLog(e.message,e.stack);
+ return`<div class="card pad"><h3>Hier ist etwas schiefgelaufen</h3><p class="s mute">Diese Ansicht konnte nicht angezeigt werden (${h(e.message)}). Deine Einträge sind sicher.</p><div class="row my10"><button class="btn" data-go="tag">Zum Tagebuch</button><button class="btn" data-reload="1">Neu laden</button></div></div>`}}
 function render(){
  if(!CFG.token)return;if(!/^\d{4}-\d\d-\d\d$/.test(cur)||isNaN(new Date(cur+"T12:00:00")))cur=TODAY();calcAus();
  const a=$("app"),T=TODAY(),food=["tag","kal","verlauf","rezepte","ideen","lm","profil"].includes(view),sk=streaks();
@@ -1311,7 +1326,7 @@ function render(){
  const open=tdOpen(),on=tabOf(view);
  const oldNav=a.querySelector(".tabs");
  a.innerHTML=`<div class="top"><button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>${head}${right}</div>
- <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,todos:vTodos,gesund:vGesund,stat:vStat})[view]()}</main>
+ <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
@@ -1334,9 +1349,10 @@ function vTag(sk=streaks()){
  const more=[["fib","Ballaststoffe"],["sug","Zucker"],["salt","Salz"]].map(([k,l])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null,lim=k!=="fib";
   return`<div class="mrow"><div class="t"><span>${l}</span><span><b>${n1(v)}</b> ${lim?"/ max. ":"/ "}${n1(g)} g</span></div><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a?COL[a]:"var(--grid)"}"></i></div></div>`}).join("");
  o+=`<div class="card"><div class="hero">${ringSvg(t.kcal?i.s.kcal/t.kcal:0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),left>=0?"kcal übrig":"kcal zu viel")}
-  <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
+  <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
   ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
   ${i.d>T?`<p class="s mute ringnote">Aktivkalorien kommen am Tag selbst dazu.</p>`:""}
+  ${i.d===T&&uhrStand()&&uhrStand().stale?`<p class="s warn ringnote">${ic("sync")} Die Uhr hat zuletzt um ${uhrStand().t} mit Garmin Connect synchronisiert – Aktivkalorien und Schritte danach fehlen noch. Garmin Connect auf dem iPhone öffnen (Uhr verbinden), dann hier ↻ Garmin-Sync.</p>`:""}
   <div class="mac">${mac}</div>
   ${i.d<=T?`<details class="more"><summary>So entsteht dein Ziel ›</summary>${burnRow(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
   <details class="more"><summary>Weitere Nährwerte ›</summary>${more}<button class="btn w mt10" data-micro="1">Vitamine & Mineralstoffe ›</button></details></div>`;
@@ -1442,6 +1458,10 @@ function weekCard(){const p=prof(),adj=EK.goalAdj(p),{bal,n}=balance(7,adj);
  return`<div class="card"><h2 style="margin-bottom:2px"><span style="color:${col}">${word}</span><small>${fg(Math.max(0,gB))} von ${fg(gG)}</small></h2>
  <div class="wkbar"><i style="width:${fill*100}%;background:${col}"></i><s style="left:${tick*100}%"></s></div>
  <p class="s mute" style="margin:0">Letzte 7 Tage${n<7?` (${n} erfasst)`:""}${wt?` · Waage ${sg(wt.perWeek*1000)}/Woche`:""}${gX!=null?` · so weiter: ${gX>=0?"−":"+"}${fg(gX)}`:""}</p></div>`}
+/* Echter Datenstand der Uhr: Garmin liefert für heute nur bis zur letzten Synchronisierung Uhr → Garmin Connect (days[d].wend).
+   „Garmin-Stand“ (store.synced) ist nur der Abruf der App und sagt darüber nichts. Veraltet = Uhrdaten enden >90 Min vor dem Abruf. */
+function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=C.store&&C.store.synced;
+ if(!x||!x.wend||!sy)return null;const lag=sy-x.wend;return{t:new Date(x.wend*1000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),stale:lag>90*60,lag}}
 /* Heute, aber der letzte Garmin-Sync ist von gestern → Ziel noch ohne heutige Aktivkalorien */
 const noGarmin=i=>{const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null;return i.d===TODAY()&&sy&&EK.day(sy)!==i.d};
 /* Verbrannt laut Garmin – Aktivkalorien hervorgehoben */
@@ -1449,8 +1469,9 @@ const noGarmin=i=>{const sy=C.store&&C.store.synced?new Date(C.store.synced*1000
 function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.orig:t.kcal)-t.train,bonusL=t.bonusAll?"aktiv verbrannt":"Training";
  const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null,isT=i.d===TODAY(),
   /* Der letzte Sync stammt von einem früheren Tag: für heute gibt es noch keine Garmin-Werte – nicht „0 · Stand 22:52“ zeigen */
-  noData=isT&&sy&&EK.day(sy)!==i.d,
-  syn=isT&&sy?(noData?"noch keine Werte von heute<br>letzter Sync "+sy.toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"Stand "+sy.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})):"";
+  us=isT?uhrStand():null,
+  noData=isT&&sy&&(EK.day(sy)!==i.d||(us&&us.stale&&!t.train)),
+  syn=isT&&sy?(noData?(us&&us.stale?"Uhr zuletzt "+us.t+" synchronisiert":"noch keine Werte von heute<br>letzter Sync "+sy.toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})):us&&us.stale?"Uhr-Stand "+us.t:"Stand "+sy.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})):"";
  return`<div class="burn${t.aus?" b4":""}"><div><b>${n0(grund)}</b><span>Grundziel</span></div>${t.aus?`<div><b style="color:var(--y)">− ${n0(t.aus)}</b><span>↺ Ausgleich</span></div>`:""}
  <div class="fire${noData?" na":""}"><b>+ ${ic("flame")} ${noData?"–":n0(t.train)}</b><span>${noData?"":bonusL}${syn?`${noData?"":"<br>"}${syn}`:""}</span></div>
  <div><b>= ${n0(t.kcal)}</b><span>dein Ziel ${isT?(noData?"(vorläufig)":"heute"):""}</span></div></div>`}
@@ -1592,7 +1613,8 @@ function vProfil(){
  ${designCard()}${pnCard()}
  <div class="card"><h2>Verbindung</h2><p class="s mute" style="margin:0 0 10px">Repo ${h(CFG.repo)} · ${Q.length?Q.length+" Änderung(en) warten":"alles gespeichert"}</p>
  <div class="row"><button class="btn" data-reload="1">Neu laden</button><button class="btn" data-blsload="1">Datenbank aktualisieren</button></div>
- <button class="btn d w" style="margin-top:8px" data-logout="1">Token entfernen</button></div>
+ <button class="btn d w" style="margin-top:8px" data-logout="1">Token entfernen</button>
+ ${(()=>{const L=LS.get("errlog",[]);return L.length?`<details class="more"><summary>Fehlerprotokoll (${L.length}) ›</summary>${L.slice().reverse().map(x=>`<p class="s mute" style="margin:6px 0;word-break:break-word"><b>${new Date(x.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b> · ${h(x.v||"")}${x.n>1?" · "+x.n+"×":""}<br>${h(x.m)}</p>`).join("")}<button class="btn w mt10" data-errclr="1">Protokoll leeren</button></details>`:""})()}</div>
  <p class="foot">Lebensmitteldaten: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, CC BY 4.0 – DOI 10.25826/Data20251217-134202-0 · Open Food Facts, ODbL (openfoodfacts.org). ${BLS?n0(BLS.length)+" BLS-Lebensmittel geladen.":"BLS wird geladen …"} ${SU.off?n0(SU.off.length)+" Markenprodukte offline.":""}</p>`}
 /* Offline-Start und Mitteilungen: Service Worker anmelden */
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -2596,6 +2618,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(b("[data-save]"))saveAmount();
  else if(b("[data-fav]"))toggleFav();
  else if(b("[data-sync]"))syncGarmin();
+ else if(b("[data-errclr]")){LS.set("errlog",[]);render()}
  else if(b("[data-reload]"))loadAll();
  else if(b("[data-blsload]")){loadBls(true);suLoadOff(true)}
  else if(b("[data-logout]")){if(confirm("Token von diesem iPhone entfernen?")){CFG.token="";LS.set("cfg",CFG);showSetup()}}});
@@ -2661,7 +2684,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="901d160";
+const APPV="c74576d";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

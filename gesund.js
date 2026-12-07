@@ -45,7 +45,7 @@ function gzRings(L){const r=[38,29,20],c=L.map((x,i)=>{const R=r[i],C2=2*Math.PI
   return`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${x.c}" stroke-opacity=".22" stroke-width="8"/><circle class="rg" style="--rc:${x.c}" cx="50" cy="50" r="${R}" fill="none" stroke="${x.c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.min(q,1)*C2} ${C2}" transform="rotate(-90 50 50)"/>`}).join("");
  return`<svg viewBox="0 0 100 100" class="gzr" aria-hidden="true">${c}</svg>`}
 const gzSeg=(k,cur,opts)=>`<div class="seg mb12">${opts.map(([v,l])=>`<button data-${k}="${v}" class="${cur===v?"on":""}">${l}</button>`).join("")}</div>`;
-const gzStand=()=>C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"–";
+const gzStand=()=>{const u=typeof uhrStand==="function"?uhrStand():null;return u&&u.stale?`Uhr zuletzt ${u.t} synchronisiert`:"Garmin-Stand "+(C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"–")};
 
 /* ===================== Training ===================== */
 function gzPhase(){const m=C.plan&&C.plan.meta||{},T=TODAY(),ph=(m.phases||[]).find(p=>p.from<=T&&T<=p.to),race=m.race||{};
@@ -81,7 +81,7 @@ function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></
  if(C.anp&&C.anp.fazit)o+=`<div class="card"><details class="more" style="margin:0"><summary><b style="color:var(--ink)">Einschätzung</b> <small class="mute">${h(C.anp.stand||"")}</small> ›</summary>${bullets(C.anp.fazit)}</details></div>`;
  const last=A.slice().sort((a,b)=>(a.date+(a.t0||""))<(b.date+(b.t0||""))?1:-1).slice(0,6);
  if(last.length)o+=`<div class="card"><h2>Letzte Aktivitäten<button class="btn sm" data-go="stat">Statistik ›</button></h2>${last.map(a=>{const f=`<div class="act"><span>${EMO[a.type]||ic("bolt")} ${tdLong(a.date)} · ${h(a.name||a.type)}</span><span>${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km):""}</span></div>`;return typeof lbRow==='function'?lbRow(a,f):f}).join("")}</div>`;
- return o+`<div class="row mb"><button class="btn" data-sync="1">↻ Garmin-Sync</button><button class="btn" data-go="plan">Trainingsplan</button></div><p class="foot">Garmin-Stand ${gzStand()}.</p>`}
+ return o+`<div class="row mb"><button class="btn" data-sync="1">↻ Garmin-Sync</button><button class="btn" data-go="plan">Trainingsplan</button></div><p class="foot">${gzStand()}.</p>`}
 
 /* ===================== Gesundheit ===================== */
 /* Jeder Wert ist eine Karte (wie in Apple Health): Name, aktueller Wert, kurze Einordnung, Mini-Verlauf.
@@ -159,13 +159,14 @@ function gzWTrend(){const L=gzRange(28),v=gzSer("gewicht",L).filter(x=>x!=null);
  const good=goal?(goal<v[v.length-1]?d<0:d>0):null;return tone(Math.abs(d)<.3?"g":good?"g":"y",`${d>0?"+":""}${n1(d)} kg in 4 Wochen`)}
 function vGesund(){if(!C.store)return`<div class="lt"><div><h2>Gesundheit</h2></div></div><div class="card">Noch keine Garmin-Daten geladen.</div>`;
  const T=TODAY(),D=d=>gzDay(d),td=D(T);
- let o=`<div class="lt"><div><h2>Gesundheit</h2><small>Garmin-Stand ${gzStand()}</small></div></div>`;
+ let o=`<div class="lt"><div><h2>Gesundheit</h2><small>${gzStand()}</small></div></div>`;
  const mon=EK.monday(T);let im=0;for(let k=0;k<7;k++){const d=EK.add(mon,k);if(d>T)break;const x=D(d);im+=(x.int_mod||0)+2*(x.int_vig||0)}
  const st=td.steps,sg=td.steps_goal||8000,fl=td.floors,fg=td.floors_goal||10;
  o+=`<div class="card gzring">${gzRings([{q:st!=null?st/sg:0,c:"#ff2d55"},{q:im/150,c:"#30d158"},{q:fl!=null?fl/fg:0,c:"#0a84ff"}])}
  <div class="gzrl"><div><i style="background:#ff2d55"></i><span>Schritte</span><b>${st!=null?n0(st):"–"}<small> / ${n0(sg)}</small></b></div>
  <div><i style="background:#30d158"></i><span>Intensität (Woche)</span><b>${n0(im)}<small> / 150 Min</small></b></div>
- <div><i style="background:#0a84ff"></i><span>Etagen</span><b>${fl!=null?n0(fl):"–"}<small> / ${n0(fg)}</small></b></div></div></div>`;
+ <div><i style="background:#0a84ff"></i><span>Etagen</span><b>${fl!=null?n0(fl):"–"}<small> / ${n0(fg)}</small></b></div>
+ <div><i style="background:#ff9f0a"></i><span>Aktive Kalorien</span><b>${td.kcal_active!=null&&(td.kcal_active>0||!(typeof uhrStand==="function"&&uhrStand()&&uhrStand().stale))?n0(td.kcal_active):"–"}<small> kcal</small></b></div></div></div>`;
  /* Zusammenfassung: was heute auffällt, in einem Satz */
  const R=["schlaf","hrv","rhr","bb"].map(k=>{const l=gzLastM(k,1);return l?[k,gzRate(k,l.v,l.d,l.r)]:null}).filter(x=>x&&x[1]);
  const bad=R.filter(x=>x[1][0]==="r"),mid=R.filter(x=>x[1][0]==="y"),lvl=bad.length?"r":mid.length?"y":"g";

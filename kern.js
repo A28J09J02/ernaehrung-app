@@ -23,7 +23,10 @@
    abschaltbar (Profil: ausgleich=false, je Tag: ausTage), mehrere Cheat Days hintereinander zählen als Block (cheat). */
 const EK=(()=>{
  const pad=n=>String(n).padStart(2,"0"),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
- const add=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return day(d)};
+ /* Datumsrechnung wird sehr oft mit denselben Werten aufgerufen (Streak, Ausgleich, Ziele je Tag) – Ergebnis merken (07.12.2026) */
+ const ADDM=new Map();
+ const add=(s,n)=>{const k=s+"|"+n;let v=ADDM.get(k);if(v!==undefined)return v;
+  const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);v=day(d);if(ADDM.size>20000)ADDM.clear();ADDM.set(k,v);return v};
  /* Montag der Woche (Mo–So) zu einem Datum JJJJ-MM-TT */
  const monday=s=>add(s,-((new Date(s+"T12:00:00").getDay()+6)%7));
  const MEALS=[["fr","Frühstück"],["mi","Mittagessen"],["ab","Abendessen"],["sn","Snacks"]];
@@ -64,8 +67,14 @@ const EK=(()=>{
  /* typische Aktivkalorien pro Tag (Median 14 Tage) – nur zur Einordnung */
  function activeMed(days,today){const v=[];for(let i=1;i<=14;i++){const x=days&&days[add(today,-i)];if(x&&x.kcal>1200&&x.kcal_active!=null)v.push(x.kcal_active)}return med(v)}
  /* alle drei Basiswerte (ohne Training) */
- function bases(p,g){p=prof(p);return{formel:bmr(p)*pal(p),yazio:p.yazio?+p.yazio:null,
-  garmin:g?garminBase(g.days,g.acts,g.today):null,aktiv:g?activeMed(g.days,g.today):null,bmr:bmr(p),pal:pal(p)}}
+ /* hängt nicht vom Datum ab → je Garmin-Datenstand (days-Objekt) und Profil nur einmal rechnen (07.12.2026: Streak rief das für jeden Tag neu auf) */
+ const BASEM=new WeakMap(),BASE0=new Map();
+ function bases(p,g){p=prof(p);const key=JSON.stringify(p)+"|"+(g?g.today:""),M=g&&g.days?(BASEM.get(g.days)||(BASEM.set(g.days,new Map()),BASEM.get(g.days))):BASE0;
+  let r=M.get(key);if(r&&(!g||r.acts===g.acts))return r.v;
+  if(M.size>50)M.clear();
+  const v={formel:bmr(p)*pal(p),yazio:p.yazio?+p.yazio:null,
+  garmin:g?garminBase(g.days,g.acts,g.today):null,aktiv:g?activeMed(g.days,g.today):null,bmr:bmr(p),pal:pal(p)};
+  M.set(key,{v,acts:g&&g.acts});return v}
  /* Tagesziel; g = {days, acts, today, plan?} aus den Garmin-Daten (darf fehlen).
     Künftige Tage: Trainingskalorien aus dem Plan geschätzt. Untergrenze: nie unter dem Grundumsatz. */
  function target(p,g,date){
@@ -74,7 +83,7 @@ const EK=(()=>{
   let adj=src==="yazio"?0:goalAdj(p),floored=false;
   if(base+adj<b.bmr){adj=Math.round(b.bmr-base);floored=true}
   let tr=0;const all=src==="garmin";
-  if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?x.kcal_active:trainKcal(g.acts,date)):trainKcal(g.acts,date)}
+  if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?Math.max(x.kcal_active,trainKcal(g.acts,date)):trainKcal(g.acts,date)):trainKcal(g.acts,date)}
   return{kcal:Math.round(base+adj+tr),base:Math.round(base),adj,train:Math.round(tr),bonusAll:all,floored,src,wanted:p.src,bases:b}}
  function macros(p,kcal){
   p=prof(p);
