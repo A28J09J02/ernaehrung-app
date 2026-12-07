@@ -96,6 +96,9 @@ function placeLamp(){const nav=document.querySelector(".tabs"),lamp=nav&&nav.que
 (function flicker(){setTimeout(()=>{const n=document.querySelector(".tabs");
  if(n&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches){n.classList.add("flick");setTimeout(()=>n.classList.remove("flick"),800)}flicker()},22000+Math.random()*20000)})();
 addEventListener("resize",()=>{LAMP.x=null;placeLamp()});
+/* Lampe nach Rückkehr in die App / nach dem Laden der Schrift neu ausrichten (sonst sitzt sie ggf. neben dem Reiter) */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(placeLamp,80)});addEventListener("pageshow",()=>setTimeout(placeLamp,80));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeLamp());
 
 /* ---------- Kleiner Funkenregen beim Abhaken ---------- */
 function burst(el,col){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=el.getBoundingClientRect(),n=10;

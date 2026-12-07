@@ -102,7 +102,7 @@ const EK=(()=>{
     verlängert, der Rest verfällt. Zurückgezahltes wird dem ÄLTESTEN Cheat Day zuerst gutgeschrieben (c.credit/c.open).
     Liegt ein Ausgleichstag selbst wieder drüber, wird dessen Überschuss ebenso weiterverteilt – es geht nichts verloren.
     Liegt ein Tag UNTER seinem angepassten Ziel, senkt das den noch offenen Ausgleich der Folgetage (siehe saving()); was darüber
-    hinausgeht, ist Bonus und wird nicht übertragen. opt.live=true: der laufende Tag wird schon als Einsparung mitgerechnet (Vorschau).
+    hinausgeht (bzw. über 350 kcal/Tag), ist Bonus und wird nicht übertragen. opt.live=true: der laufende Tag wird schon als Einsparung mitgerechnet (Vorschau).
     Mehrere Cheat Days hintereinander zählen als Block: Ein Cheat Day trägt selbst nie einen Ausgleich (sein Ziel wird
     nicht gesenkt) – verteilt wird erst auf die Tage NACH dem letzten Cheat Day. Cheat Day ist ein abgeschlossener Tag,
     der über seinem eigenen (ungesenkten) Ziel liegt (außerhalb ±10 %), oder ein im Profil markierter Tag (auch heute/künftig).
@@ -113,7 +113,7 @@ const EK=(()=>{
     (Streak, Kalender, Tage im Ziel, Ausgleich, Durchschnitte, Erinnerungen) – die Einträge selbst bleiben sichtbar. */
  const VOLL=.5;
  function voll(eaten,target){return target>0?(+eaten||0)>=VOLL*target:(+eaten||0)>0}
- const AUS={DAYS:3,TARGET:14,MAXDAYS:21,CAP:250,PCT:.2,MINRATE:60};
+ const AUS={DAYS:3,TARGET:14,MAXDAYS:21,CAP:250,PCT:.2,MINRATE:60,SAVE:350};
  function weight(pd){if(!pd)return 1;if(pd.type==="rest")return .6;if((pd.type==="run"||pd.type==="race")&&pd.km)return Math.min(3,1+pd.km/10);
   if(pd.type==="gym")return 1.5;if(pd.type==="flex")return 1.2;return 1}
  const ausSet=p=>({on:!(p&&p.ausgleich===false),tage:(p&&p.ausTage)||{},cheat:new Set((p&&p.cheat)||[])});
@@ -123,13 +123,13 @@ const EK=(()=>{
   const isCheat=x=>mark.has(x.d)||(x.d<today&&x.has&&x.eaten>x.target&&ampel("kcal",x.eaten,x.target)!=="g");
   /* Eingespart: Liegt ein vollständig eingetragener Tag UNTER seinem (angepassten) Ziel, senkt das den noch offenen Ausgleich
      der Folgetage – im Verhältnis zu dem, was dort noch offen ist (dort darfst du entsprechend mehr essen). Höchstens so viel wie
-     offen ist, pro Tag nie mehr als die Verteil-Grenze (20 % des Ziels bzw. 500 kcal). Der Rest ist „Bonus“: wird NICHT auf andere
+     offen ist, pro Tag höchstens AUS.SAVE (350 kcal, seit 07.12.2026; vorher wie die Verteil-Grenze 250 kcal bzw. 20 %). Der Rest ist „Bonus“: wird NICHT auf andere
      Tage übertragen (du willst abnehmen), zählt aber in der Wochenbilanz. credits[Tag]={saved,used,bonus,to:[[Tag,kcal]]},
      eased[Tag]=[[Spartag,kcal]] = um wie viel der Ausgleich dieses Tages dadurch kleiner wurde. */
   function saving(i){const x=L[i],adjT=x.target-(share[x.d]||0);
    if(!x.has||mark.has(x.d)||!(x.eaten<adjT))return;
    const saved=Math.round(adjT-x.eaten);if(saved<1)return;
-   const ys=L.slice(i+1).filter(y=>(share[y.d]||0)>0),tot=ys.reduce((a,y)=>a+share[y.d],0),use=Math.max(0,Math.min(saved,AUS.CAP,x.target*AUS.PCT,tot)),to=[];
+   const ys=L.slice(i+1).filter(y=>(share[y.d]||0)>0),tot=ys.reduce((a,y)=>a+share[y.d],0),use=Math.max(0,Math.min(saved,AUS.SAVE,tot)),to=[];
    if(use>0)for(const y of ys){const old=share[y.d],cut=use*old/tot,f=(old-cut)/old;
     share[y.d]=old-cut;
     for(const z of carry[y.d]||[])z[1]*=f;

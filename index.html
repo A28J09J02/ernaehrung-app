@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=8f39343"></script>
+<script src="design.js?v=901d160"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=8f39343"></script>
-<script src="todos.js?v=8f39343"></script>
-<script src="gesund.js?v=8f39343"></script>
-<script src="lauf.js?v=8f39343"></script>
-<script src="mitteilungen.js?v=8f39343"></script>
-<script src="suche.js?v=8f39343"></script>
-<script src="gefuehl.js?v=8f39343"></script>
+<script src="kern.js?v=901d160"></script>
+<script src="todos.js?v=901d160"></script>
+<script src="gesund.js?v=901d160"></script>
+<script src="lauf.js?v=901d160"></script>
+<script src="mitteilungen.js?v=901d160"></script>
+<script src="suche.js?v=901d160"></script>
+<script src="gefuehl.js?v=901d160"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1118,7 +1118,7 @@ const saveC=()=>{if(!LS.set("cache",C))console.warn("Cache voll")},saveQ=()=>LS.
 const $=id=>document.getElementById(id),h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Absicherung: ein ungültiges Datum zeigt „–“ statt „Invalid Date“ und wird gemeldet */
 for(const m of ["toLocaleDateString","toLocaleString","toLocaleTimeString"]){const o=Date.prototype[m];Date.prototype[m]=function(...a){if(isNaN(this)){console.warn("Ungültiges Datum",new Error().stack);return"–"}return o.apply(this,a)}}
-const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),14); /* bis zu 14 Tage im Voraus eintragen */
+const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),31); /* bis zu 31 Tage im Voraus (Kalender: sehen, wie weit der Ausgleich reicht; eintragen zum Vorausplanen) */
 let cur=TODAY(),view=LS.get("view","tag"),range=7,calM=TODAY().slice(0,7),lmTab="eigen",status="",busy=false;
 if(view==="dash")view="stat";if(!["tag","kal","verlauf","rezepte","ideen","lm","profil","meintag","plan","todos","gesund","stat"].includes(view))view="tag";
 /* Einsprung über die Adresse (z. B. aus einer Mitteilung: …/#todos) */
@@ -1250,7 +1250,7 @@ const entries=d=>(C.months[d.slice(0,7)]||{})[d]||[];
 /* Ausgleich (siehe Rechenkern): Überschüsse werden auf Folgetage verteilt und senken dort das Ziel. Einmal je Darstellung berechnet. */
 let AUSR={share:{},cheats:{},carry:{}};
 function calcAus(){const p=prof(),g=G(),L=[];
- for(let k=-45;k<=26;k++){const d=EK.add(TODAY(),k),e=entries(d),eaten=EK.sum(e).kcal,target=EK.target(p,g,d).kcal;L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(planDay(d))})}
+ for(let k=-45;k<=40;k++){const d=EK.add(TODAY(),k),e=entries(d),eaten=EK.sum(e).kcal,target=EK.target(p,g,d).kcal;L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(planDay(d))})}
  /* live: der heutige Tag zählt schon jetzt als Einsparung („Stand jetzt“), wenn er unter dem Ziel liegt – das senkt den offenen Ausgleich der Folgetage */
  AUSR=EK.ausgleich(L,TODAY(),EK.ausSet(C.profil),{live:true})}
 function info(d){const e=entries(d),s=EK.sum(e),p=prof(),t0=EK.target(p,G(),d),gd=C.store&&C.store.days[d],done=d<TODAY();
@@ -1476,6 +1476,11 @@ function delEntry(id){const e=entries(cur).find(x=>x.id===id);if(!e)return;const
  change(pMonth(d),{t:"del",d,id});toast(`„${e.name}“ gelöscht`,4500,"Rückgängig",()=>change(pMonth(d),{t:"add",d,e}))}
 
 /* ===== Kalender ===== */
+/* Wie weit reicht der noch offene Ausgleich? Summe ab heute und letzter Tag mit gesenktem Ziel (antippen springt in den Monat) */
+function ausLeft(T){const sh=AUSR.share||{},ds=Object.keys(sh).filter(d=>d>=T&&sh[d]>=1).sort();if(!ds.length)return"";
+ const sum=ds.reduce((a,d)=>a+sh[d],0),last=ds[ds.length-1],cut=EK.add(T,-EK.AUS.MAXDAYS),
+  lost=Object.entries(AUSR.cheats||{}).filter(([d,c])=>d>=cut&&c.state!=="off"&&c.left>0).reduce((a,[,c])=>a+c.left,0);
+ return`<button class="hint acc" data-cal="${last.slice(0,7)}" style="width:100%;font:inherit;color:inherit;margin:10px 0 0">↺<span style="flex:1;text-align:left">Offener Ausgleich: <b>${n0(sum)} kcal</b> auf ${ds.length} ${ds.length===1?"Tag":"Tage"} verteilt – bis <b>${wd(last)} ${dm(last)}</b> (Ø ${n0(sum/ds.length)} kcal/Tag weniger)${lost>=50?`. ${n0(lost)} kcal passen nicht mehr hinein (max. ${EK.AUS.CAP} kcal/Tag, ${EK.AUS.MAXDAYS} Tage) und verfallen.`:""}</span></button>`}
 function vKal(){
  const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,nd=new Date(y,m,0).getDate(),T=TODAY(),sk=streaks();
  let cells=["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="h">${x}</div>`).join("")+Array(off).fill('<button class="x" tabindex="-1"></button>').join("");
@@ -1487,9 +1492,9 @@ function vKal(){
  const pm=EK.add(calM+"-01",-1).slice(0,7),nm=EK.add(calM+"-28",5).slice(0,7);
  return`<div class="card"><div class="kp"><div><b class="ct">${ic("flame")}${sk.n}</b><span>Streak aktuell</span></div><div><b>${sk.best}</b><span>Rekord (Tage)</span></div><div><b>${cnt.g}</b><span>Tage im Ziel</span></div></div></div>
  <div class="card"><div class="dnav" style="border:0;margin-bottom:8px"><button class="ib" data-cal="${pm}" aria-label="Vormonat">‹</button><button class="calttl" data-cal="${T.slice(0,7)}" aria-label="Zurück zum aktuellen Monat"><b>${MON[m-1]} ${y}</b>${calM!==T.slice(0,7)?`<em>Heute</em>`:""}</button><button class="ib" data-cal="${nm}" aria-label="Folgemonat" ${nm>MAXD().slice(0,7)?"disabled":""}>›</button></div>
- <div class="cal">${cells}</div>
+ <div class="cal">${cells}</div>${ausLeft(T)}
  <div class="leg"><span><i style="background:var(--g)"></i>Ziel ±10 % (${cnt.g})</span><span><i style="background:var(--y)"></i>±20 % (${cnt.y})</span><span><i style="background:var(--r)"></i>deutlich daneben (${cnt.r})</span><span><i style="background:var(--acc-bg)"></i>heute/geplant</span><span><i class="lu"></i>zu wenig eingetragen${cnt.u?` (${cnt.u})`:""}</span><span><i style="background:var(--grid)"></i>nicht erfasst</span></div></div>
- <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 14 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % bzw. 500 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
+ <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 31 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % des Ziels bzw. 250 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (bis 350 kcal pro Tag; dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
 
 /* ===== Verlauf ===== */
 function vVerlauf(){
@@ -2627,11 +2632,36 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
  const fix=()=>{if(ed())return;const y=scrollY;scrollTo(0,y+1);scrollTo(0,y);const t=document.querySelector(".tabs");if(t){t.style.display="none";void t.offsetHeight;t.style.display=""}};
  addEventListener("focusout",()=>{setTimeout(fix,120);setTimeout(fix,500)});
  const vv=window.visualViewport;if(vv)vv.addEventListener("resize",()=>{if(!ed()&&vv.scale<=1.01&&vv.height<innerHeight-80)setTimeout(fix,150)})})();
+/* Untere Leiste verrutscht (07.12.2026): iOS liefert nach Tastatur, App-Wechsel oder Sperrbildschirm manchmal einen verkürzten
+   Bildbereich oder einen Rand unten (safe-area) von 0 – die Leiste hängt dann zu hoch bzw. zu tief, bis die App neu startet.
+   Selbstkorrektur: größte gesehene Bildhöhe und größten Rand unten merken (je Ausrichtung) und die Leiste per „translate“
+   genau an den unteren Rand schieben, wenn sie abweicht. Nur wenn nichts bearbeitet wird und nicht gezoomt ist. */
+(function(){const vv=window.visualViewport;if(!vv)return;
+ /* nur als Homescreen-App: in Safari ändert die ein-/ausfahrende Adressleiste die Bildhöhe ganz normal */
+ if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches||/[?&]tabstest/.test(location.search)))return;
+ const ed=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
+ const pr=document.createElement("div");pr.setAttribute("aria-hidden","true");
+ pr.style.cssText="position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+ document.body.appendChild(pr);
+ const M={};let tm=null;
+ function chk(){const t=document.querySelector(".tabs");if(!t||document.hidden)return;
+  const k=innerWidth>innerHeight?"q":"h",m=M[k]=M[k]||{h:0,s:0},sab=pr.offsetHeight;if(sab>m.s)m.s=sab;
+  if(ed()||vv.scale>1.01){t.style.translate="";return}
+  const vh=vv.offsetTop+vv.height;if(vh>m.h)m.h=vh;
+  t.style.translate="";const cs=getComputedStyle(t);if(cs.position!=="fixed")return;
+  const want=m.h-(parseFloat(cs.bottom)||0)-(m.s-sab),dy=Math.round(want-t.getBoundingClientRect().bottom);
+  if(Math.abs(dy)>3&&Math.abs(dy)<500)t.style.translate="0 "+dy+"px"}
+ const later=(ms)=>{clearTimeout(tm);tm=setTimeout(chk,ms||120)};
+ vv.addEventListener("resize",()=>later(150));
+ addEventListener("orientationchange",()=>later(400));addEventListener("pageshow",()=>later(60));addEventListener("focusout",()=>later(600));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){later(60);setTimeout(chk,700)}});
+ addEventListener("scroll",()=>later(250),{passive:true});
+ window.tabsCheck=chk;setTimeout(chk,300)})();
 /* Tipp-Zeile im Tagebuch nur bei den ersten 5 Starts */
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="8f39343";
+const APPV="901d160";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
