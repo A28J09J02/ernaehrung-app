@@ -128,7 +128,7 @@ const EK=(()=>{
  const ausSet=p=>({on:!(p&&p.ausgleich===false),tage:(p&&p.ausTage)||{},cheat:new Set((p&&p.cheat)||[])});
  function ausgleich(days,today,set,opt){
   set=set||{};opt=opt||{};const on=set.on!==false,tage=set.tage||{},mark=set.cheat||new Set();
-  const L=days.slice().sort((a,b)=>a.d<b.d?-1:1),idx=Object.fromEntries(L.map((x,i)=>[x.d,i])),share={},cheats={},carry={},credits={},eased={};
+  const L=days.slice().sort((a,b)=>a.d<b.d?-1:1),idx=Object.fromEntries(L.map((x,i)=>[x.d,i])),share={},cheats={},carry={},credits={},eased={},shifts={};
   const isCheat=x=>mark.has(x.d)||(x.d<today&&x.has&&x.eaten>x.target&&ampel("kcal",x.eaten,x.target)!=="g");
   /* Eingespart: Liegt ein vollständig eingetragener Tag UNTER seinem (angepassten) Ziel, senkt das den noch offenen Ausgleich
      der Folgetage – im Verhältnis zu dem, was dort noch offen ist (dort darfst du entsprechend mehr essen). Höchstens so viel wie
@@ -145,31 +145,51 @@ const EK=(()=>{
     for(const s of new Set((carry[y.d]||[]).map(z=>z[0]))){const c=cheats[s],e=c&&c.carriers.find(q=>q[0]===y.d);if(e){const a=e[1];e[1]=a*f;c.paid=(c.paid||0)+a-e[1]}}
     (eased[y.d]=eased[y.d]||[]).push([x.d,cut]);to.push([y.d,cut])}
    credits[x.d]={saved,used:Math.round(use),bonus:saved-Math.round(use),to}}
+  /* Verteilt rest kcal des Überschuss-Tages k (Eintrag c) auf die Tage nach L[i]; span0 = Start-Zeitraum, reicht der Deckel nicht, bis 31 Tage verlängert. Gibt den Rest zurück. */
+  function place(c,k,rest,i,span0){const after=L.slice(i+1).filter(y=>y.target>0&&!isCheat(y));
+   for(let span=Math.max(1,span0);span<=AUS.MAXDAYS&&rest>0;span++){
+    const cand=after.slice(0,span);if(!cand.length)break;
+    const room=y=>Math.max(0,Math.min(AUS.CAP,y.target*AUS.PCT)-(share[y.d]||0));
+    const W=cand.reduce((a,y)=>a+(room(y)>0?y.w||1:0),0);if(!W){continue}
+    let given=0;for(const y of cand){const r0=room(y);if(r0<=0)continue;const amt=Math.min(r0,Math.round(rest*(y.w||1)/W));if(amt<=0)continue;
+     share[y.d]=(share[y.d]||0)+amt;given+=amt;const ex=c.carriers.find(z=>z[0]===y.d);if(ex)ex[1]+=amt;else c.carriers.push([y.d,amt]);
+     (carry[y.d]=carry[y.d]||[]).push([k,amt])}
+    rest-=given;if(given===0)continue}
+   return rest}
+  /* Ausgleich nicht ganz geschafft, aber normales Ziel gehalten (08.12.2026, Jonas' Wunsch): Liegt ein Ausgleichstag über seinem
+     gesenkten Ziel, aber höchstens bei seinem NORMALEN Ziel, ist er kein Cheat Day, sondern ein normaler Tag, an dem der Ausgleich
+     nur zum Teil geklappt hat. Der nicht geschaffte Teil (moved = gegessen − gesenktes Ziel) bleibt beim ursprünglichen Überschuss-Tag offen
+     und rutscht nach hinten (gleiche Regeln: max. 250 kcal/Tag, bis 31 Tage nach diesem Tag); was unter dem normalen Ziel blieb
+     (paid = normales Ziel − gegessen), zählt als zurückgezahlt und senkt den offenen Ausgleich. Der Tag trägt danach nur noch paid → grün.
+     shifts[Tag]={aus,moved,paid,to:[[Tag,kcal]]}; mit opt.live für heute nur als Vorschau (preview:true, nichts verschoben). */
+  const shiftable=x=>{const sh=share[x.d]||0,adjT=x.target-sh;
+   return x.has&&sh>=1&&!mark.has(x.d)&&x.eaten>adjT&&x.eaten<=x.target&&ampel("kcal",x.eaten,adjT)!=="g"};
+  function shiftBack(i){const x=L[i],old=share[x.d],moved=Math.round(x.eaten-(x.target-old)),f=(old-moved)/old,by={},to={};
+   share[x.d]=old-moved;
+   for(const z of carry[x.d]||[]){by[z[0]]=(by[z[0]]||0)+z[1]*(1-f);z[1]*=f}
+   for(const k in by){const c=cheats[k];if(!c)continue;const e=c.carriers.find(q=>q[0]===x.d);if(e)e[1]*=f;
+    const s0=Object.fromEntries(Object.keys(share).map(d=>[d,share[d]]));
+    const n=c.carriers.filter(([d])=>d>x.d).length,rest=place(c,k,Math.round(by[k]),i,n);if(rest>10)c.left=(c.left||0)+rest;
+    for(const d in share)if(d>x.d&&share[d]-(s0[d]||0)>=1)to[d]=(to[d]||0)+share[d]-(s0[d]||0)}
+   shifts[x.d]={aus:Math.round(old),moved,paid:Math.round(old-moved),to:Object.entries(to).sort().map(([d,a])=>[d,Math.round(a)])}}
   for(let i=0;i<L.length;i++){const x=L[i];if(x.d>=today)break;
    saving(i);
+   if(shiftable(x)){shiftBack(i);continue}
    const adjT=x.target-(share[x.d]||0);
    if(!x.has||!(x.eaten>adjT)||ampel("kcal",x.eaten,adjT)==="g")continue;
    let rest=Math.round(x.eaten-adjT);const c={need:rest,carriers:[],left:0,paid:0};cheats[x.d]=c;
    /* verteilen? Ausnahme des Tages geht vor; ein Tag, der selbst einen Ausgleich trägt, reicht seinen Rest immer weiter */
    const dist=tage[x.d]!=null?!!tage[x.d]:(on||(share[x.d]||0)>0);
    if(!dist){c.state="off";c.until=x.d;continue}
-   const after=L.slice(i+1).filter(y=>y.target>0&&!isCheat(y));
    /* Richtwert: Überschuss ÷ 14 Tage, mindestens 60 kcal/Tag (kleine Beträge gehen schneller weg), höchstens 3 Tage Mindestlaufzeit; reicht der Deckel nicht, wird bis 31 Tage verlängert */
-   const span0=Math.min(AUS.TARGET,Math.max(AUS.DAYS,Math.ceil(rest/AUS.MINRATE)));
-   for(let span=span0;span<=AUS.MAXDAYS&&rest>0;span++){
-    const cand=after.slice(0,span);if(!cand.length)break;
-    const room=y=>Math.max(0,Math.min(AUS.CAP,y.target*AUS.PCT)-(share[y.d]||0));
-    const W=cand.reduce((a,y)=>a+(room(y)>0?y.w||1:0),0);if(!W){continue}
-    let given=0;for(const y of cand){const r0=room(y);if(r0<=0)continue;const amt=Math.min(r0,Math.round(rest*(y.w||1)/W));if(amt<=0)continue;
-     share[y.d]=(share[y.d]||0)+amt;given+=amt;const ex=c.carriers.find(z=>z[0]===y.d);if(ex)ex[1]+=amt;else c.carriers.push([y.d,amt]);
-     (carry[y.d]=carry[y.d]||[]).push([x.d,amt])}
-    rest-=given;if(given===0)continue}
+   rest=place(c,x.d,rest,i,Math.min(AUS.TARGET,Math.max(AUS.DAYS,Math.ceil(rest/AUS.MINRATE))));
    c.left=rest>10?rest:0}
   /* laufender Tag (nur Vorschau „Stand jetzt“): zählt nur als Einsparung, nie als neuer Überschuss – der wird erst am Tagesende verteilt */
-  if(opt.live&&idx[today]!=null)saving(idx[today]);
+  if(opt.live&&idx[today]!=null){const x=L[idx[today]];saving(idx[today]);
+   if(shiftable(x)){const sh=share[x.d],moved=Math.round(x.eaten-(x.target-sh));shifts[x.d]={aus:Math.round(sh),moved,paid:Math.round(sh-moved),to:[],preview:true}}}
   /* Zustand erst jetzt: Einsparungen können spätere Beträge verkleinern oder ganz auflösen (dann „Ausgeglichen“) */
   for(const k in cheats){const c=cheats[k];if(c.state==="off")continue;
-   c.carriers=c.carriers.filter(z=>z[1]>=1);
+   c.carriers=c.carriers.filter(z=>z[1]>=1).sort((a,b)=>a[0]<b[0]?-1:1);
    const done=c.carriers.filter(([d])=>d<today),logged=done.filter(([d])=>L[idx[d]]&&L[idx[d]].has);
    c.state=c.left>0?"part":done.length<c.carriers.length?"run":logged.length===done.length?"full":"part";
    c.until=c.carriers.length?c.carriers[c.carriers.length-1][0]:k}
@@ -190,7 +210,7 @@ const EK=(()=>{
    if(c.left>0)c.state="part";else if(c.open<1)c.state="full";else if(c.state==="full")c.state="run"}
   /* carry: zusammengefasst je Tag & Überschuss-Tag; Reste unter 1 kcal fallen weg */
   for(const k in carry){const m={};for(const[d,a]of carry[k])m[d]=(m[d]||0)+a;carry[k]=Object.entries(m).filter(([,a])=>a>=1);if(!(share[k]>=1)||!carry[k].length){delete carry[k];delete share[k]}}
-  return{share,cheats,carry,credits,eased}}
+  return{share,cheats,carry,credits,eased,shifts}}
  /* Lebensmittel-Bewertung (eigene, einfache Punkteregel – keine Wissenschaft, nur Orientierung). Grundlage: Nährwerte je 100 g.
     Punkte: Protein-Anteil an den kcal ≥ 30 % +2, ≥ 20 % +1, < 8 % −1 · leicht (≤ 100 kcal) +1, sehr kaloriendicht (≥ 400 kcal) −1 ·
     Ballaststoffe ≥ 3 g je 100 kcal oder ≥ 6 g +1 · Zucker > 22,5 g −2, > 12,5 g −1 (Ampelgrenzen der britischen Lebensmittelbehörde FSA);
