@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=e4b3444"></script>
+<script src="design.js?v=70f633c"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=e4b3444"></script>
-<script src="todos.js?v=e4b3444"></script>
-<script src="gesund.js?v=e4b3444"></script>
-<script src="lauf.js?v=e4b3444"></script>
-<script src="mitteilungen.js?v=e4b3444"></script>
-<script src="suche.js?v=e4b3444"></script>
-<script src="gefuehl.js?v=e4b3444"></script>
+<script src="kern.js?v=70f633c"></script>
+<script src="todos.js?v=70f633c"></script>
+<script src="gesund.js?v=70f633c"></script>
+<script src="lauf.js?v=70f633c"></script>
+<script src="mitteilungen.js?v=70f633c"></script>
+<script src="suche.js?v=70f633c"></script>
+<script src="gefuehl.js?v=70f633c"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1245,9 +1245,9 @@ async function loadBls(force){
  catch(e){if(c)try{BLS=JSON.parse(c);if(m)BLSM=JSON.parse(m)}catch(x){}}}
 function setStatus(){const e=$("st");if(!e)return;
  const syn=C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):null;
- e.className="stat"+(status==="offline"||Q.length||(uhrStand()&&uhrStand().stale&&!BIGT.includes(view))?" w":"")+(BIGT.includes(view)?" q":"");
+ e.className="stat"+(status==="offline"||Q.length?" w":"")+(BIGT.includes(view)?" q":"");
  e.innerHTML=busy?`<span class="spin">↻</span> speichert …`:status==="lädt"?`<span class="spin">↻</span> aktualisiert …`:
-  status==="offline"?`Offline – ${Q.length?Q.length+" Änderung(en) warten":"letzter Stand"}`:Q.length?`${Q.length} Änderung(en) warten`:syn?(uhrStand()&&uhrStand().stale?`Uhr zuletzt ${uhrStand().t} synchronisiert`:`Garmin-Stand ${syn}`)+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
+  status==="offline"?`Offline – ${Q.length?Q.length+" Änderung(en) warten":"letzter Stand"}`:Q.length?`${Q.length} Änderung(en) warten`:syn?`Garmin-Stand ${syn}`+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
 
 /* ===== Berechnungen ===== */
 const GW=()=>{const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},k=Object.keys(d).filter(x=>d[x].weight).sort().pop(),m=Object.keys(w).filter(x=>w[x]).sort().pop();
@@ -1352,7 +1352,6 @@ function vTag(sk=streaks()){
   <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
   ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
   ${i.d>T?`<p class="s mute ringnote">Aktivkalorien kommen am Tag selbst dazu.</p>`:""}
-  ${i.d===T&&uhrStand()&&uhrStand().stale?`<p class="s warn ringnote">${ic("sync")} Die Uhr hat zuletzt um ${uhrStand().t} mit Garmin Connect synchronisiert – Aktivkalorien und Schritte danach fehlen noch. Garmin Connect auf dem iPhone öffnen (Uhr verbinden), dann hier ↻ Garmin-Sync.</p>`:""}
   <div class="mac">${mac}</div>
   ${i.d<=T?`<details class="more"><summary>So entsteht dein Ziel ›</summary>${burnRow(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
   <details class="more"><summary>Weitere Nährwerte ›</summary>${more}<button class="btn w mt10" data-micro="1">Vitamine & Mineralstoffe ›</button></details></div>`;
@@ -2685,7 +2684,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="e4b3444";
+const APPV="70f633c";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
