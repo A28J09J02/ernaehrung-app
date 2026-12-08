@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=20cd4a2"></script>
+<script src="design.js?v=f4edc02"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -157,7 +157,7 @@ video{width:100%;border-radius:var(--rad);background:#000;aspect-ratio:3/4;objec
 .cal .h{font-size:11px;color:var(--mute);text-align:center;padding-bottom:2px}
 .cal button{position:relative;aspect-ratio:1;border:0;border-radius:11px;background:var(--grid);font-size:14px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
 .cal button small{font-size:9px;font-weight:500;opacity:.85}
-.cal button.g{background:var(--g);color:#fff}.cal button.y{background:var(--y);color:#fff}.cal button.r{background:var(--r);color:#fff}
+.cal button.g{background:var(--g);color:#fff}.cal button.n{background:color-mix(in srgb,var(--g) 55%,#000);color:#fff}.cal button.y{background:var(--y);color:#fff}.cal button.r{background:var(--r);color:#fff}
 .cal button.o{background:var(--acc-bg);color:var(--acc)}.cal button.fut{opacity:.35}.cal button.fut.o{opacity:.8}.cal button.t{outline:2px solid var(--acc);outline-offset:1px}
 .cal .x{visibility:hidden}.cal button.u{background:var(--card);color:var(--mute);border:2px dashed var(--line)}.leg i.lu{background:var(--card);border:1.5px dashed var(--mute)}
 .hint.part{border-left:4px solid var(--y)}
@@ -357,7 +357,7 @@ select.inp{color:var(--ink)}
 .bar{height:8px;background:var(--fill)}.bar i{box-shadow:0 0 10px color-mix(in srgb,currentColor 30%,transparent)}
 .cal button{border-radius:12px;background:var(--fill)}.cal button.o{background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--acc)}
 .cal button.g{background:color-mix(in srgb,var(--g) 85%,#000);box-shadow:0 0 12px color-mix(in srgb,var(--g) 35%,transparent)}
-.cal button.r{background:color-mix(in srgb,var(--r) 85%,#000)}.cal button.y{background:color-mix(in srgb,var(--y) 85%,#000)}
+.cal button.r{background:color-mix(in srgb,var(--r) 85%,#000)}.cal button.n{background:color-mix(in srgb,var(--g) 50%,#000)}.cal button.y{background:color-mix(in srgb,var(--y) 85%,#000)}
 .tile{border-radius:20px}.wkp div{background:var(--fill);border-radius:14px;border:1px solid var(--edge)}.wkp div.t{outline:0;box-shadow:inset 0 0 0 1.5px var(--acc),0 0 14px color-mix(in srgb,var(--a1) 30%,transparent)}
 .wkp .ic{width:18px;height:18px}.wkp b{display:flex;justify-content:center;margin:2px 0}
 .gx{border:1px solid var(--edge);background:var(--fill);border-radius:14px}.gx.on{background:color-mix(in srgb,var(--g) 14%,transparent);border-color:color-mix(in srgb,var(--g) 35%,transparent)}
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=20cd4a2"></script>
-<script src="todos.js?v=20cd4a2"></script>
-<script src="gesund.js?v=20cd4a2"></script>
-<script src="lauf.js?v=20cd4a2"></script>
-<script src="mitteilungen.js?v=20cd4a2"></script>
-<script src="suche.js?v=20cd4a2"></script>
-<script src="gefuehl.js?v=20cd4a2"></script>
+<script src="kern.js?v=f4edc02"></script>
+<script src="todos.js?v=f4edc02"></script>
+<script src="gesund.js?v=f4edc02"></script>
+<script src="lauf.js?v=f4edc02"></script>
+<script src="mitteilungen.js?v=f4edc02"></script>
+<script src="suche.js?v=f4edc02"></script>
+<script src="gefuehl.js?v=f4edc02"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1135,7 +1135,7 @@ if(HASHV[location.hash.slice(1)])view=HASHV[location.hash.slice(1)];
 const n0=v=>v==null||!isFinite(v)?"–":Math.round(v).toLocaleString("de-DE"),n1=v=>v==null||!isFinite(v)?"–":(Math.round(v*10)/10).toLocaleString("de-DE");
 const WDS=["So","Mo","Di","Mi","Do","Fr","Sa"],wd=d=>WDS[new Date(d+"T12:00:00").getDay()],dm=d=>d.slice(8)+"."+d.slice(5,7)+".";
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-const COL={g:"var(--g)",y:"var(--y)",r:"var(--r)",acc:"var(--acc)"};
+const COL={g:"var(--g)",n:"color-mix(in srgb,var(--g) 55%,#000)",y:"var(--y)",r:"var(--r)",acc:"var(--acc)"};
 function toast(t,ms=2600,act,fn){const e=$("toast"),b=e.querySelector("button");e.querySelector("span").textContent=t;
  b.hidden=!act;b.textContent=act||"";b.onclick=act?()=>{e.classList.remove("on");fn()}:null;
  e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms)}
@@ -1268,9 +1268,11 @@ function info(d){const e=entries(d),s=EK.sum(e),p=prof(),t0=EK.target(p,G(),d),g
  /* Tagesfarbe nur nach Kalorien (26.11.2026): bis 50 kcal über dem Ziel grün (auch deutlich darunter – er will abnehmen), bis 150 kcal drüber gelb, sonst rot */
  let kg=full&&done?(s.kcal<=t.kcal+50?"g":s.kcal<=t.kcal+150?"y":"r"):null,grade=kg;
  if(ch&&ch.state!=="off"&&full&&done){const o=ch.open||0;kg=ch.left>0?"r":o<=50?"g":o<=150?"y":"r";grade=kg}
+ /* Normales Ziel gehalten, Ausgleich aber nicht ganz geschafft (08.12.2026): dunkleres Grün "n" – im Ziel, aber schwächer als ein voll geschaffter Ausgleichstag */
+ if(sh&&!sh.preview&&full&&done&&kg==="g"){kg="n";grade="n"}
  return{d,e,s,t,m,p,has:e.length>0,full,part,done,gk:gd?gd.kcal:null,ga:gd?gd.kcal_active:null,grade,kg,ch,cr,sh}}
 const liveAmp=(k,v,goal,done)=>{const a=EK.ampel(k,v,goal);if(done||!a)return a;if(k==="p"||k==="fib")return a==="g"?"g":"acc";return v>goal?a:"acc"};
-const AMPT={g:"Im Ziel",y:"Knapp drüber",r:"Deutlich drüber"};
+const AMPT={g:"Im Ziel",n:"Normales Ziel",y:"Knapp drüber",r:"Deutlich drüber"};
 /* Tagesziele für die Erinnerungen (tools/ern_voll.py): Die Workflows können den Rechenkern nicht ausführen,
    deshalb legt die App die Kalorienziele der Tage mit Einträgen (letzte 45 Tage + heute) in data/ernaehrung/ziele.json ab.
    Geschrieben wird nur bei Änderung (heute ab 100 kcal Unterschied, frühere Tage ab 25 kcal). */
@@ -1339,7 +1341,7 @@ function ringSvg(f,c,big,small){const r=50,C2=2*Math.PI*r,q=Math.max(0,Math.min(
 /* ===== Tagebuch ===== */
 const ddm=d=>wd(d)+" "+dm(d);
 function vTag(sk=streaks()){
- const i=info(cur),t=i.t,pv=i.sh&&i.sh.preview,left=(pv?t.orig:t.kcal)-i.s.kcal,ka=i.has?(i.done?i.kg:(i.s.kcal<=t.kcal||pv?"g":"r")):null,T=TODAY();
+ const i=info(cur),t=i.t,pv=i.sh&&i.sh.preview,left=(pv?t.orig:t.kcal)-i.s.kcal,ka=i.has?(i.done?i.kg:(i.s.kcal<=t.kcal?"g":pv?"n":"r")):null,T=TODAY();
  const src={formel:"Formel",yazio:"Yazio",garmin:"Garmin"}[t.src];
  let o=`${cur!==T?`<button class="today" data-day="0">↩ Zurück zu heute</button>`:""}${cur>T?`<div class="fr">Vorausplanen – Einträge zählen erst an diesem Tag</div>`:""}`;
  o+=partHint(i)+cheatHint(i)+cheatNote(i)+savingHint(i)+shiftHint(i);
@@ -1514,17 +1516,17 @@ function vKal(){
   const au=d>=T&&CS.has(d)?ic("pizza"):i.ch&&i.ch.state==="off"?"":i.ch||i.t.aus?"↺":"";if(i.ch&&i.ch.state==="full")cnt.a=(cnt.a||0)+1;
   cells+=`<button class="${c} ${fut?"fut":""} ${d===T?"t":""}" data-open="${d}" ${off?"disabled":""}>${k}${au?`<sup style="position:absolute;top:3px;right:5px;font-size:11px">${au}</sup>`:""}${i.has?`<small>${n0(i.s.kcal)}</small>`:""}</button>`}
  const pm=EK.add(calM+"-01",-1).slice(0,7),nm=EK.add(calM+"-28",5).slice(0,7);
- return`<div class="card"><div class="kp"><div><b class="ct">${ic("flame")}${sk.n}</b><span>Streak aktuell</span></div><div><b>${sk.best}</b><span>Rekord (Tage)</span></div><div><b>${cnt.g}</b><span>Tage im Ziel</span></div></div></div>
+ return`<div class="card"><div class="kp"><div><b class="ct">${ic("flame")}${sk.n}</b><span>Streak aktuell</span></div><div><b>${sk.best}</b><span>Rekord (Tage)</span></div><div><b>${cnt.g+(cnt.n||0)}</b><span>Tage im Ziel</span></div></div></div>
  <div class="card"><div class="dnav" style="border:0;margin-bottom:8px"><button class="ib" data-cal="${pm}" aria-label="Vormonat">‹</button><button class="calttl" data-cal="${T.slice(0,7)}" aria-label="Zurück zum aktuellen Monat"><b>${MON[m-1]} ${y}</b>${calM!==T.slice(0,7)?`<em>Heute</em>`:""}</button><button class="ib" data-cal="${nm}" aria-label="Folgemonat" ${nm>MAXD().slice(0,7)?"disabled":""}>›</button></div>
  <div class="cal">${cells}</div>${ausLeft(T)}
- <div class="leg"><span><i style="background:var(--g)"></i>Ziel ±10 % (${cnt.g})</span><span><i style="background:var(--y)"></i>±20 % (${cnt.y})</span><span><i style="background:var(--r)"></i>deutlich daneben (${cnt.r})</span><span><i style="background:var(--acc-bg)"></i>heute/geplant</span><span><i class="lu"></i>zu wenig eingetragen${cnt.u?` (${cnt.u})`:""}</span><span><i style="background:var(--grid)"></i>nicht erfasst</span></div></div>
- <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 31 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % des Ziels bzw. 250 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Sind die nächsten 31 Tage schon voll (zusammen höchstens ca. 7.700 kcal Ausgleich), verfällt der Rest und der Tag bleibt rot. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (bis 350 kcal pro Tag; dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
+ <div class="leg"><span><i style="background:var(--g)"></i>Ziel ±10 % (${cnt.g})</span>${cnt.n?`<span><i style="background:color-mix(in srgb,var(--g) 55%,#000)"></i>normales Ziel, Ausgleich nicht ganz (${cnt.n})</span>`:""}<span><i style="background:var(--y)"></i>±20 % (${cnt.y})</span><span><i style="background:var(--r)"></i>deutlich daneben (${cnt.r})</span><span><i style="background:var(--acc-bg)"></i>heute/geplant</span><span><i class="lu"></i>zu wenig eingetragen${cnt.u?` (${cnt.u})`:""}</span><span><i style="background:var(--grid)"></i>nicht erfasst</span></div></div>
+ <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 31 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % des Ziels bzw. 250 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Schaffst du an einem Ausgleichstag nur dein normales Ziel, wird er dunkelgrün: kein Ausrutscher, der nicht geschaffte Teil rutscht nach hinten. Sind die nächsten 31 Tage schon voll (zusammen höchstens ca. 7.700 kcal Ausgleich), verfällt der Rest und der Tag bleibt rot. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (bis 350 kcal pro Tag; dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
 
 /* ===== Verlauf ===== */
 function vVerlauf(){
  const L=[];for(let k=range-1;k>=0;k--)L.push(info(EK.add(TODAY(),-k)));
  const got=L.filter(x=>x.full&&x.done),av=f=>got.length?got.reduce((s,x)=>s+f(x),0)/got.length:null,mx=Math.max(1500,...L.map(x=>Math.max(x.s.kcal,x.t.kcal)))*1.08;
- const cnt={g:0,y:0,r:0};got.forEach(x=>x.grade&&cnt[x.grade]++);
+ const cnt={g:0,y:0,r:0,n:0};got.forEach(x=>x.grade&&cnt[x.grade]++);
  const gb=got.filter(x=>x.gk!=null),bal=gb.length?gb.reduce((s,x)=>s+x.s.kcal-x.gk,0)/gb.length:null;
  return`<div class="seg" style="margin-bottom:12px">${[7,14,30].map(n=>`<button data-range="${n}" class="${range===n?"on":""}">${n} Tage</button>`).join("")}</div>
  <div class="card"><div class="tiles" style="margin:0 0 10px"><div><span class="s mute">Ø gegessen</span><b style="display:block;font-size:20px">${n0(av(x=>x.s.kcal))} <small class="mute">kcal</small></b></div>
@@ -1533,9 +1535,9 @@ function vVerlauf(){
   <div><span class="s mute">Ø Protein</span><b style="display:block;font-size:20px">${n0(av(x=>x.s.p))} <small class="mute">g</small></b></div></div>
   <div class="wk">${L.map(x=>`<div>${x.has?`<i style="height:${x.s.kcal/mx*100}%;background:${x.part?"var(--mute)":COL[x.done?x.grade||"acc":"acc"]};opacity:${x.part?.35:x.done?1:.5}"></i>`:""}<em style="bottom:${x.t.kcal/mx*100}%"></em></div>`).join("")}</div>
   <div class="wkl">${L.map((x,k)=>`<span>${range<=7?wd(x.d):range<=14?(k%2?"":x.d.slice(8)):(k%5?"":x.d.slice(8))}</span>`).join("")}</div>
-  <p class="s mute" style="margin:8px 0 0">Balken = gegessen · Strich = Ziel · <span style="color:var(--g)">${cnt.g} grün</span> · <span style="color:var(--y)">${cnt.y} orange</span> · <span style="color:var(--r)">${cnt.r} rot</span></p></div>
+  <p class="s mute" style="margin:8px 0 0">Balken = gegessen · Strich = Ziel · <span style="color:var(--g)">${cnt.g} grün</span>${cnt.n?` · <span style="color:color-mix(in srgb,var(--g) 55%,#000)">${cnt.n} dunkelgrün</span>`:""} · <span style="color:var(--y)">${cnt.y} orange</span> · <span style="color:var(--r)">${cnt.r} rot</span></p></div>
  <div class="card">${L.slice().reverse().map(x=>`<div class="drow" data-open="${x.d}"><span>${wd(x.d)} ${dm(x.d)}</span><span>${x.has?`<b>${n0(x.s.kcal)}</b> <span class="mute">/ ${n0(x.t.kcal)} kcal · P ${n0(x.s.p)} g${x.part?" · zu wenig eingetragen":""}</span>`:`<span class="mute">nicht erfasst</span>`}</span>
-  <span>${x.done&&x.grade?`<span class="chip" style="--c0:${COL[x.grade]}">${x.grade==="g"?ic("check"):x.grade==="y"?ic("warn"):ic("x")}</span>`:""}</span></div>`).join("")}</div>
+  <span>${x.done&&x.grade?`<span class="chip" style="--c0:${COL[x.grade]}">${x.grade==="g"||x.grade==="n"?ic("check"):x.grade==="y"?ic("warn"):ic("x")}</span>`:""}</span></div>`).join("")}</div>
  <p class="foot">Ampel im Verlauf: nur Kalorien – bis 50 kcal über dem Tagesziel grün (auch darunter), bis 150 kcal drüber orange, sonst rot. Tage mit weniger als 50 % des Kalorienziels gelten als unvollständig eingetragen: ohne Ampel und nicht in den Durchschnitten.</p>`}
 
 /* ===== Meine Lebensmittel ===== */
@@ -2687,7 +2689,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="20cd4a2";
+const APPV="f4edc02";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

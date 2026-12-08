@@ -320,7 +320,7 @@ function vStat(){const all=GZ.full||C.store;if(!all)return`<div class="lt"><div>
  o+=`<div class="card"><h2><span class="ct" style="--mc:#a78bfa">${ic("gym")}Training</span></h2><div class="gzks">${gzK("Einheiten",cur2.filter(a=>isSportA(a)).length,"",delta(cur2.filter(isSportA).length,prev.filter(isSportA).length,"",0))}${gzK("Gym",gym(cur2).length,"")}${gzK("Zeit",gzHm(mins(cur2.filter(isSportA))*60),"h")}</div>${gzTreue(from,T)}</div>`;
  /* Ernährung */
  const I=[];for(let d=from;d<=T;d=EK.add(d,1))I.push(info(d));const full=I.filter(x=>x.full&&x.done),sk=streaks();
- o+=`<div class="card"><h2><span class="ct" style="--mc:#34d399">${ic("apple")}Ernährung</span></h2><div class="gzks">${gzK("Ø gegessen",n0(gzAvg(full.map(x=>x.s.kcal))),"kcal")}${gzK("Im Ziel",full.filter(x=>x.kg==="g").length,"Tage","von "+full.length+" erfasst")}${gzK("Ø Protein",n0(gzAvg(full.map(x=>x.s.p))),"g")}</div>
+ o+=`<div class="card"><h2><span class="ct" style="--mc:#34d399">${ic("apple")}Ernährung</span></h2><div class="gzks">${gzK("Ø gegessen",n0(gzAvg(full.map(x=>x.s.kcal))),"kcal")}${gzK("Im Ziel",full.filter(x=>x.kg==="g"||x.kg==="n").length,"Tage","von "+full.length+" erfasst")}${gzK("Ø Protein",n0(gzAvg(full.map(x=>x.s.p))),"g")}</div>
   <div class="cmp"><span>Streak · Rekord</span><b class="ct">${ic("flame")}${sk.n} · ${sk.best} Tage</b></div></div>`;
  /* Erholung & Körper im Vergleich */
  const avgF=(f,a,b)=>{const v=[];for(let d=a;d<=b;d=EK.add(d,1)){const x=(days[d]||{})[f];if(x!=null)v.push(x)}return gzAvg(v)};
