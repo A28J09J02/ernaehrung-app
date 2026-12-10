@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=f4edc02"></script>
+<script src="design.js?v=05af2ca"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1095,13 +1095,13 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=f4edc02"></script>
-<script src="todos.js?v=f4edc02"></script>
-<script src="gesund.js?v=f4edc02"></script>
-<script src="lauf.js?v=f4edc02"></script>
-<script src="mitteilungen.js?v=f4edc02"></script>
-<script src="suche.js?v=f4edc02"></script>
-<script src="gefuehl.js?v=f4edc02"></script>
+<script src="kern.js?v=05af2ca"></script>
+<script src="todos.js?v=05af2ca"></script>
+<script src="gesund.js?v=05af2ca"></script>
+<script src="lauf.js?v=05af2ca"></script>
+<script src="mitteilungen.js?v=05af2ca"></script>
+<script src="suche.js?v=05af2ca"></script>
+<script src="gefuehl.js?v=05af2ca"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1258,7 +1258,8 @@ const entries=d=>(C.months[d.slice(0,7)]||{})[d]||[];
 /* Ausgleich (siehe Rechenkern): Überschüsse werden auf Folgetage verteilt und senken dort das Ziel. Einmal je Darstellung berechnet. */
 let AUSR={share:{},cheats:{},carry:{},shifts:{}};
 function calcAus(){const p=prof(),g=G(),L=[];
- for(let k=-45;k<=40;k++){const d=EK.add(TODAY(),k),e=entries(d),eaten=EK.sum(e).kcal,target=EK.target(p,g,d).kcal;L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(planDay(d))})}
+ /* −100…+100 Tage (10.12.2026, vorher −45…+40): der Rest-Topf reicht bis 90 Tage nach einem Überschuss */
+ for(let k=-100;k<=100;k++){const d=EK.add(TODAY(),k),e=entries(d),eaten=EK.sum(e).kcal,target=EK.target(p,g,d).kcal;L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(planDay(d))})}
  /* live: der heutige Tag zählt schon jetzt als Einsparung („Stand jetzt“), wenn er unter dem Ziel liegt – das senkt den offenen Ausgleich der Folgetage */
  AUSR=EK.ausgleich(L,TODAY(),EK.ausSet(C.profil),{live:true})}
 function info(d){const e=entries(d),s=EK.sum(e),p=prof(),t0=EK.target(p,G(),d),gd=C.store&&C.store.days[d],done=d<TODAY();
@@ -1422,17 +1423,17 @@ function cheatHint(i){const c=i.ch;if(!c)return"";
  if(c.state==="off")return`<div class="hint acc">${ic("pizza")}<span><b>${n0(c.need)} kcal über dem Ziel</b> – wird nicht ausgeglichen, die nächsten Tage behalten ihr normales Ziel.<br><button class="btn sm mt8" data-ausday="${i.d}|1">Doch auf die Folgetage verteilen</button></span></div>`;
  const op=c.open!=null?c.open:c.need;
  const st=c.state==="full"?`<b>Ausgeglichen!</b> Die ${n0(c.need)} kcal über dem Ziel sind wieder drin.`:
-  c.left&&!c.carriers.length?`<b>${n0(c.need)} kcal über dem Ziel</b> – ${n0(c.left)} kcal konnten nicht mehr verteilt werden: Die nächsten ${EK.AUS.MAXDAYS} Tage sind schon voll mit Ausgleich (höchstens ${EK.AUS.CAP} kcal pro Tag). Dieser Überschuss verfällt, der Tag bleibt rot.`:
-  `<b>${n0(c.need)} kcal über dem Ziel</b> – kein Problem: wird in kleinen Schritten über die nächsten Tage ausgeglichen. Noch offen: ${n0(op)} kcal.${c.state==="run"?" Halte dein (etwas niedrigeres) Ziel, dann wird der Tag Stück für Stück wieder grün.":""}${c.left?` ${n0(c.left)} kcal konnten nicht mehr verteilt werden und verfallen – der Tag bleibt deshalb rot.`:""}${c.state==="part"&&!c.left?" Tage ohne vollständige Einträge (unter 50 % des Ziels) zählen nicht.":""}`;
+  c.left&&!c.carriers.length?`<b>${n0(c.need)} kcal über dem Ziel</b> – ${n0(c.left)} kcal konnten in ${EK.AUS.POT} Tagen nicht mehr verteilt werden und sind verfallen, der Tag bleibt rot.`:
+  `<b>${n0(c.need)} kcal über dem Ziel</b> – kein Problem: wird in kleinen Schritten über die nächsten Tage ausgeglichen. Noch offen: ${n0(op)} kcal.${c.state==="run"?" Halte dein (etwas niedrigeres) Ziel, dann wird der Tag Stück für Stück wieder grün.":""}${(c.potIn||0)>=1&&!c.left?` ${n0(c.potIn)} kcal passten nicht mehr in die nächsten ${EK.AUS.MAXDAYS} Tage und kamen in den Rest-Topf: Dein Spar-Bonus baut ihn zuerst ab, der Rest kommt auf die Tage danach (spätestens bis ${dm(EK.add(i.d,EK.AUS.POT))}).${(c.pot||0)>=1?` Noch im Topf: ${n0(c.pot)} kcal.`:""}`:""}${c.left?` ${n0(c.left)} kcal konnten in ${EK.AUS.POT} Tagen nicht mehr verteilt werden und sind verfallen – der Tag bleibt deshalb rot.`:""}${c.state==="part"&&!c.left?" Tage ohne vollständige Einträge (unter 50 % des Ziels) zählen nicht.":""}`;
  /* mehrere Cheat Days hintereinander: verteilt wird erst nach dem letzten */
- const blk=c.carriers.length&&c.carriers[0][0]>EK.add(i.d,1)&&c.state==="run"?` Der Ausgleich beginnt erst nach dem letzten Cheat Day.`:"";
+ const blk=c.carriers.length&&c.carriers[0][0]>EK.add(i.d,1)&&c.state==="run"&&!((c.potIn||0)>=1)?` Der Ausgleich beginnt erst nach dem letzten Cheat Day.`:"";
  return`<div class="hint acc">↺<span>${st}${blk}${c.state!=="full"?`<br><button class="btn sm mt8" data-ausday="${i.d}|0">Nicht ausgleichen</button>`:""}</span></div>`}
 /* Markierter Cheat Day (heute/künftig): Ziel bleibt ungesenkt */
 function cheatNote(i){if(i.d<TODAY()||!cheatSet().has(i.d))return"";
  return`<div class="hint acc">${ic("pizza")}<span><b>Cheat Day</b> – dein Ziel wird ${i.d===TODAY()?"heute":"an diesem Tag"} nicht gesenkt. ${ausOn()?"Was über dem Ziel liegt, wird erst nach dem letzten Cheat Day verteilt.":"Der Ausgleich ist ausgeschaltet."}<br><button class="btn sm mt8" data-cheat="${i.d}|0">Aufheben</button></span></div>`}
 /* Eingespart (unter dem eigenen Ziel): senkt den offenen Ausgleich der Folgetage; alles darüber ist Bonus und wird nicht übertragen (zählt in der Wochenbilanz) */
 function savingHint(i){const c=i.cr;if(!c||c.saved<50)return"";
- return`<div class="hint acc">↺<span><b>${n0(c.saved)} kcal gespart</b>${c.used>=1?` – ${n0(c.used)} kcal weniger offener Ausgleich`:" – Bonus, nichts offen"}${c.used>=1&&c.bonus>=50?` · ${n0(c.bonus)} Bonus`:""}</span></div>`}
+ return`<div class="hint acc">↺<span><b>${n0(c.saved)} kcal gespart</b>${c.used>=1?` – ${n0(c.used)} kcal weniger offener Ausgleich`:(c.pot||0)>=1?"":" – Bonus, nichts offen"}${(c.pot||0)>=1?` · ${n0(c.pot)} kcal aus dem Rest-Topf`:""}${c.used>=1&&c.bonus>=50?` · ${n0(c.bonus)} Bonus`:""}</span></div>`}
 /* Ausgleich nicht ganz geschafft, normales Ziel aber gehalten (08.12.2026): kein roter Tag – der Rest rutscht nach hinten, das unter dem normalen Ziel zählt */
 function shiftHint(i){const x=i.sh;if(!x||x.moved<1)return"";const last=x.to.length?x.to[x.to.length-1][0]:null;
  return`<div class="hint acc">↺<span><b>Normales Ziel gehalten</b> – zählt als normaler, grüner Tag. ${n0(x.moved)} kcal vom Ausgleich ${x.preview?"rutschen ans Ende":`sind nach hinten gerutscht${last?` (bis ${ddm(last)})`:""}`}${x.paid>=1?`, ${n0(x.paid)} kcal davon ${x.preview?"sind":"hast du"} trotzdem geschafft`:""}.</span></div>`}
@@ -1504,9 +1505,9 @@ function delEntry(id){const e=entries(cur).find(x=>x.id===id);if(!e)return;const
 /* ===== Kalender ===== */
 /* Wie weit reicht der noch offene Ausgleich? Summe ab heute und letzter Tag mit gesenktem Ziel (antippen springt in den Monat) */
 function ausLeft(T){const sh=AUSR.share||{},ds=Object.keys(sh).filter(d=>d>=T&&sh[d]>=1).sort();if(!ds.length)return"";
- const sum=ds.reduce((a,d)=>a+sh[d],0),last=ds[ds.length-1],cut=EK.add(T,-EK.AUS.MAXDAYS),
-  lost=Object.entries(AUSR.cheats||{}).filter(([d,c])=>d>=cut&&c.state!=="off"&&c.left>0).reduce((a,[,c])=>a+c.left,0);
- return`<button class="hint acc" data-cal="${last.slice(0,7)}" style="width:100%;font:inherit;color:inherit;margin:10px 0 0">↺<span style="flex:1;text-align:left">Offener Ausgleich: <b>${n0(sum)} kcal</b> auf ${ds.length} ${ds.length===1?"Tag":"Tage"} verteilt – bis <b>${wd(last)} ${dm(last)}</b> (Ø ${n0(sum/ds.length)} kcal/Tag weniger)${lost>=50?`. ${n0(lost)} kcal passen nicht mehr hinein (max. ${EK.AUS.CAP} kcal/Tag, ${EK.AUS.MAXDAYS} Tage) und verfallen.`:""}</span></button>`}
+ const sum=ds.reduce((a,d)=>a+sh[d],0),last=ds[ds.length-1],
+  pot=(AUSR.pot||[]).reduce((a,x)=>a+x[1],0),potEnd=(AUSR.pot||[]).map(x=>x[2]).sort()[0];
+ return`<button class="hint acc" data-cal="${last.slice(0,7)}" style="width:100%;font:inherit;color:inherit;margin:10px 0 0">↺<span style="flex:1;text-align:left">Offener Ausgleich: <b>${n0(sum)} kcal</b> auf ${ds.length} ${ds.length===1?"Tag":"Tage"} verteilt – bis <b>${wd(last)} ${dm(last)}</b> (Ø ${n0(sum/ds.length)} kcal/Tag weniger)${pot>=50?`. Dazu ${n0(pot)} kcal im Rest-Topf (passen noch nicht hinein, max. ${EK.AUS.CAP} kcal/Tag) – verfällt ab ${dm(potEnd)}.`:""}</span></button>`}
 function vKal(){
  const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,nd=new Date(y,m,0).getDate(),T=TODAY(),sk=streaks();
  let cells=["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="h">${x}</div>`).join("")+Array(off).fill('<button class="x" tabindex="-1"></button>').join("");
@@ -2689,7 +2690,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="f4edc02";
+const APPV="05af2ca";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
