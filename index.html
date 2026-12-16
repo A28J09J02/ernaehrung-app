@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=8757d2f"></script>
+<script src="design.js?v=c831941"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1097,15 +1097,15 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=8757d2f"></script>
-<script src="todos.js?v=8757d2f"></script>
-<script src="gesund.js?v=8757d2f"></script>
-<script src="lauf.js?v=8757d2f"></script>
-<script src="mpkern.js?v=8757d2f"></script>
-<script src="prognose.js?v=8757d2f"></script>
-<script src="mitteilungen.js?v=8757d2f"></script>
-<script src="suche.js?v=8757d2f"></script>
-<script src="gefuehl.js?v=8757d2f"></script>
+<script src="kern.js?v=c831941"></script>
+<script src="todos.js?v=c831941"></script>
+<script src="gesund.js?v=c831941"></script>
+<script src="lauf.js?v=c831941"></script>
+<script src="mpkern.js?v=c831941"></script>
+<script src="prognose.js?v=c831941"></script>
+<script src="mitteilungen.js?v=c831941"></script>
+<script src="suche.js?v=c831941"></script>
+<script src="gefuehl.js?v=c831941"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1157,7 +1157,7 @@ const n0=v=>v==null||!isFinite(v)?"–":NFDE.format(Math.round(v)),n1=v=>v==null
 const WDS=["So","Mo","Di","Mi","Do","Fr","Sa"],wd=d=>WDS[new Date(d+"T12:00:00").getDay()],dm=d=>d.slice(8)+"."+d.slice(5,7)+".";
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const COL={g:"var(--g)",n:"color-mix(in srgb,var(--g) 55%,#000)",y:"var(--y)",r:"var(--r)",acc:"var(--acc)"};
-function toast(t,ms=2600,act,fn){const e=$("toast"),b=e.querySelector("button");e.querySelector("span").textContent=t;
+function toast(t,ms=2600,act,fn){if(/eingetragen|gespeichert/i.test(t)&&!/^Bitte|angeben$/.test(t)&&typeof hapticOk==="function")hapticOk();const e=$("toast"),b=e.querySelector("button");e.querySelector("span").textContent=t;
  b.hidden=!act;b.textContent=act||"";b.onclick=act?()=>{e.classList.remove("on");fn()}:null;
  e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms)}
 /* Symbole: gezeichnete Linien aus design.js (ICN, ic) */
@@ -2826,21 +2826,34 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
  function chk(){const t=document.querySelector(".tabs");if(!t||document.hidden)return;
   const k=innerWidth>innerHeight?"q":"h",m=M[k]=M[k]||{h:0,s:0},sab=pr.offsetHeight;if(sab>m.s)m.s=sab;
   if(ed()||vv.scale>1.01){t.style.translate="";return}
-  const vh=vv.offsetTop+vv.height;if(vh>m.h)m.h=vh;
-  t.style.translate="";const cs=getComputedStyle(t);if(cs.position!=="fixed")return;
-  const want=m.h-(parseFloat(cs.bottom)||0)-(m.s-sab),dy=Math.round(want-t.getBoundingClientRect().bottom);
-  if(Math.abs(dy)>3&&Math.abs(dy)<500)t.style.translate="0 "+dy+"px"}
+  /* 17.12.2026: gemerkte Höhe auf die Bildschirmhöhe begrenzen – ein einmal falsch gemeldeter zu großer Wert schob die Leiste sonst
+     dauerhaft zu tief (in den Rand unten). Und ohne die Verschiebung erst zu löschen messen (kein Flackern beim Rollen). */
+  const scr=k==="q"?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),vh=Math.min(vv.offsetTop+vv.height,scr||1e4);if(vh>m.h)m.h=vh;
+  const cs=getComputedStyle(t);if(cs.position!=="fixed"){t.style.translate="";return}
+  const cur=parseFloat((t.style.translate||"").split(" ")[1])||0;
+  const want=m.h-(parseFloat(cs.bottom)||0)-(m.s-sab),dy=Math.round(want-(t.getBoundingClientRect().bottom-cur));
+  const nt=Math.abs(dy)>3&&Math.abs(dy)<500?"0 "+dy+"px":"";if(t.style.translate!==nt)t.style.translate=nt}
  const later=(ms)=>{clearTimeout(tm);tm=setTimeout(chk,ms||120)};
  vv.addEventListener("resize",()=>later(150));
  addEventListener("orientationchange",()=>later(400));addEventListener("pageshow",()=>later(60));addEventListener("focusout",()=>later(600));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){later(60);setTimeout(chk,700)}});
- addEventListener("scroll",()=>later(250),{passive:true});
+ /* auch WÄHREND des Rollens nachführen (höchstens einmal je Bild), nicht nur danach */
+ let raf=0;const live=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;chk()})};
+ addEventListener("scroll",()=>{live();later(250)},{passive:true});vv.addEventListener("scroll",live);
+ /* Notfall-Knopf: untere Leiste lange drücken (0,7 s) = alles neu ausmessen, ohne die App zu schließen (der Tipp danach wird geschluckt) */
+ let lp=null,eat=0;const inT=e=>e.target&&e.target.closest&&e.target.closest(".tabs");
+ document.addEventListener("touchstart",e=>{if(!inT(e))return;clearTimeout(lp);lp=setTimeout(()=>{lp=null;eat=Date.now();for(const k in M)delete M[k];
+   const a=document.activeElement;if(a&&a.blur)a.blur();const y=scrollY;scrollTo(0,y+1);scrollTo(0,y);const t=document.querySelector(".tabs");
+   if(t){t.style.translate="";t.style.display="none";void t.offsetHeight;t.style.display=""}if(typeof haptic==="function")haptic();
+   setTimeout(chk,80);setTimeout(chk,400);if(typeof toast==="function")toast("Leiste neu ausgerichtet",1800)},700)},{passive:true});
+ ["touchend","touchmove","touchcancel"].forEach(n=>document.addEventListener(n,()=>{if(lp){clearTimeout(lp);lp=null}},{passive:true}));
+ window.addEventListener("click",e=>{if(eat&&Date.now()-eat<1500&&inT(e)){eat=0;e.stopImmediatePropagation();e.preventDefault()}},true);
  window.tabsCheck=chk;setTimeout(chk,300)})();
 /* Tipp-Zeile im Tagebuch nur bei den ersten 5 Starts */
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="8757d2f";
+const APPV="c831941";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
