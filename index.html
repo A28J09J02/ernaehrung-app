@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=1d8a36a"></script>
+<script src="design.js?v=d028f2e"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -189,6 +189,8 @@ video{width:100%;border-radius:var(--rad);background:#000;aspect-ratio:3/4;objec
 .card.acc{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
 .ringnote{margin:6px 0 0;text-align:center}.centernote{margin:8px 0 0;text-align:center}.block{display:block}
 .row.mb{margin:0 0 12px}.mt10{margin-top:10px}.p6{margin:0 0 6px}
+.wch{display:block;width:100%;height:auto;margin-top:4px}.wleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:2px}.wleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.wleg i.d{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);opacity:.55}
+.wkt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wkt div{background:var(--fill,var(--grid));border-radius:14px;padding:10px;min-width:0}.wkt span{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute)}.wkt span .ic{width:13px;height:13px}.wkt b{display:block;font-size:19px;margin:4px 0 2px;white-space:nowrap}.wkt small{display:block;font-size:11px;color:var(--mute);line-height:1.3}.wkl{display:flex;gap:8px;align-items:flex-start;margin-top:7px;text-align:left}.wkl>span{flex:1;text-align:left!important;display:block}.wkl>.ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--acc)}.wkr2{cursor:pointer}.wkr2 h2 small{margin-left:auto}.wkn{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.wkn b{font-size:15px}
 .btn.sm{padding:4px 10px;font-size:13px}.west{margin-top:10px;display:grid;gap:4px}
 .burn .na b{color:var(--mute)}.wkbar{position:relative;height:14px;border-radius:99px;background:var(--grid);margin:16px 0 14px}.wkbar i{position:absolute;left:0;top:0;bottom:0;min-width:14px;border-radius:99px;background:var(--acc)}.wkbar s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);opacity:.75}.wkr{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-top:8px}.burn.b4{grid-template-columns:repeat(4,1fr);gap:4px}.burn.b4 b{font-size:17px}
 main.slide-l{animation:sl .34s cubic-bezier(.2,.85,.25,1)}main.slide-r{animation:sr .34s cubic-bezier(.2,.85,.25,1)}main.pgout{transition:transform .11s ease-in,opacity .11s ease-in}
@@ -230,7 +232,7 @@ main.dragx{will-change:transform}main.snap{transition:transform .28s cubic-bezie
 .load{text-align:center;padding:60px 20px;color:var(--mute)}
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);z-index:45;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.15);color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:22px;opacity:0;transform:translateY(-30px);pointer-events:none;transition:opacity .15s}
 #ptr.go{color:var(--acc);border-color:var(--acc)}#ptr.run{opacity:1;transform:translateY(20px);color:var(--acc);transition:transform .2s}#ptr.run i{animation:sp 1s linear infinite}#ptr i{font-style:normal;display:block}
-.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.stat .ic{width:13px;height:13px;vertical-align:-2px}.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 /* ===================================================================================================
    Design 2026 v2 – futuristisch, aber ruhig wie bei Apple. Standard: Schwarz mit leuchtender Akzentfarbe
    (--a1/--a2, einstellbar unter Mehr → Design, siehe design.js). Glas nur für die Bedienebene.
@@ -1095,15 +1097,15 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=1d8a36a"></script>
-<script src="todos.js?v=1d8a36a"></script>
-<script src="gesund.js?v=1d8a36a"></script>
-<script src="lauf.js?v=1d8a36a"></script>
-<script src="mpkern.js?v=1d8a36a"></script>
-<script src="prognose.js?v=1d8a36a"></script>
-<script src="mitteilungen.js?v=1d8a36a"></script>
-<script src="suche.js?v=1d8a36a"></script>
-<script src="gefuehl.js?v=1d8a36a"></script>
+<script src="kern.js?v=d028f2e"></script>
+<script src="todos.js?v=d028f2e"></script>
+<script src="gesund.js?v=d028f2e"></script>
+<script src="lauf.js?v=d028f2e"></script>
+<script src="mpkern.js?v=d028f2e"></script>
+<script src="prognose.js?v=d028f2e"></script>
+<script src="mitteilungen.js?v=d028f2e"></script>
+<script src="suche.js?v=d028f2e"></script>
+<script src="gefuehl.js?v=d028f2e"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1132,7 +1134,7 @@ const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),31); /* bis zu 31 Tag
 let cur=TODAY(),view=LS.get("view","tag"),range=7,calM=TODAY().slice(0,7),lmTab="eigen",status="",busy=false;
 if(view==="dash")view="stat";if(!["tag","kal","verlauf","rezepte","ideen","lm","profil","meintag","plan","todos","gesund","stat"].includes(view))view="tag";
 /* Einsprung über die Adresse (z. B. aus einer Mitteilung: …/#todos) */
-const HASHV={todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
+const HASHV={woche:"woche",todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
 if(HASHV[location.hash.slice(1)])view=HASHV[location.hash.slice(1)];
 const n0=v=>v==null||!isFinite(v)?"–":Math.round(v).toLocaleString("de-DE"),n1=v=>v==null||!isFinite(v)?"–":(Math.round(v*10)/10).toLocaleString("de-DE");
 const WDS=["So","Mo","Di","Mi","Do","Fr","Sa"],wd=d=>WDS[new Date(d+"T12:00:00").getDay()],dm=d=>d.slice(8)+"."+d.slice(5,7)+".";
@@ -1147,9 +1149,14 @@ const svg=k=>ic(k);
 /* ===== GitHub ===== */
 const b64e=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+/* Zeitlimit (16.12.2026): Bei schlechtem Netz hing eine Anfrage sonst minutenlang („aktualisiert …“ ohne Ende).
+   Lesen 12 s, Speichern 25 s – danach gilt die App als offline und zeigt den letzten Stand; die Warteschlange bleibt erhalten. */
 async function gh(path,opt={},accept="application/vnd.github+json"){
- const r=await fetch("https://api.github.com/repos/"+CFG.repo+path,{cache:"no-store",...opt,
-  headers:{Authorization:"Bearer "+CFG.token,Accept:accept,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),opt.method&&opt.method!=="GET"?25000:12000);let r;
+ try{r=await fetch("https://api.github.com/repos/"+CFG.repo+path,{cache:"no-store",signal:ac.signal,...opt,
+  headers:{Authorization:"Bearer "+CFG.token,Accept:accept,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}})}
+ catch(e){const x=new Error(e&&e.name==="AbortError"?"Zeitüberschreitung (schlechtes Netz)":"Keine Verbindung");x.net=1;throw x}
+ finally{clearTimeout(tm)}
  if(r.status===401){const e=new Error("Token ungültig oder abgelaufen");e.auth=1;throw e}
  return r}
 /* Bedingte Abfrage: ETag merken, beim nächsten Mal „If-None-Match“ schicken. 304 = unverändert → Inhalt aus dem
@@ -1211,30 +1218,48 @@ const trimStore=(st,days)=>{const lim=EK.add(TODAY(),-days),d={},a=[];
  for(const k in st.days)if(k>=lim)d[k]=st.days[k];
  for(const k in st.acts){const x=st.acts[k];if(x.date>=lim)a.push({id:k,date:x.date,name:x.name,type:x.type,kcal:x.kcal,bmr:x.bmr,km:x.km,min:x.min,mov:x.mov,hr:x.hr,maxhr:x.maxhr,hrz:x.hrz,anaer:x.anaer,cad:x.cad,t0:x.t0,te:x.te,load:x.load,f5k:x.f5k,f10k:x.f10k})}
  return{days:d,acts:a,synced:st.synced,fitness:st.fitness||null,hrz:st.hrz||null}};
-const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),hi=EK.add(TODAY(),21),d={};for(const k in p.days)if(k>=lo&&k<=hi)d[k]=p.days[k];return{meta:p.meta,days:d}};
+/* −10…+21 Tage vollständig; dazu 120 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
+   auch für ältere Wochen, sonst würde sich der Ausgleich über −100 Tage beim Weiterrücken verschieben */
+const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-120),hi=EK.add(TODAY(),21),d={};
+ for(const k in p.days)if(k>=lo&&k<=hi)d[k]=p.days[k];else if(k>=lo2&&k<lo){const x=p.days[k];d[k]={type:x.type,km:x.km,dur:x.dur,title:x.title}}return{meta:p.meta,days:d}};
 /* Neuester Commit auf dem Branch (1 kleine Anfrage) */
 async function headSha(){const r=await gh(`/branches/${CFG.branch}`);if(!r.ok)return null;const j=await r.json();return j.commit&&j.commit.sha||null}
 /* Rückkehr in die App: nur neu laden, wenn sich im Repo etwas geändert hat */
-async function refreshIfChanged(){try{const sha=await headSha();if(sha&&sha===C.head){C.ts=Date.now();saveC();return flush()}}catch(e){if(e.auth)return showSetup(e.message)}return loadAll()}
+async function refreshIfChanged(){if(navigator.onLine===false){status="offline";setStatus();return}
+ const slow=setTimeout(()=>{if(!status){status="langsam";setStatus()}},4000),done=()=>{clearTimeout(slow);if(status==="langsam")status=""};
+ try{const sha=await headSha();done();if(sha&&sha===C.head&&C.cachev===CV&&C.planT===TODAY()){C.ts=Date.now();saveC();if(status==="offline"){status="";setStatus()}return flush()}}
+ catch(e){done();if(e.auth)return showSetup(e.message);if(e.net){status="offline";setStatus();return}}return loadAll()}
+/* Laden (16.12.2026 schneller): Zwei Ordnerlisten liefern die Prüfsumme (sha) jeder Datei. Unveränderte Dateien werden gar nicht
+   erst abgefragt (vorher ~30 Anfragen bei jedem Start, je Monatsdatei eine) – nur wenn keine Änderungen in der Warteschlange warten,
+   weil der Zwischenstand diese schon enthält. Dateien, die es im Repo nicht gibt, werden nicht abgefragt. */
+const CV=2;
 async function loadAll(){
  if(!CFG.token)return showSetup();
- status="lädt";setStatus();
- try{const hd=await headSha().catch(e=>{if(e.auth)throw e;return null});
-  const dir=await gh(`/contents/data/ernaehrung?ref=${CFG.branch}`);
-  const ms=dir.ok?(await dir.json()).map(x=>x.name).filter(n=>/^\d{4}-\d{2}\.json$/.test(n)).map(n=>n.slice(0,7)):[];
-  const[pr,lm,st,pl,an,zi,gy,td,wg,...mm]=await Promise.all([getJson(P_PROF),getJson(P_LM),getRaw("data/store.json"),getRaw("data/plan.json"),getRaw("data/anpassungen.json"),getJson(P_ZIEL),getJson(P_GYM),getJson(TD_P),getJson(TD_W),
-   ...ms.map(m=>getJson(`data/ernaehrung/${m}.json`))]);
-  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.months={};ms.forEach((m,i)=>C.months[m]=mm[i].data||{});
+ if(navigator.onLine===false){status="offline";setStatus();return}
+ status="lädt";setStatus();const slow=setTimeout(()=>{if(status==="lädt"){status="langsam";setStatus()}},4000);
+ try{const[hd,dir,dd]=await Promise.all([headSha().catch(e=>{if(e.auth||e.net)throw e;return null}),gh(`/contents/data/ernaehrung?ref=${CFG.branch}`),gh(`/contents/data?ref=${CFG.branch}`)]);
+  const L=dir.ok?await dir.json():null,LD=dd.ok?await dd.json():null,sha={};
+  for(const x of L||[])sha["data/ernaehrung/"+x.name]=x.sha;for(const x of LD||[])sha["data/"+x.name]=x.sha;
+  const ms=(L||[]).map(x=>x.name).filter(n=>/^\d{4}-\d{2}\.json$/.test(n)).map(n=>n.slice(0,7));
+  const old=C.shas||{},reuse=!Q.length&&C.cachev===CV&&!!L&&!!LD,keep=(f,have)=>reuse&&have!=null&&!!sha[f]&&old[f]===sha[f],
+   miss=f=>(f.startsWith("data/ernaehrung/")?L:LD)&&!sha[f],
+   J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):getJson(f),
+   R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
+  const[pr,lm,st,pl,an,zi,gy,td,wg,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),
+   ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
+  const nm={};ms.forEach((m,i)=>nm[m]=mm[i].data||{});
+  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.months=nm;
   C.todos=td.data||{items:[],done:{},fertig:{}};C.waage=wg.data||{tage:{}};delete C.shop;
   /* erste Todos anlegen (nur wenn es noch gar keine Datei gibt) */
-  const seed=!td.data&&!td.sha;
-  if(st){C.store=trimStore(st,60);KV.set("store_full",JSON.stringify(st))}
-  C.plan=trimPlan(pl);C.anp=an;if(pl)KV.set("plan_full",JSON.stringify(pl));
+  const seed=!td.data&&!td.sha&&!td.kept;
+  if(st&&st.v){C.store=trimStore(st.v,60);KV.set("store_full",JSON.stringify(st.v))}else if(st===null)C.store=null;
+  if(pl&&pl.v){C.plan=trimPlan(pl.v);KV.set("plan_full",JSON.stringify(pl.v))}else if(pl===null)C.plan=null;C.planT=TODAY();
+  C.anp=an&&an.v!==undefined?an.v:an;
   for(const x of Q)local(x.path,x.op);
-  C.head=hd;C.ts=Date.now();saveC();status="";
+  C.shas=sha;C.cachev=CV;C.head=hd;C.ts=Date.now();saveC();status="";
   if(seed&&!Q.some(x=>x.path===TD_P))change(TD_P,{t:"tdinit",v:{items:TD_SEED(),done:{},fertig:{}}},true)}
- catch(e){if(e.auth)return showSetup(e.message);status="offline"}
- setStatus();render();flush();loadBls();if(status!=="offline"){autoSync();setTimeout(syncZiele,1500);setTimeout(pnCheck,2500)}}
+ catch(e){clearTimeout(slow);if(e.auth)return showSetup(e.message);status="offline"}
+ clearTimeout(slow);setStatus();render();flush();loadBls();if(status!=="offline"){autoSync();setTimeout(syncZiele,1500);setTimeout(pnCheck,2500);setTimeout(()=>{try{zielStartSave()}catch(e){}},3000)}}
 /* Lebensmitteldatenbank: Zeilen [Code, Name, Werte… (Reihenfolge = BLSM.felder), norm(Name)] */
 const BLSV=2;let BLSM={felder:["kcal","p","c","f","fib","sug","salt"],einheiten:{}};
 async function loadBls(force){
@@ -1247,15 +1272,23 @@ async function loadBls(force){
  catch(e){if(c)try{BLS=JSON.parse(c);if(m)BLSM=JSON.parse(m)}catch(x){}}}
 function setStatus(){const e=$("st");if(!e)return;
  const syn=C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):null;
- e.className="stat"+(status==="offline"||Q.length?" w":"")+(BIGT.includes(view)?" q":"");
- e.innerHTML=busy?`<span class="spin">↻</span> speichert …`:status==="lädt"?`<span class="spin">↻</span> aktualisiert …`:
-  status==="offline"?`Offline – ${Q.length?Q.length+" Änderung(en) warten":"letzter Stand"}`:Q.length?`${Q.length} Änderung(en) warten`:syn?`Garmin-Stand ${syn}`+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
+ const when=C.ts?(EK.day(new Date(C.ts))===TODAY()?hhmm(C.ts):new Date(C.ts).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})):"";
+ e.className="stat"+(status==="offline"||status==="langsam"||Q.length?" w":"")+(BIGT.includes(view)?" q":"");
+ e.innerHTML=busy&&status!=="offline"&&status!=="langsam"?`<span class="spin">↻</span> speichert …`:status==="lädt"?`<span class="spin">↻</span> aktualisiert …`:
+  status==="langsam"?`<span class="spin">↻</span> Schlechtes Netz – du siehst den Stand${when?" von "+when:""}`:
+  status==="offline"?`${ic("warn")} Offline – Stand${when?" von "+when:""}${Q.length?` · ${Q.length} Änderung(en) warten und werden automatisch hochgeladen`:""}`:Q.length?`${Q.length} Änderung(en) warten`:syn?`Garmin-Stand ${syn}`+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
 
 /* ===== Berechnungen ===== */
 const GW=()=>{const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},k=Object.keys(d).filter(x=>d[x].weight).sort().pop(),m=Object.keys(w).filter(x=>w[x]).sort().pop();
  if(m&&(!k||m>=k))return w[m];return k?d[k].weight:null};
 const prof=()=>{const w=GW();return EK.prof({...(w?{weight:Math.round(w*10)/10}:{}),...(C.profil||{})})};
-const G=()=>C.store?{days:C.store.days,acts:C.store.acts,today:TODAY(),plan:C.plan&&C.plan.days||null}:null;
+/* Plan mit den automatischen Anpassungen (wie im Training-Reiter und im Dashboard) – das Lauf-Extra im Tagesziel richtet sich
+   nach dem angepassten Lauf (z. B. Long Run auf 7 km gekürzt → kein Extra). Gemerkt, solange Plan/Anpassungen gleich bleiben. */
+let PADJ={};
+function planAdj(){if(!C.plan||!C.plan.days)return null;const pov=localStorage.getItem("ern_plan_orig")||"";
+ if(PADJ.p===C.plan&&PADJ.a===C.anp&&PADJ.o===pov&&PADJ.t===TODAY())return PADJ.v;const v={};for(const d in C.plan.days)v[d]=planDay(d);
+ PADJ={p:C.plan,a:C.anp,o:pov,t:TODAY(),v};return v}
+const G=()=>C.store?{days:C.store.days,acts:C.store.acts,today:TODAY(),plan:planAdj()}:null;
 const entries=d=>(C.months[d.slice(0,7)]||{})[d]||[];
 /* Ausgleich (siehe Rechenkern): Überschüsse werden auf Folgetage verteilt und senken dort das Ziel. Einmal je Darstellung berechnet. */
 let AUSR={share:{},cheats:{},carry:{},shifts:{}};
@@ -1292,10 +1325,10 @@ function streaks(){const T=TODAY(),p=prof(),g=G(),memo={},has=d=>{if(!(d in memo
  return{n,best:Math.max(best,n),today:has(T)}}
 
 /* ===== Gerüst ===== */
-const NAV=[["Alltag",[["todos","todo","Todos"]]],
+const NAV=[["Alltag",[["todos","todo","Todos"],["woche","stat","Wochenrückblick"]]],
  ["Ernährung",[["tag","book","Tagebuch"],["kal","cal","Kalender"],["verlauf","chart","Verlauf"],["ideen","spark","Ideen – worauf hast du Bock?"],["rezepte","pot","Gerichte"],["lm","apple","Meine Lebensmittel"],["profil","user","Profil, Ziele & Mitteilungen"]]],
  ["Training & Gesundheit",[["meintag","run","Training"],["plan","cal","Trainingsplan"],["gesund","pulse","Gesundheit"],["stat","stat","Statistik"]]]];
-const TITLE={tag:"",kal:"Kalender",verlauf:"Verlauf",rezepte:"Gerichte",ideen:"Ideen",plan:"Trainingsplan",lm:"Meine Lebensmittel",profil:"Profil & Ziele",meintag:"Training",todos:"Todos",gesund:"Gesundheit",stat:"Statistik"};
+const TITLE={woche:"Wochenrückblick",tag:"",kal:"Kalender",verlauf:"Verlauf",rezepte:"Gerichte",ideen:"Ideen",plan:"Trainingsplan",lm:"Meine Lebensmittel",profil:"Profil & Ziele",meintag:"Training",todos:"Todos",gesund:"Gesundheit",stat:"Statistik"};
 /* Bereiche mit großem Titel im Inhalt (Kopfzeile bleibt dann schlicht) */
 const BIGT=["todos","meintag","gesund","stat"];
 const goHash=g=>{const v=HASHV[String(g).replace(/^#/,"")];if(v){if(v==="tag")cur=TODAY();go(v)}};
@@ -1331,7 +1364,7 @@ function render(){
  const open=tdOpen(),on=tabOf(view);
  const oldNav=a.querySelector(".tabs");
  a.innerHTML=`<div class="top"><button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>${head}${right}</div>
- <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
+ <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
@@ -1354,11 +1387,11 @@ function vTag(sk=streaks()){
  const more=[["fib","Ballaststoffe"],["sug","Zucker"],["salt","Salz"]].map(([k,l])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null,lim=k!=="fib";
   return`<div class="mrow"><div class="t"><span>${l}</span><span><b>${n1(v)}</b> ${lim?"/ max. ":"/ "}${n1(g)} g</span></div><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a?COL[a]:"var(--grid)"}"></i></div></div>`}).join("");
  o+=`<div class="card"><div class="hero">${ringSvg((pv?t.orig:t.kcal)?i.s.kcal/(pv?t.orig:t.kcal):0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),pv?"kcal bis normal":left>=0?"kcal übrig":"kcal zu viel")}
-  <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
+  <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}${t.lauf?`<div class="s"><span class="mute">${t.lauf>0?"Langer Lauf":"für langen Lauf"}</span><span style="color:${t.lauf>0?"var(--c)":"var(--mute)"}">${t.lauf>0?"+":"−"} ${ic("run")} ${n0(Math.abs(t.lauf))}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
   ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
   ${i.d>T?`<p class="s mute ringnote">Aktivkalorien kommen am Tag selbst dazu.</p>`:""}
   <div class="mac">${mac}</div>
-  ${i.d<=T?`<details class="more"><summary>So entsteht dein Ziel ›</summary>${burnRow(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
+  ${i.d<=T||t.lauf?`<details class="more"><summary>So entsteht dein Ziel ›</summary>${burnRow(i)}${laufNote(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
   <details class="more"><summary>Weitere Nährwerte ›</summary>${more}<button class="btn w mt10" data-micro="1">Vitamine & Mineralstoffe ›</button></details></div>`;
  /* Mahlzeiten direkt unter der Ring-Karte (häufigste Aktion), Wochen-/Gewichtskarten darunter */
  /* Mahlzeiten wie bei Yazio: kompakte Zeilen mit Ring (gegessen / Anteil am Tagesziel), Antippen öffnet die Mahlzeit einzeln */
@@ -1368,7 +1401,7 @@ function vTag(sk=streaks()){
   return`<div class="mrw" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
   <span class="mtx"><b>${l} <span class="arr">→</span></b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small></span>
   ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
-  o+=carrierNote(i)+weekCard()+weightCard()+actsRow(cur);
+  o+=carrierNote(i)+weekCardSun()+weekCard()+weightCard()+actsRow(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
@@ -1483,6 +1516,93 @@ function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.ori
  return`<div class="burn${t.aus?" b4":""}"><div><b>${n0(grund)}</b><span>Grundziel</span></div>${t.aus?`<div><b style="color:var(--y)">− ${n0(t.aus)}</b><span>↺ Ausgleich</span></div>`:""}
  <div class="fire${noData?" na":""}"><b>+ ${ic("flame")} ${noData?"–":n0(t.train)}</b><span>${noData?"":bonusL}${syn?`${noData?"":"<br>"}${syn}`:""}</span></div>
  <div><b>= ${n0(t.kcal)}</b><span>dein Ziel ${isT?(noData?"(vorläufig)":"heute"):""}</span></div></div>`}
+/* Lauf-Extra (Rechenkern EK.laufExtra): langer Lauf im Plan = etwas mehr, die übrigen Tage der Woche zahlen es zurück */
+function laufNote(i){if(!i.t.lauf)return"";const P=planAdj()||{},mo=EK.monday(i.d),L=[];let pay=0,tot=0;
+ for(let k=0;k<7;k++){const d=EK.add(mo,k),x=EK.runExtra(P[d]);if(x){L.push(`${ddm(d)} (${n0(P[d].km)} km) +${n0(x)}`);tot+=x}else if(P[d])pay++}
+ return`<p class="s mute" style="margin:8px 0 0">${ic("run")} Lauf-Extra diese Woche: ${L.join(", ")} kcal – dafür an ${pay} anderen Tagen je −${n0(pay?tot/pay:0)} kcal. Die Woche bleibt gleich, nur verschoben auf den Lauftag. Abschalten: Profil.</p>`}
+/* ===== Gewichtstrend gegen das Zieltempo (16.12.2026) =====
+   Soll-Linie: ab dem Startpunkt (Profil zielStart {d,w}; Standard: Neustart 23.11.2026) geht es mit dem Ziel-Tempo (p.rate kg/Woche)
+   Richtung Zielgewicht. Trend = geglättetes Gewicht (Ausgleichsgerade 21 Tage, sonst 7-Tage-Schnitt), weil das Tagesgewicht durch Wasser schwankt. */
+const ZSTART0="2026-11-23";
+function wPoints(days){const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},T=TODAY(),pts=[];
+ for(let k=days;k>=0;k--){const day=EK.add(T,-k),v=w[day]||(d[day]&&d[day].weight);if(v)pts.push([day,+v])}return pts}
+const dDiff=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+function wAvgAt(pts,day,r=3){const v=pts.filter(([d])=>Math.abs(dDiff(d,day))<=r).map(x=>x[1]);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null}
+function zielStart(pts){const pr=C.profil||{},z=pr.zielStart;if(z&&z.d&&z.w)return z;const d=z&&z.d||ZSTART0,w=wAvgAt(pts,d);
+ if(w)return{d,w:Math.round(w*10)/10};return pts.length?{d:pts[0][0],w:pts[0][1]}:null}
+/* einmalig speichern, sobald die Daten da sind – später ist der Starttag aus den 60 geladenen Tagen gerutscht */
+function zielStartSave(){const pr=C.profil;if(!pr||!pr.zielGewicht||!(pr.rate<0)||(pr.zielStart&&pr.zielStart.w))return;const z=zielStart(wPoints(59));
+ if(z&&(z.d!==ZSTART0||wAvgAt(wPoints(59),ZSTART0)))change(P_PROF,{t:"profil",v:{...pr,zielStart:z}},true)}
+function wPlan(){const p=prof(),goal=C.profil&&C.profil.zielGewicht,rate=+p.rate;if(!goal||!(rate<0))return null;
+ const pts=wPoints(59),z=zielStart(pts);if(!z)return null;const T=TODAY(),wt=waageTrend();
+ const soll=d=>Math.max(goal,z.w+rate*dDiff(z.d,d)/7),last=pts.length?pts[pts.length-1]:null;
+ const roll=d=>{const v=pts.filter(([x])=>x<=d&&dDiff(x,d)<7).map(x=>x[1]);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null};
+ const now=wt?wt.now:roll(T);if(now==null)return null;
+ const diff=now-soll(T),perDay=-rate/7,goalDay=EK.add(z.d,Math.ceil((z.w-goal)/perDay));
+ return{z,goal,rate,soll,roll,now,diff,behindDays:Math.round(diff/perDay),goalDay,pts,last,T}}
+function wChart(P){const T=P.T,x0=EK.add(T,-55),x1=EK.add(T,14),span=dDiff(x0,x1),W=340,H=130,pl=4,pr=34,pt=8,pb=18;
+ const pts=P.pts.filter(([d])=>d>=x0),roll=pts.map(([d])=>[d,P.roll(d)]),sd=P.z.d>x0?P.z.d:x0;
+ const ys=[...pts.map(x=>x[1]),P.soll(sd),P.soll(x1),P.now];let lo=Math.floor(Math.min(...ys)-.3),hi=Math.ceil(Math.max(...ys)+.3);if(hi-lo<3)lo=hi-3;
+ const X=d=>pl+(W-pl-pr)*dDiff(x0,d)/span,Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo),f=v=>v.toFixed(1);
+ const col=P.diff<=.15?"var(--g)":P.diff<=.6?"var(--y)":"var(--r)";
+ let o=`<svg class="wch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf gegen Zieltempo">`;
+ for(let v=lo;v<=hi;v++)o+=`<line x1="${pl}" x2="${W-pr}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--grid)"/><text x="${W-pr+4}" y="${f(Y(v)+3.5)}" font-size="9.5" fill="var(--mute)">${v}</text>`;
+ o+=`<line x1="${f(X(T))}" x2="${f(X(T))}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+ o+=`<line x1="${f(X(sd))}" y1="${f(Y(P.soll(sd)))}" x2="${f(X(x1))}" y2="${f(Y(P.soll(x1)))}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ o+=pts.map(([d,v])=>`<circle cx="${f(X(d))}" cy="${f(Y(v))}" r="2.2" fill="var(--mute)" fill-opacity=".7"/>`).join("");
+ if(roll.length>1)o+=`<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${roll.map(([d,v])=>f(X(d))+","+f(Y(v))).join(" ")}"/>`;
+ o+=`<text x="${pl}" y="${H-4}" font-size="9.5" fill="var(--mute)">${dm(x0)}</text><text x="${f(X(T))}" y="${H-4}" font-size="9.5" fill="var(--mute)" text-anchor="middle">heute</text></svg>`;
+ return o+`<div class="wleg"><span><i style="background:${col}"></i>dein Trend (7 Tage)</span><span><i class="d"></i>Zieltempo ${String(-P.rate).replace(".",",")} kg/Woche</span></div>`}
+function wPlanLine(P){const a=Math.abs(P.diff),dd=Math.abs(P.behindDays);
+ return a<.15?`<b style="color:var(--g)">Genau im Zieltempo</b> – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
+  P.diff<0?`<b style="color:var(--g)">${n1(a)} kg vor dem Zieltempo</b> (≈ ${dd} Tage) – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
+  `<b style="color:${P.diff<=.6?"var(--y)":"var(--r)"}">${n1(a)} kg hinter dem Zieltempo</b> (≈ ${dd} Tage) – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`}
+/* ===== Wochenrückblick (16.12.2026) =====
+   Woche Mo–So: Gewicht (Ø gegen Vorwoche und Zieltempo), Kalorienbilanz (gegessen − Garmin-Verbrauch), Laufumfang, Training –
+   und was nächste Woche zählt. Karte im Tagebuch am Sonntag (laufende Woche) und Montag (letzte Woche), sonst über Mehr → Wochenrückblick. */
+let WKO=null;
+function weekData(mo){const T=TODAY(),D=[...Array(7)].map((_,k)=>EK.add(mo,k)),past=D.filter(d=>d<=T),pts=wPoints(59);
+ const avgW=L=>{const v=pts.filter(([d])=>L.includes(d)).map(x=>x[1]);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null};
+ const prevD=D.map(d=>EK.add(d,-7)),w=avgW(D),wp=avgW(prevD);let P=null;try{P=wPlan()}catch(e){}
+ let bal=0,nb=0,full=0,good=0,red=0,redWE=0;
+ for(const d of past){if(d===T)continue;const i=info(d);if(!i.full)continue;full++;if(i.kg==="g"||i.kg==="n")good++;if(i.kg==="r"){red++;const g=new Date(d+"T12:00:00").getDay();if(g===0||g===6)redWE++}
+  if(i.gk!=null&&i.gk>1200){bal+=i.s.kcal-i.gk;nb++}}
+ const acts=(C.store&&C.store.acts)||[],runs=acts.filter(a=>D.includes(a.date)&&isRunA(a)),km=runs.reduce((a,x)=>a+(x.km||0),0),longest=runs.reduce((a,x)=>Math.max(a,x.km||0),0);
+ let planKm=0,sess=0,done=0;for(const d of D){const pd=planDay(d);if(!pd)continue;if((pd.type==="run"||pd.type==="race")&&pd.km)planKm+=+pd.km;
+  if(pd.type!=="rest"&&d<=T&&d<T){sess++;if(planActs(d,pd).length)done++}}
+ const prevKm=acts.filter(a=>prevD.includes(a.date)&&isRunA(a)).reduce((a,x)=>a+(x.km||0),0);
+ return{mo,D,T,w,wp,P,sollEnd:P?P.soll(D[6]):null,bal,nb,full,good,red,redWE,km,prevKm,runs:runs.length,longest,planKm,sess,done,open:D.filter(d=>d<T).length}}
+function nextWeek(mo){const N=[...Array(7)].map((_,k)=>EK.add(mo,7+k)),T=TODAY(),L=[];let km=0,long=null,sess=0;
+ for(const d of N){const pd=planDay(d);if(!pd)continue;if(pd.type!=="rest")sess++;if((pd.type==="run"||pd.type==="race")&&pd.km){km+=+pd.km;if(!long||+pd.km>+long.pd.km)long={d,pd}}}
+ if(long)L.push([ic("run"),`<b>${pd2(long)}</b>${EK.runExtra(long.pd)&&!(C.profil&&C.profil.laufExtra===false)?` – an dem Tag +${n0(EK.runExtra(long.pd))} kcal (Lauf-Extra)`:""}`]);
+ if(km||sess)L.push([ic("cal"),`${sess} Einheiten geplant${km?`, davon ${n0(km)} km Laufen`:""}`]);
+ const sh=AUSR.share||{},aus=N.reduce((a,d)=>a+(sh[d]||0),0),ausN=N.filter(d=>(sh[d]||0)>=1).length;
+ if(aus>=50)L.push(["↺",`Ausgleich: <b>${n0(aus)} kcal</b> auf ${ausN} Tage (Ø ${n0(aus/ausN)} kcal/Tag weniger)`]);
+ let P=null;try{P=wPlan()}catch(e){}
+ if(P)L.push([ic("scale"),`Zieltempo: am So ${dm(N[6])} <b>${n1(P.soll(N[6]))} kg</b> (Trend jetzt ${n1(P.now)} kg)`]);
+ const race=C.plan&&C.plan.meta&&C.plan.meta.race;if(race&&race.date>=N[0]){const n=dDiff(T,race.date);L.push([ic("trophy"),`Noch ${n} Tage bis ${h(race.name||"zum Rennen")}`])}
+ return L}
+const pd2=x=>`${ddm(x.d)}: ${h(String(x.pd.title||"Lauf").replace(/^[^A-Za-zÄÖÜ0-9]+/,""))}`;
+const fkg=v=>(v<0?"−":"+")+n1(Math.abs(v)).replace(/^0$/,"0,0")+" kg";
+function weekTiles(W){const g=v=>Math.round(-v/7.7),ga=Math.abs(g(W.bal));
+ const wv=W.w!=null?`${n1(W.w)} kg`:"–",wd=W.w!=null&&W.wp!=null?W.w-W.wp:null;
+ return`<div class="wkt"><div><span>${ic("scale")} Gewicht Ø</span><b>${wv}</b><small style="color:${wd==null?"var(--mute)":wd<=-.05?"var(--g)":wd<.2?"var(--y)":"var(--r)"}">${wd==null?"keine Vorwoche":fkg(wd)+" zur Vorwoche"}</small></div>
+ <div><span>${ic("flame")} Bilanz</span><b style="color:${!W.nb?"var(--ink)":W.bal<0?"var(--g)":"var(--r)"}">${W.nb?(W.bal<0?"−":"+")+n0(Math.abs(W.bal)):"–"}</b><small>${W.nb?`kcal · ≈ ${W.bal<0?"−":"+"}${ga>=1000?n1(ga/1000)+" kg":n0(ga)+" g"} (${W.nb} Tage)`:"noch keine vollen Tage"}</small></div>
+ <div><span>${ic("run")} Laufen</span><b>${n1(W.km)} km</b><small>${W.runs} ${W.runs===1?"Lauf":"Läufe"}${W.planKm?` · Plan ${n0(W.planKm)} km`:""}</small></div></div>`}
+function weekCardSun(){const T=TODAY(),wd=new Date(T+"T12:00:00").getDay();if(cur!==T||(wd!==0&&wd!==1))return"";
+ const mo=EK.monday(wd===1?EK.add(T,-1):T),W=weekData(mo),L=nextWeek(mo);
+ return`<div class="card wkr2" data-go="woche"><h2 style="margin-bottom:8px">${ic("stat")} Wochenrückblick<small>${dm(mo)}–${dm(EK.add(mo,6))}${wd===0?" · bisher":""}</small></h2>${weekTiles(W)}
+ ${L.length?`<div class="s" style="margin-top:10px"><b>Nächste Woche zählt</b>${L.slice(0,2).map(([i,t])=>`<div class="wkl">${i}<span>${t}</span></div>`).join("")}</div>`:""}<p class="s" style="margin:8px 0 0;color:var(--acc)">Ganzer Rückblick ›</p></div>`}
+function vWoche(){const T=TODAY(),base=EK.monday(T),wd=new Date(T+"T12:00:00").getDay(),def=wd===1?-1:0,mo=EK.add(base,7*(WKO??def)),W=weekData(mo),L=nextWeek(mo),cw=mo===base;
+ const kw=(()=>{const d=new Date(mo+"T12:00:00");d.setDate(d.getDate()+3);const y=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-y)/864e5-3+(y.getDay()+6)%7)/7)})();
+ const verdict=[];
+ if(W.P&&W.w!=null){const s=W.sollEnd,dv=W.w-s;verdict.push(`${ic("target")}<span>Ø ${n1(W.w)} kg gegen Soll ${n1(s)} kg am Sonntag (Zieltempo): <b style="color:${dv<=.15?"var(--g)":dv<=.6?"var(--y)":"var(--r)"}">${dv<=.15&&dv>=-.15?"im Plan":dv<0?n1(-dv)+" kg voraus":n1(dv)+" kg dahinter"}</b>.</span>`)}
+ if(W.full)verdict.push(`${ic("check")}<span><b>${W.good} von ${W.full}</b> eingetragenen Tagen im Ziel${W.red?`, ${W.red} rot${W.redWE?` (davon ${W.redWE} am Wochenende)`:""}`:""}.</span>`);
+ if(W.sess)verdict.push(`${ic("gym")}<span><b>${W.done} von ${W.sess}</b> geplanten Einheiten erledigt${W.longest?` · längster Lauf ${n1(W.longest)} km`:""}${W.prevKm||W.km?` · Vorwoche ${n1(W.prevKm)} km`:""}.</span>`);
+ return`<div class="seg wkn"><button class="ib" data-wk="-1" aria-label="Woche davor">‹</button><b>KW ${kw} · ${dm(mo)}–${dm(EK.add(mo,6))}${cw?" (läuft)":""}</b><button class="ib" data-wk="1" aria-label="Woche danach" ${mo>=base?"disabled":""}>›</button></div>
+ <div class="card">${weekTiles(W)}${verdict.length?`<div class="s" style="margin-top:12px">${verdict.map(x=>`<div class="wkl">${x}</div>`).join("")}</div>`:""}
+ <div class="mute" style="margin:10px 0 0;font-size:12px;line-height:1.35">Bilanz = gegessen minus Garmin-Gesamtverbrauch an vollständig eingetragenen Tagen${cw?" (heute zählt noch nicht)":""}; 7.700 kcal ≈ 1 kg.</div></div>
+ ${L.length?`<div class="card"><h2>Was nächste Woche zählt</h2>${L.map(([i,t])=>`<div class="wkl">${i}<span>${t}</span></div>`).join("")}</div>`:""}`}
 /* Gewicht: Wochen bis zum Ziel – nach Plan-Tempo und nach deinem echten Schnitt der letzten 14 Tage */
 function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;if(!w&&!goal)return"";
  let est="";if(goal&&w&&Math.abs(w-goal)>=0.2){const need=w-goal,dir=need>0?-1:1,fmtW=x=>x>52?"über ein Jahr":`ca. ${Math.ceil(x)} Woche${Math.ceil(x)>1?"n":""} (bis ${new Date(Date.now()+x*7*864e5).toLocaleDateString("de-DE",{day:"numeric",month:"short"})})`;
@@ -1492,8 +1612,10 @@ function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;
   else lines.push(`Echter Schnitt: ab 5 erfassten Tagen mit Garmin-Werten.`);
   const wt=waageTrend();if(wt){const kg=-wt.perWeek;lines.push(Math.sign(kg)===-dir&&Math.abs(kg)>0.05?`Nach Waage-Trend (${(kg>0?"−":"+")}${n0(Math.abs(kg)*1000)} g/Woche): <b>${fmtW(Math.abs(need/kg))}</b>`:`Waage-Trend: aktuell kaum Veränderung (${n1(wt.now)} kg geglättet).`)}
   est=`<div class="s west">${lines.map(x=>`<div>${ic("clock")} ${x}</div>`).join("")}</div>`}
+ let P=null;try{P=wPlan()}catch(e){errLog(e.message,e.stack)}
+ const chart=P&&P.pts.length>=3?`<p class="s" style="margin:12px 0 6px">${wPlanLine(P)}</p>${wChart(P)}<p class="s mute" style="margin:4px 0 0">Zieltempo ab ${dm(P.z.d)} (${n1(P.z.w)} kg) → ${n1(P.goal)} kg am ${new Date(P.goalDay+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"})}.</p>`:"";
  return`<div class="card"><div class="wt"><div><span>Aktuell</span><b>${w?n1(w):"–"}</b> <small class="mute">kg</small></div><div><span>Ziel</span><b>${goal?n1(goal):"–"}</b> <small class="mute">kg</small></div>
- <div><span>${goal&&w?(w>goal?"noch abnehmen":w<goal?"noch zunehmen":"erreicht"):"Zielgewicht"}</span><b>${goal&&w?n1(Math.abs(w-goal)):`<button class="btn sm" data-go="profil">eintragen</button>`}</b>${goal&&w?' <small class="mute">kg</small>':""}</div></div>${est}</div>`}
+ <div><span>${goal&&w?(w>goal?"noch abnehmen":w<goal?"noch zunehmen":"erreicht"):"Zielgewicht"}</span><b>${goal&&w?n1(Math.abs(w-goal)):`<button class="btn sm" data-go="profil">eintragen</button>`}</b>${goal&&w?' <small class="mute">kg</small>':""}</div></div>${chart}${est}</div>`}
 function actsRow(d){if(!C.store||d>TODAY())return"";const gd=C.store.days[d]||{},A=C.store.acts.filter(a=>a.date===d);if(!A.length&&gd.steps==null)return"";
  return`<div class="sec">Aktivitäten</div><div class="alist">${gd.steps!=null?`<div><i>${ic("steps")}</i><span><b>${n0(gd.steps)}</b> Schritte</span></div>`:""}
  ${A.map(a=>`<div><i>${EMO[a.type]||ic("bolt")}</i><span><b>${Math.round(a.min)} min</b>${a.km?" · "+n1(a.km)+" km":""} · ${n0(Math.max(0,(a.kcal||0)-(a.bmr||0)))} kcal</span></div>`).join("")}</div>`}
@@ -1604,6 +1726,7 @@ function vProfil(){
  <label class="f">Zielgewicht (kg, optional)</label><input class="inp" name="zielGewicht" type="text" inputmode="decimal" value="${pr.zielGewicht!=null?dz(pr.zielGewicht):""}" placeholder="z. B. 77">
  <label class="f">Alltag (ohne Sport)</label><select class="inp" name="job">${opt(EK.JOBS,p.job)}</select>
  <label class="f">Ziel-Tempo</label><select class="inp" name="rate">${EK.RATES.map(([v,l])=>`<option value="${v}" ${v===rateOf(p)?"selected":""}>${l}</option>`).join("")}</select>
+ <label class="f">Zieltempo gilt ab (Startpunkt der Soll-Linie)</label><input class="inp" name="zielStartD" type="date" value="${(pr.zielStart&&pr.zielStart.d)||ZSTART0}">
  <label class="f">Eigene Zielanpassung in kcal (optional, ersetzt das Ziel)</label><input class="inp" name="adj" type="number" inputmode="numeric" value="${pr.adj??""}" placeholder="z. B. −300">
  <h2 style="margin-top:18px">Verbrauch & Quelle</h2>
  <label class="f">Yazio-Kalorienwert (kcal pro Tag, ohne Aktivitäten)</label><input class="inp" name="yazio" type="number" inputmode="numeric" value="${pr.yazio??""}" placeholder="aus Yazio übernehmen">
@@ -1611,6 +1734,7 @@ function vProfil(){
  <div class="cmp"><span>Garmin Ruheverbrauch<br><small class="mute">+ Aktivkalorien jeden Tag als Bonus</small></span><b>${b.garmin?n0(b.garmin)+" kcal"+(b.aktiv!=null?`<br><small class="mute">Ø aktiv ${n0(b.aktiv)}</small>`:""):"noch zu wenig Daten"}</b></div>
  <label class="f">Tagesziel berechnen aus</label><select class="inp" name="src">${opt(EK.SRC,p.src)}</select>
  <div class="tg"><span>Aktivkalorien als Bonus dazurechnen</span><input type="checkbox" name="train" ${p.train?"checked":""}></div>
+ <div class="tg"><span>Lange Läufe: etwas mehr essen<br><small class="mute">Ab ${EK.LX.KM} km im Plan ${EK.LX.MIN}–${EK.LX.MAX} kcal mehr am Lauftag, dafür an den anderen Tagen derselben Woche gleichmäßig weniger. Die Woche bleibt gleich.</small></span><input type="checkbox" name="laufExtra" ${p.laufExtra!==false?"checked":""}></div>
  <div class="tg"><span>Überschuss ausgleichen<br><small class="mute">Was du an einem Tag zu viel isst, wird auf die Folgetage verteilt. Aus = jeder Tag behält sein normales Ziel. Geht auch je Tag im Tagebuch.</small></span><input type="checkbox" name="ausgleich" ${ausOn()?"checked":""}></div>
  <h2 style="margin-top:18px">Nährwertziele</h2>
  <div class="tg"><span>Feste Makroziele (z. B. aus Yazio)</span><input type="checkbox" name="fixon" ${fx?"checked":""}></div>
@@ -1628,10 +1752,10 @@ function vProfil(){
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* Tempo aus Profil; alte Profile (feste kcal-Anpassung) auf das nächste Tempo abbilden */
 const rateOf=p=>p.rate!=null?+p.rate:(()=>{const v=Math.round(EK.goalAdj({...p,rate:null})/1100*4)/4;return EK.RATES.reduce((a,x)=>Math.abs(x[0]-v)<Math.abs(a-v)?x[0]:a,0)})();
-function saveProfil(f){
+function saveProfil(f){const pr0=C.profil||{};
  const v=k=>f.elements[k]?f.elements[k].value.trim():"",nm=k=>v(k)===""?null:+v(k).replace(",",".").replace("−","-");
  const p={...(C.profil||{}),sex:v("sex"),age:nm("age"),height:nm("height"),weight:nm("weight"),zielGewicht:nm("zielGewicht"),job:v("job"),rate:nm("rate"),adj:nm("adj"),yazio:nm("yazio"),src:v("src"),
-  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
+  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
  if(f.elements.fixon.checked){p.fix=f.elements.fp?{p:nm("fp"),c:nm("fc"),f:nm("ff")}:(()=>{const m=EK.macros(prof(),EK.target(prof(),G(),TODAY()).kcal);return{p:m.p,c:m.c,f:m.f}})()}
  else{p.fix=null;if(f.elements.protKg){p.protKg=nm("protKg");p.fatPct=nm("fatPct")}}
  for(const k in p)if(p[k]===null&&k!=="fix")delete p[k];
@@ -2600,6 +2724,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(b("[data-ideeoff]")){const id=IDX.c.id,nm=IDX.c.name;closeSheet();setProf({ideeAus:[...hiddenIdeas().filter(i=>i!==id),id]});toast(`„${nm}“ ausgeblendet`,4500,"Rückgängig",()=>setProf({ideeAus:hiddenIdeas().filter(i=>i!==id)}))}
  else if(x=b("[data-ausday]")){const[d,v]=x.dataset.ausday.split("|");setAusDay(d,v==="1")}
  else if(x=b("[data-cheat]")){const[d,v]=x.dataset.cheat.split("|");setCheat(d,v==="1")}
+ else if(x=b("[data-wk]")){WKO=Math.min(0,(WKO??(new Date(TODAY()+"T12:00:00").getDay()===1?-1:0))+(+x.dataset.wk));render()}
  else if(b("[data-micro]"))openMicro(cur);
  else if(b("[data-wizard]"))openWizard();
  else if(x=b("[data-wrate]")){W.ziel=($("wziel")||{}).value??W.ziel;W.rate=+x.dataset.wrate;renderWizard()}
@@ -2643,7 +2768,9 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="ea
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;
  if(cur<TODAY()&&!$("sheet").classList.contains("on")&&Date.now()-C.ts>6*36e5)cur=TODAY();
  if(Date.now()-C.ts>60000)refreshIfChanged();else flush()});
-addEventListener("online",flush);
+/* Netz weg/wieder da: Hinweis sofort zeigen bzw. still nachladen */
+addEventListener("offline",()=>{status="offline";setStatus()});
+addEventListener("online",()=>{if(status==="offline"){status="";setStatus()}flush();refreshIfChanged()});
 
 /* Kein Zoomen wie auf einer Webseite: Pinch (iOS-Gesten, Zwei-Finger-Bewegung) und Doppeltipp sperren – auch im Dashboard-Rahmen */
 function noZoom(doc){const stop=e=>{if(e.cancelable)e.preventDefault()},two=e=>{if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()};
@@ -2692,7 +2819,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="1d8a36a";
+const APPV="d028f2e";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
@@ -2701,5 +2828,5 @@ async function checkUpdate(){if(APPV.startsWith("__"))return;
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
 checkUpdate();
 /* Start: sofort mit dem letzten Stand anzeigen, dann im Hintergrund frisch laden */
-if(CFG.token){render();loadAll()}else showSetup();
+if(CFG.token){render();refreshIfChanged()}else showSetup();
 </script></body></html>

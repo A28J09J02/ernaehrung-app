@@ -84,7 +84,22 @@ const EK=(()=>{
   if(base+adj<b.bmr){adj=Math.round(b.bmr-base);floored=true}
   let tr=0;const all=src==="garmin";
   if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?Math.max(x.kcal_active,trainKcal(g.acts,date)):trainKcal(g.acts,date)):trainKcal(g.acts,date)}
-  return{kcal:Math.round(base+adj+tr),base:Math.round(base),adj,train:Math.round(tr),bonusAll:all,floored,src,wanted:p.src,bases:b}}
+  const lx=p.laufExtra===false?0:laufExtra(g&&g.plan,date);
+  return{kcal:Math.round(base+adj+tr+lx),base:Math.round(base),adj,train:Math.round(tr),lauf:lx,bonusAll:all,floored,src,wanted:p.src,bases:b}}
+ /* Lauf-Extra (16.12.2026, Jonas' Wunsch): An Tagen mit langem Lauf im Plan (ab 14 km) etwas mehr essen dürfen – schon morgens,
+    bevor die Uhr die Aktivkalorien liefert (Energie für den Lauf). Bewusst klein: 100 kcal bei 14 km, +15 kcal je weiterem km,
+    höchstens 250 kcal. Er will abnehmen – deshalb wird dasselbe an den übrigen Tagen derselben Woche (Mo–So, nur Tage mit Plan)
+    gleichmäßig wieder abgezogen: die Woche bleibt kalorienneutral. Abschaltbar im Profil (laufExtra=false).
+    Wirkt über das Tagesziel, der Ausgleich (ausgleich()) rechnet damit wie mit jedem anderen Ziel. */
+ const LX={KM:14,MIN:100,PER:15,MAX:250};
+ function runExtra(pd){if(!pd||(pd.type!=="run"&&pd.type!=="race")||!(+pd.km>=LX.KM))return 0;
+  return Math.min(LX.MAX,Math.round((LX.MIN+(+pd.km-LX.KM)*LX.PER)/10)*10)}
+ const LXM=new WeakMap();
+ function laufExtra(plan,date){if(!plan||!plan[date])return 0;let M=LXM.get(plan);if(!M){M=new Map();LXM.set(plan,M)}
+  if(M.has(date))return M.get(date);
+  const mo=monday(date);let tot=0,pay=0,own=0;
+  for(let k=0;k<7;k++){const d=add(mo,k),x=runExtra(plan[d]);if(x){tot+=x;if(d===date)own=x}else if(plan[d])pay++}
+  const v=own||(tot&&pay?-Math.round(tot/pay):0);M.set(date,v);return v}
  function macros(p,kcal){
   p=prof(p);
   if(p.fix&&p.fix.p)return{p:+p.fix.p,c:+p.fix.c||0,f:+p.fix.f||0,fib:p.fib,sug:p.sugMax,salt:p.saltMax,fixed:true};
@@ -252,5 +267,5 @@ const EK=(()=>{
   return{a,pt,label:{g:"Top",y:"Okay",r:"Sparsam"}[a],why}}
  const norm=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9 ]+/g," ");
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- return{VOLL,voll,MEALS,NUTR,MICRO,JOBS,GOALS,RATES,SRC,PROFIL,prof,bmr,pal,goalAdj,trainKcal,planKcal,garminBase,bases,target,macros,sum,scale,ampel,dayGrade,weight,ausgleich,ausSet,AUS,bewertung,norm,uid,day,add,monday,r}
+ return{LX,runExtra,laufExtra,VOLL,voll,MEALS,NUTR,MICRO,JOBS,GOALS,RATES,SRC,PROFIL,prof,bmr,pal,goalAdj,trainKcal,planKcal,garminBase,bases,target,macros,sum,scale,ampel,dayGrade,weight,ausgleich,ausSet,AUS,bewertung,norm,uid,day,add,monday,r}
 })();
