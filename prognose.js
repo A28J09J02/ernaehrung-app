@@ -14,7 +14,10 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
  o+=gzK("Heute",hm(n.t),"h","wenn heute Rennen wäre");
  if(D)o+=gzK("Renntag "+dd(D.race),hm(S.t),"h",D.cur?`bei deiner Trainingsquote (${pr(R.q)})`:"bei vollem Plan",tn,wd);
  o+=`</div>`;
- if(D){o+=row("Chance unter 4:00",`${pr(S.p4)}${D.cur?` <small class="mute">· Plan voll ${pr(D.full.p4)}</small>`:""}`)+row("Chance unter 4:15",`${pr(S.p415)}${D.cur?` <small class="mute">· Plan voll ${pr(D.full.p415)}</small>`:""}`);
+ if(D)o+=row("Chance Sub-4 · unter 4:15",`${pr(S.p4)} · ${pr(S.p415)}`);
+ /* alles Weitere eingeklappt */
+ o+=`<details class="more"><summary>Details ›</summary>`;
+ if(D){o+=row("Plan voll: Sub-4 · 4:15",`${pr(D.full.p4)} · ${pr(D.full.p415)}`);
   o+=row("Spanne Renntag",`${hm(D.full.t)} <small class="mute">voll</small> … ${hm(D.half.t)} <small class="mute">halb</small>`);
   const nx=R.lr.next[0];o+=row("Ankommen",D.finish);if(nx)o+=row("Nächste Hürde",`langer Lauf ${nx.km} km bis ${dd(nx.date)}`);
   if(D.need10)o+=row("Sub-4 braucht im Februar-Test",`10 km in ${T(D.need10)}`)}
@@ -50,5 +53,5 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
  pts.push(`<b>Ankommen:</b> Mit ${D?D.weeks+" Wochen":"genug Zeit"} und Plan ist das Finish ${D?D.finish:"realistisch"}, wenn der lange Lauf wächst – bis Ende März sollten es mindestens 28 km sein.`,
   `<b>Laufökonomie</b> (Meter pro Herzschlag, Gehrunden ausgenommen) nur zur Kontrolle: draußen gegen die Wochen vor der Pause, Laufband nur mit Laufband verglichen.`,
   `Nicht drin: Wetter, Strecke, Verpflegung, Krankheit. Eine Schätzung, keine Garantie – der 10-km-Test im Februar macht sie deutlich genauer.`);
- o+=`<details class="more"><summary>Wie wird das berechnet? ›</summary><ul class="s" style="margin:6px 0 0;padding-left:18px">${pts.map(x=>`<li style="margin:4px 0">${x}</li>`).join("")}</ul></details></div>`;
+ o+=`<details class="more"><summary>Wie wird das berechnet? ›</summary><ul class="s" style="margin:6px 0 0;padding-left:18px">${pts.map(x=>`<li style="margin:4px 0">${x}</li>`).join("")}</ul></details></details></div>`;
  return o}
