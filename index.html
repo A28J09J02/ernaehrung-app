@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=d028f2e"></script>
+<script src="design.js?v=8757d2f"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1097,15 +1097,15 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=d028f2e"></script>
-<script src="todos.js?v=d028f2e"></script>
-<script src="gesund.js?v=d028f2e"></script>
-<script src="lauf.js?v=d028f2e"></script>
-<script src="mpkern.js?v=d028f2e"></script>
-<script src="prognose.js?v=d028f2e"></script>
-<script src="mitteilungen.js?v=d028f2e"></script>
-<script src="suche.js?v=d028f2e"></script>
-<script src="gefuehl.js?v=d028f2e"></script>
+<script src="kern.js?v=8757d2f"></script>
+<script src="todos.js?v=8757d2f"></script>
+<script src="gesund.js?v=8757d2f"></script>
+<script src="lauf.js?v=8757d2f"></script>
+<script src="mpkern.js?v=8757d2f"></script>
+<script src="prognose.js?v=8757d2f"></script>
+<script src="mitteilungen.js?v=8757d2f"></script>
+<script src="suche.js?v=8757d2f"></script>
+<script src="gefuehl.js?v=8757d2f"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1116,7 +1116,11 @@ const MEM={},KV={async get(k){if(k in MEM)return MEM[k];try{const c=await caches
  async set(k,v){MEM[k]=v;try{const c=await caches.open("ern-kv");await c.put("/kv/"+encodeURIComponent(k),new Response(v))}catch(e){}}};
 let CFG=LS.get("cfg",{token:"",repo:"A28J09J02/garmin-dashboard",branch:"main"});
 let C=LS.get("cache",{profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,ts:0});
+/* Zeitpunkt der letzten Prüfung getrennt gemerkt: „nichts geändert“ schreibt nicht mehr den ganzen Zwischenstand (≈1 MB) neu (16.12.2026) */
+C.ts=Math.max(C.ts||0,LS.get("cache_ts",0));
 let Q=LS.get("queue",[]);
+/* Datenstand-Zähler: steigt bei jeder Änderung an C – Reiterwechsel ohne Änderung rechnen Ausgleich/Streak nicht neu (16.12.2026) */
+let REV=0;
 let BLS=null;
 /* Zwischenstand (≈1 MB) nicht bei jedem Tipp synchron schreiben, sondern gebündelt kurz danach bzw. spätestens beim Verlassen der App.
    Die Warteschlange Q wird weiterhin sofort gesichert – es geht also nichts verloren. Ist der Speicher voll, werden alte Monate
@@ -1124,19 +1128,32 @@ let BLS=null;
 function saveCNow(){clearTimeout(saveC.t);saveC.t=0;if(LS.set("cache",C))return;
  const keep=EK.add(TODAY(),-62).slice(0,7),months={};for(const m in C.months)if(m>=keep)months[m]=C.months[m];
  if(!LS.set("cache",{...C,months}))console.warn("Cache voll")}
-const saveC=()=>{if(!saveC.t)saveC.t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(saveCNow)},400)},saveQ=()=>LS.set("queue",Q);
+const saveC=()=>{REV++;if(!saveC.t)saveC.t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(saveCNow)},400)},saveQ=()=>LS.set("queue",Q);
 addEventListener("pagehide",()=>{if(saveC.t)saveCNow()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&saveC.t)saveCNow()});
 const $=id=>document.getElementById(id),h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Absicherung: ein ungültiges Datum zeigt „–“ statt „Invalid Date“ und wird gemeldet */
-for(const m of ["toLocaleDateString","toLocaleString","toLocaleTimeString"]){const o=Date.prototype[m];Date.prototype[m]=function(...a){if(isNaN(this)){console.warn("Ungültiges Datum",new Error().stack);return"–"}return o.apply(this,a)}}
+/* Tempo (16.12.2026): toLocale…String baut bei jedem Aufruf intern einen neuen Datumsformatierer – bei jeder Darstellung hundertfach.
+   Jetzt je Sprache+Optionen einmal gebaut und wiederverwendet (gleiche Standardfelder wie der Browser). Beim ersten Einsatz jedes
+   Formatierers wird mit dem Original verglichen; weicht es ab, bleibt es für diese Optionen beim Original. */
+{const DF=new Map(),DEF={toLocaleDateString:[["weekday","year","month","day"],{year:"numeric",month:"numeric",day:"numeric"}],
+  toLocaleTimeString:[["dayPeriod","hour","minute","second","fractionalSecondDigits"],{hour:"numeric",minute:"numeric",second:"numeric"}],
+  toLocaleString:[["weekday","year","month","day","dayPeriod","hour","minute","second","fractionalSecondDigits"],{year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}]};
+ for(const m of ["toLocaleDateString","toLocaleString","toLocaleTimeString"]){const o=Date.prototype[m];Date.prototype[m]=function(...a){if(isNaN(this)){console.warn("Ungültiges Datum",new Error().stack);return"–"}
+  if(typeof a[0]!=="string"||a.length>2||(a[1]!=null&&typeof a[1]!=="object"))return o.apply(this,a);
+  const k=m+"|"+a[0]+"|"+(a[1]?JSON.stringify(a[1]):"");let f=DF.get(k);
+  if(f===undefined){f=null;try{const op={...(a[1]||{})},[keys,dflt]=DEF[m];if(!op.dateStyle&&!op.timeStyle&&!keys.some(x=>op[x]!==undefined))Object.assign(op,dflt);
+    const nf=new Intl.DateTimeFormat(a[0],op);f=nf.format(this)===o.apply(this,a)?nf:null}catch(e){f=null}DF.set(k,f)}
+  return f?f.format(this):o.apply(this,a)}}}
 const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),31); /* bis zu 31 Tage im Voraus (Kalender: sehen, wie weit der Ausgleich reicht; eintragen zum Vorausplanen) */
 let cur=TODAY(),view=LS.get("view","tag"),range=7,calM=TODAY().slice(0,7),lmTab="eigen",status="",busy=false;
 if(view==="dash")view="stat";if(!["tag","kal","verlauf","rezepte","ideen","lm","profil","meintag","plan","todos","gesund","stat"].includes(view))view="tag";
 /* Einsprung über die Adresse (z. B. aus einer Mitteilung: …/#todos) */
 const HASHV={woche:"woche",todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
 if(HASHV[location.hash.slice(1)])view=HASHV[location.hash.slice(1)];
-const n0=v=>v==null||!isFinite(v)?"–":Math.round(v).toLocaleString("de-DE"),n1=v=>v==null||!isFinite(v)?"–":(Math.round(v*10)/10).toLocaleString("de-DE");
+/* Zahlen: ein Formatierer statt bei jedem Aufruf neu (gleiches Ergebnis wie toLocaleString("de-DE")) */
+const NFDE=new Intl.NumberFormat("de-DE");
+const n0=v=>v==null||!isFinite(v)?"–":NFDE.format(Math.round(v)),n1=v=>v==null||!isFinite(v)?"–":NFDE.format(Math.round(v*10)/10);
 const WDS=["So","Mo","Di","Mi","Do","Fr","Sa"],wd=d=>WDS[new Date(d+"T12:00:00").getDay()],dm=d=>d.slice(8)+"."+d.slice(5,7)+".";
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const COL={g:"var(--g)",n:"color-mix(in srgb,var(--g) 55%,#000)",y:"var(--y)",r:"var(--r)",acc:"var(--acc)"};
@@ -1187,7 +1204,7 @@ function apply(obj,op){
  const o=obj||{},L=(o[op.d]||[]).filter(x=>x.id!==(op.e?op.e.id:op.id));
  if(op.t==="add"||op.t==="upd")L.push(op.e);
  o[op.d]=L;if(!L.length)delete o[op.d];return o}
-function local(path,op){
+function local(path,op){REV++;
  if(path===P_PROF)C.profil=apply(C.profil,op);
  else if(path===P_LM)C.lm=apply(C.lm,op);
  else if(path===TD_P)C.todos=apply(C.todos,op);
@@ -1195,7 +1212,7 @@ function local(path,op){
  else if(path===P_ZIEL)C.ziele=apply(C.ziele,op);
  else if(path===P_GYM)C.gym=apply(C.gym,op);
  else{const m=path.slice(-12,-5);C.months[m]=apply(C.months[m]||{},op)}}
-function setFile(path,v){if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else C.months[path.slice(-12,-5)]=v||{};
+function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else C.months[path.slice(-12,-5)]=v||{};
  for(const x of Q)if(x.path===path)local(path,x.op)}
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
@@ -1227,7 +1244,7 @@ async function headSha(){const r=await gh(`/branches/${CFG.branch}`);if(!r.ok)re
 /* Rückkehr in die App: nur neu laden, wenn sich im Repo etwas geändert hat */
 async function refreshIfChanged(){if(navigator.onLine===false){status="offline";setStatus();return}
  const slow=setTimeout(()=>{if(!status){status="langsam";setStatus()}},4000),done=()=>{clearTimeout(slow);if(status==="langsam")status=""};
- try{const sha=await headSha();done();if(sha&&sha===C.head&&C.cachev===CV&&C.planT===TODAY()){C.ts=Date.now();saveC();if(status==="offline"){status="";setStatus()}return flush()}}
+ try{const sha=await headSha();done();if(sha&&sha===C.head&&C.cachev===CV&&C.planT===TODAY()){C.ts=Date.now();LS.set("cache_ts",C.ts);if(status==="offline"){status="";setStatus()}return flush()}}
  catch(e){done();if(e.auth)return showSetup(e.message);if(e.net){status="offline";setStatus();return}}return loadAll()}
 /* Laden (16.12.2026 schneller): Zwei Ordnerlisten liefern die Prüfsumme (sha) jeder Datei. Unveränderte Dateien werden gar nicht
    erst abgefragt (vorher ~30 Anfragen bei jedem Start, je Monatsdatei eine) – nur wenn keine Änderungen in der Warteschlange warten,
@@ -1243,7 +1260,8 @@ async function loadAll(){
   const ms=(L||[]).map(x=>x.name).filter(n=>/^\d{4}-\d{2}\.json$/.test(n)).map(n=>n.slice(0,7));
   const old=C.shas||{},reuse=!Q.length&&C.cachev===CV&&!!L&&!!LD,keep=(f,have)=>reuse&&have!=null&&!!sha[f]&&old[f]===sha[f],
    miss=f=>(f.startsWith("data/ernaehrung/")?L:LD)&&!sha[f],
-   J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):getJson(f),
+   /* geänderte Dateien roh holen (16.12.2026): die Prüfsumme steht schon in der Ordnerliste – spart die Base64-Verpackung (≈ halbe Datenmenge) */
+   J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):sha[f]?getRaw(f).then(v=>({data:v,sha:v==null?null:sha[f]})):getJson(f),
    R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
   const[pr,lm,st,pl,an,zi,gy,td,wg,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),
    ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
@@ -1334,7 +1352,7 @@ const BIGT=["todos","meintag","gesund","stat"];
 const goHash=g=>{const v=HASHV[String(g).replace(/^#/,"")];if(v){if(v==="tag")cur=TODAY();go(v)}};
 let BACKV="tag";
 const TABORD=["tag","meintag","todos","gesund"],SCRM={};
-function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
+function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render.nav=true;render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function openDrawer(){const d=$("drawer");d.innerHTML=`<div class="ttl">${ic("crown")}KingStats</div>`+NAV.map(([g,L])=>`<div class="hd">${g}</div>`+L.map(([k,i,l])=>`<button class="it ${view===k?"on":""}" data-go="${k}">${svg(i)}${l}${k==="todos"&&tdOpen()?` <i class="dbdg">${tdOpen()}</i>`:""}</button>`).join("")).join("")+
  `<div class="hd">App</div><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
@@ -1352,8 +1370,11 @@ addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&!r.auth)errL
 function safeView(f){try{return f()}catch(e){console.error(e);errLog(e.message,e.stack);
  return`<div class="card pad"><h3>Hier ist etwas schiefgelaufen</h3><p class="s mute">Diese Ansicht konnte nicht angezeigt werden (${h(e.message)}). Deine Einträge sind sicher.</p><div class="row my10"><button class="btn" data-go="tag">Zum Tagebuch</button><button class="btn" data-reload="1">Neu laden</button></div></div>`}}
 function render(){
- if(!CFG.token)return;if(!/^\d{4}-\d\d-\d\d$/.test(cur)||isNaN(new Date(cur+"T12:00:00")))cur=TODAY();calcAus();
- const a=$("app"),T=TODAY(),food=["tag","kal","verlauf","rezepte","ideen","lm","profil"].includes(view),sk=streaks();
+ if(!CFG.token)return;if(!/^\d{4}-\d\d-\d\d$/.test(cur)||isNaN(new Date(cur+"T12:00:00")))cur=TODAY();
+ /* Ausgleich und Streak hängen nur an den Daten und am Datum: beim reinen Reiterwechsel (go) den letzten Stand wiederverwenden */
+ const rk=REV+"|"+TODAY()+"|"+(localStorage.getItem("ern_plan_orig")||""),reuse=render.nav&&render.rk===rk&&render.sk;render.nav=false;
+ if(!reuse)calcAus();
+ const a=$("app"),T=TODAY(),food=["tag","kal","verlauf","rezepte","ideen","lm","profil"].includes(view),sk=reuse?render.sk:streaks();render.rk=rk;render.sk=sk;
  const streakBtn=`<button class="streak ${sk.today?"":"off"}" data-go="${view==="kal"?(BACKV&&BACKV!=="kal"?BACKV:"tag"):"kal"}" aria-label="Streak ${sk.n} Tage – ${view==="kal"?"zurück":"Kalender"}">${ic("flame")}${sk.n}</button>`;
  /* Tagebuch: Datum mit Pfeilen direkt in der Kopfzeile (Tippen auf das Datum = zurück zu heute) */
  const head=view==="tag"?(()=>{const rel=cur===T?"Heute":cur===EK.add(T,-1)?"Gestern":cur===EK.add(T,1)?"Morgen":null,
@@ -2819,14 +2840,33 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="d028f2e";
+const APPV="8757d2f";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
   if(LS.get("upd","")===v&&Date.now()-LS.get("updts",0)<6e5)return;  /* Schutz vor Endlosschleife, falls der CDN noch alt ausliefert */
+  /* erst im Hintergrund vorab laden (bei schlechtem Netz sonst bis zu 10 s Warten beim Neustart); klappt das nicht, beim nächsten Mal
+     wieder (höchstens alle 2 Min.). Sicherheitsnetz: ist die neue Version nach 15 Min. immer noch nicht vorab da, wie früher direkt neu laden. */
+  const seen=LS.get("updseen",{});if(seen.v!==v)LS.set("updseen",{v,t:Date.now()});
+  if(seen.v!==v||Date.now()-seen.t<9e5){if(Date.now()-(preUpd.fail||0)<12e4)return;
+   const pre=await preUpd(v);if(pre===false){preUpd.fail=Date.now();return}if($("sheet").classList.contains("on"))return}
   LS.set("upd",v);LS.set("updts",Date.now());location.replace("./?v="+v)}catch(e){}}
+/* Neue Version vorab in den App-Speicher des Service Workers legen (16.12.2026): index.html und alle darin genannten Skripte frisch
+   holen (…?pre=… geht am Speicher vorbei), prüfen, dass es wirklich die neue Version ist, und erst dann alles auf einmal ablegen.
+   Ergebnis: true = alles da, false = (noch) nicht geklappt → später erneut, null = kein eindeutiger Speicher → wie früher neu laden. */
+async function preUpd(v){if(preUpd.run)return false;preUpd.run=true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
+ try{if(!("caches" in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller)return null;
+  const ks=(await caches.keys()).filter(k=>k.startsWith("kingstats-app-"));if(ks.length!==1)return null;
+  const base=new URL("./",location.href).href,get=async f=>{const r=await fetch(base+f+(f.includes("?")?"&":"?")+"pre="+v,{cache:"reload",signal:ac.signal});if(!r.ok)throw new Error(f+" "+r.status);return r};
+  const ix=await get("index.html"),txt=await ix.clone().text();if(!txt.includes('const APPV="'+v+'"'))return false;
+  const js=[...new Set([...txt.matchAll(/src="([a-z0-9_-]+\.js)\?v=/g)].map(m=>m[1]))],L=await Promise.all(js.map(get));
+  const c=await caches.open(ks[0]);for(let i=0;i<js.length;i++)await c.put(base+js[i],L[i]);await c.put(base+"index.html",ix);return true}
+ catch(e){return false}finally{clearTimeout(tm);preUpd.run=false}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
 checkUpdate();
 /* Start: sofort mit dem letzten Stand anzeigen, dann im Hintergrund frisch laden */
-if(CFG.token){render();refreshIfChanged()}else showSetup();
+if(CFG.token){render();refreshIfChanged();
+ /* Tempo (16.12.2026): die vollständigen Garmin-/Plandaten (für Training & Statistik) in einer ruhigen Sekunde nach dem Start
+   vorbereiten – der erste Wechsel in „Training“ zeichnet dann nur einmal statt zweimal */
+ setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{try{gzFull()}catch(e){}}),4000)}else showSetup();
 </script></body></html>

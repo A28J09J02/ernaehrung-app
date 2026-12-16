@@ -3,11 +3,12 @@
       zwischengespeichert. Ohne Netz (Funkloch, Gym-Keller) startet die App aus diesem Speicher mit dem letzten Stand;
       Einträge landen wie gewohnt in der Warteschlange.
       Strategie „Speicher zuerst, im Hintergrund aktualisieren“: Der Start dauert nie länger als das Lesen aus dem Speicher.
-      Neue Versionen erkennt die App über version.txt und lädt dann mit ?v=… frisch vom Netz (Netz zuerst, bis 10 s).
+      Neue Versionen erkennt die App über version.txt, lädt sie im Hintergrund vorab (Anfragen mit ?pre=… gehen am Speicher vorbei
+      ins Netz) und startet erst neu, wenn alles da ist – dann sofort aus dem Speicher. Sonst wie früher: mit ?v=… frisch vom Netz (bis 10 s).
       GitHub-Anfragen (api.github.com), Open Food Facts und version.txt laufen nie über den Zwischenspeicher.
    2) Mitteilungen (Web-Push): zeigt die Meldungen an, die tools/mitteilungen.py über GitHub Actions schickt
       (Todos, Fristen, Training, Streak …). Antippen öffnet die App am passenden Ort (z. B. #todos). */
-const APP="kingstats-app-v17";
+const APP="kingstats-app-v19";
 const CORE=["./","index.html","kern.js","design.js","todos.js","gesund.js","lauf.js","mpkern.js","prognose.js","mitteilungen.js","suche.js","gefuehl.js","manifest.webmanifest","icon-180.png","icon-512.png"];
 
 self.addEventListener("install",e=>{
@@ -20,7 +21,7 @@ self.addEventListener("activate",e=>{
 
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);
- if(r.method!=="GET"||u.origin!==self.location.origin||u.pathname.endsWith("version.txt")||u.pathname.startsWith("/kv/"))return;
+ if(r.method!=="GET"||u.origin!==self.location.origin||u.pathname.endsWith("version.txt")||u.pathname.startsWith("/kv/")||u.searchParams.has("pre"))return;
  const nav=r.mode==="navigate",key=nav?"index.html":r,upd=nav&&u.searchParams.has("v");
  e.respondWith((async()=>{
   const c=await caches.open(APP);
@@ -28,6 +29,9 @@ self.addEventListener("fetch",e=>{
   /* Normalfall: sofort aus dem Speicher starten (kein schwarzer Bildschirm bei schlechtem Netz), im Hintergrund aktualisieren.
      Die neue Version kommt über die version.txt-Prüfung der App (Neuladen mit ?v=…). Dieses Neuladen selbst holt frisch vom Netz. */
   /* Update-Neuladen: erst ALLE App-Dateien frisch holen (bis 10 s), damit index.html und die Skripte zusammenpassen */
+  /* Vorab geladen (16.12.2026): Hat die App die neue Version schon im Hintergrund in den Speicher gelegt (…?pre=…), sofort starten */
+  if(upd){const v=u.searchParams.get("v"),have=await c.match("index.html",{ignoreSearch:true});
+   if(have&&v&&(await have.clone().text()).includes('const APPV="'+v+'"'))return have}
   if(upd){await Promise.race([Promise.all(CORE.map(f=>{const url=new URL(f,self.registration.scope).href;
    return fetch(url,{cache:"reload"}).then(res=>res&&res.ok?c.put(f==="./"||f==="index.html"?new URL("index.html",self.registration.scope).href:url,res):0).catch(()=>{})})),new Promise(ok=>setTimeout(ok,10000))]);
    const fresh=await c.match("index.html",{ignoreSearch:true});if(fresh)return fresh}
