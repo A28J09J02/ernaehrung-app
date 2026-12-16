@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=c831941"></script>
+<script src="design.js?v=f531716"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1091,21 +1091,39 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 .hint .lnk,.res .pl,.tdsort,.btn.sm,.calttl{position:relative}
 .hint .lnk::after,.res .pl::after,.tdsort::after,.btn.sm::after,.calttl::after{content:"";position:absolute;inset:-7px}
 .calttl{border:0;background:none;padding:2px 6px;border-radius:10px}
+/* 17.12.2026: Wochenstreifen, Mahlzeit-Vorschau, Erfolgs-Animation, Lesbarkeit */
+.wks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 12px}
+.wks button{border:0;background:none;color:var(--ink);font:inherit;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+.wks small{font-size:11.5px;color:var(--mute);font-weight:600}
+.wks b{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;background:var(--fill,var(--grid));font-variant-numeric:tabular-nums;transition:transform .15s}
+.wks button:active b{transform:scale(.9)}
+.wks .g b{background:color-mix(in srgb,var(--g) 85%,#000);color:#fff}.wks .n b{background:color-mix(in srgb,var(--g) 50%,#000);color:#fff}
+.wks .y b{background:color-mix(in srgb,var(--y) 85%,#000);color:#fff}.wks .r b{background:color-mix(in srgb,var(--r) 85%,#000);color:#fff}
+.wks .o b{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}.wks .u b{background:none;border:2px dashed var(--line);color:var(--mute)}
+.wks .t small{color:var(--acc)}.wks .on b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}.wks .fut b{opacity:.45}.wks button:disabled{opacity:.3}
+.mtx small.mpv{font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.hero{position:relative}
+.rfx{position:absolute;left:0;width:min(46%,170px);top:-14px;text-align:center;font-weight:700;font-size:15px;color:var(--acc);text-shadow:0 1px 6px var(--bg);pointer-events:none;animation:rfx 2s ease-out .25s both}
+@keyframes rfx{0%{opacity:0;transform:translateY(14px) scale(.9)}15%{opacity:1;transform:none}70%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-18px)}}
+/* Lesbarkeit: graue Nebentexte etwas kräftiger, Zahlen bündig, untere Leiste weniger durchsichtig */
+.mute,.mtx small,.mac small,.kc small,.kv .mute,.drow .mute{color:color-mix(in srgb,var(--mute) 75%,var(--ink))}
+.kv b,.mac b,.kc b,.mtx small,.drow b{font-variant-numeric:tabular-nums}
+.tabs{--gl-bg:color-mix(in srgb,var(--card,#1c1c1e) 90%,transparent)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=c831941"></script>
-<script src="todos.js?v=c831941"></script>
-<script src="gesund.js?v=c831941"></script>
-<script src="lauf.js?v=c831941"></script>
-<script src="mpkern.js?v=c831941"></script>
-<script src="prognose.js?v=c831941"></script>
-<script src="mitteilungen.js?v=c831941"></script>
-<script src="suche.js?v=c831941"></script>
-<script src="gefuehl.js?v=c831941"></script>
+<script src="kern.js?v=f531716"></script>
+<script src="todos.js?v=f531716"></script>
+<script src="gesund.js?v=f531716"></script>
+<script src="lauf.js?v=f531716"></script>
+<script src="mpkern.js?v=f531716"></script>
+<script src="prognose.js?v=f531716"></script>
+<script src="mitteilungen.js?v=f531716"></script>
+<script src="suche.js?v=f531716"></script>
+<script src="gefuehl.js?v=f531716"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1217,6 +1235,7 @@ function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
  if("d" in op&&!/^\d{4}-\d\d-\d\d$/.test(op.d||"")){console.warn("Ungültiges Datum beim Speichern",op.d);const d=/^\d{4}-\d\d-\d\d$/.test(cur)?cur:TODAY();op={...op,d};path=pMonth(d)}
+ if(op.t==="add"&&op.d&&op.e&&op.e.n&&!noRender)FX={d:op.d,from:EK.sum(entries(op.d)).kcal,add:op.e.n.kcal||0,t:Date.now()};
  local(path,op);Q.push({path,op});saveC();saveQ();if(!noRender)render();flush();
  if(/\d{4}-\d\d\.json$/.test(path)){clearTimeout(syncZiele.t);syncZiele.t=setTimeout(syncZiele,4000)}}
 async function flush(){
@@ -1390,7 +1409,20 @@ function render(){
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
   if(ob.length===nb.length&&nb.length){nb.forEach((b,i)=>{ob[i].classList.toggle("on",b.classList.contains("on"));if(ob[i].innerHTML!==b.innerHTML)ob[i].innerHTML=b.innerHTML});nn.replaceWith(oldNav)}}}
- setStatus();placeLamp();render.lv=view}
+ setStatus();placeLamp();render.lv=view;
+ if(FX){const fx=FX;FX=null;if(view==="tag"&&cur===fx.d&&Date.now()-fx.t<4000)ringFx(fx)}}
+/* Erfolgs-Animation nach dem Eintragen (17.12.2026): Ring füllt sich vom alten Stand aus nach, Zahl zählt mit, „+N kcal“ steigt auf */
+let FX=null;
+function ringFx(fx){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const hero=document.querySelector("main .hero"),g=hero&&hero.querySelector(".gring");if(!g)return;
+ const da=(g.getAttribute("stroke-dasharray")||"").split(" ").map(Number),C=da[1],now=da[0];if(!(C>0))return;
+ const i=info(fx.d),t=i.sh&&i.sh.preview?i.t.orig:i.t.kcal,a0=Math.max(0,Math.min(1,t?fx.from/t:0))*C;
+ g.style.transition="none";g.style.strokeDasharray=a0+" "+C;void g.getBoundingClientRect();
+ setTimeout(()=>{g.style.transition="stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)";g.style.strokeDasharray=now+" "+C},280);
+ const tx=hero.querySelector("svg text"),l1=t-i.s.kcal,l0=t-fx.from;
+ if(tx&&(l0>=0)===(l1>=0)){const t0=performance.now()+280,f=n=>{const q=Math.max(0,Math.min(1,(n-t0)/900)),e=1-Math.pow(1-q,3);
+   tx.textContent=n0(Math.abs(l0+(l1-l0)*e));if(q<1)requestAnimationFrame(f)};tx.textContent=n0(Math.abs(l0));requestAnimationFrame(f)}
+ if(fx.add>0){const b=document.createElement("span");b.className="rfx";b.textContent="+"+n0(fx.add)+" kcal";hero.appendChild(b);setTimeout(()=>b.remove(),2200)}}catch(e){}}
 function ringSvg(f,c,big,small){const r=50,C2=2*Math.PI*r,q=Math.max(0,Math.min(1,f||0));
  return`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--fill)" stroke-width="10"/><circle class="gring" cx="60" cy="60" r="${r}" fill="none" stroke="${q<=0?"transparent":c==="var(--acc)"?"url(#gA)":c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${q*C2} ${C2}" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 5px ${c==="var(--acc)"?"var(--a1)":c==="transparent"?"transparent":c})"/>
  <text x="60" y="58" text-anchor="middle" font-size="25" font-weight="700" fill="var(--ink)">${big}</text><text x="60" y="78" text-anchor="middle" font-size="11.5" fill="var(--mute)">${small}</text></svg>`}
@@ -1407,6 +1439,7 @@ function vTag(sk=streaks()){
   return`<div><small>${l}</small><b>${n0(v)} <small>/ ${n0(g)} g</small></b><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a==="r"||a==="y"?COL[a]:c}"></i></div></div>`}).join("");
  const more=[["fib","Ballaststoffe"],["sug","Zucker"],["salt","Salz"]].map(([k,l])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null,lim=k!=="fib";
   return`<div class="mrow"><div class="t"><span>${l}</span><span><b>${n1(v)}</b> ${lim?"/ max. ":"/ "}${n1(g)} g</span></div><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a?COL[a]:"var(--grid)"}"></i></div></div>`}).join("");
+ o+=weekStrip(cur,T);
  o+=`<div class="card"><div class="hero">${ringSvg((pv?t.orig:t.kcal)?i.s.kcal/(pv?t.orig:t.kcal):0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),pv?"kcal bis normal":left>=0?"kcal übrig":"kcal zu viel")}
   <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}${t.lauf?`<div class="s"><span class="mute">${t.lauf>0?"Langer Lauf":"für langen Lauf"}</span><span style="color:${t.lauf>0?"var(--c)":"var(--mute)"}">${t.lauf>0?"+":"−"} ${ic("run")} ${n0(Math.abs(t.lauf))}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
   ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
@@ -1420,12 +1453,17 @@ function vTag(sk=streaks()){
  if(clip)o+=`<div class="hint acc">${ic("clip")}<span><b>${h(clip.label)}</b> kopiert – tippe bei einer Mahlzeit auf das Klemmbrett zum Einfügen.</span><button class="lnk" data-clipx="1" aria-label="Kopie verwerfen">${ic("x")}</button></div>`;
  o+=`<div class="card mlist">${EK.MEALS.map(([k,l])=>{const e=i.e.filter(x=>x.meal===k),s=EK.sum(e),mt=mealGoal(i,k),q=mt?s.kcal/mt:0;
   return`<div class="mrw" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
-  <span class="mtx"><b>${l} <span class="arr">→</span></b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small></span>
+  <span class="mtx"><b>${l} <span class="arr">→</span></b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
   ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
   o+=carrierNote(i)+weekCardSun()+weekCard()+weightCard()+actsRow(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
+/* Wochenstreifen (17.12.2026, wie Yazio): Mo–So der angezeigten Woche mit Tagesfarbe, Antippen springt zum Tag */
+function weekStrip(d,T){const dow=(new Date(d+"T12:00:00").getDay()+6)%7,mo=EK.add(d,-dow),MX=MAXD();let o="";
+ for(let k=0;k<7;k++){const x=EK.add(mo,k),i=info(x),c=i.has?(i.part?"u":i.done?i.kg:"o"):"";
+  o+=`<button class="${c}${x===d?" on":""}${x===T?" t":""}${x>T?" fut":""}" data-open="${x}" ${x>MX?"disabled":""} aria-label="${ddm(x)}"><small>${"MDMDFSS"[k]}</small><b>${+x.slice(8)}</b></button>`}
+ return`<div class="wks">${o}</div>`}
 /* ===== Mahlzeit kopieren ===== */
 const mealOf=(d,k)=>entries(d).filter(x=>x.meal===k);
 const relDay=d=>{const T=cur,diff=Math.round((new Date(d+"T12:00:00")-new Date(T+"T12:00:00"))/864e5);
@@ -2206,12 +2244,15 @@ function results(){const el=$("rl");if(!el)return;const q=S.q.trim();PICK=[];let
  AGAIN=[];
  if(!q){const own=foods().filter(f=>isOwn(f)&&!f.fav),fav=foods().filter(f=>f.fav),favSrc=new Set(fav.map(f=>f.src)),
    rc=recent().filter(e=>!favSrc.has(e.src)),RN=8,rcs=S.rmore?rc:rc.slice(0,RN);
-  if(fav.length)o+=`<div class="sec">Favoriten</div>`+fav.map(f=>add(f)).join("");
+  /* Favoriten: wie bei „Zuletzt“ mit 1 Tipp in der letzten Menge eintragen, wenn schon mal gegessen (17.12.2026) */
+  const last=new Map();for(const e of recent())if(!last.has(e.src))last.set(e.src,e);
+  if(fav.length)o+=`<div class="sec">Favoriten</div>`+fav.map(f=>add(f,last.get(f.src))).join("");
   if(rc.length)o+=`<div class="sec">Zuletzt gegessen</div>`+rcs.map(e=>add(fromEntry(e),e)).join("")+(rc.length>rcs.length?`<button class="btn w mb6" data-rmore="1">Mehr (${rc.length-rcs.length})</button>`:"");
   if(own.length)o+=`<div class="sec">Von dir hinzugefügt</div>`+own.slice(0,20).map(f=>add(f)).join("");
   if(!fav.length&&!rc.length&&!own.length)o=`<p class="mute s">Tippe einen Namen ein (z. B. „Haferflocken“) oder scanne einen Barcode.</p>`}
  else{const mine=foods().filter(f=>matchWords(f.name+" "+(f.marke||""),q)).sort((a,b)=>(isOwn(b)-isOwn(a))||a.name.length-b.name.length);
-  if(mine.length)o+=`<div class="sec">Von dir & gespeichert</div>`+mine.slice(0,15).map(f=>add(f)).join("");
+  const last=new Map();for(const e of recent())if(!last.has(e.src))last.set(e.src,e);
+  if(mine.length)o+=`<div class="sec">Von dir & gespeichert</div>`+mine.slice(0,15).map(f=>add(f,last.get(f.src))).join("");
   const bl=suSearch(q),BN=S.bmore?40:8,seen=new Set(mine.map(f=>f.src)),loc=suOffLocal(q).filter(f=>!seen.has(f.src)&&seen.add(f.src));
   o+=`<div class="sec">Grundnahrungsmittel</div>`+(BLS?bl.length?bl.slice(0,BN).map(r=>add(fromBls(r))).join("")+(bl.length>BN?`<button class="btn w mb6" data-bmore="1">Mehr Grundnahrungsmittel (${bl.length-BN})</button>`:""):`<p class="mute s">Nichts gefunden.</p>`:`<p class="mute s">Datenbank wird geladen …</p>`);
   const live=S.off&&S.offq===q?S.off.filter(f=>!seen.has(f.src)&&seen.add(f.src)):[],busyL=SU.live===suLiveKey(q);
@@ -2853,7 +2894,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="c831941";
+const APPV="f531716";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
