@@ -85,7 +85,9 @@ const EK=(()=>{
   let tr=0;const all=src==="garmin";
   if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?Math.max(x.kcal_active,trainKcal(g.acts,date)):trainKcal(g.acts,date)):trainKcal(g.acts,date)}
   const lx=p.laufExtra===false?0:laufExtra(g&&g.plan,date);
-  return{kcal:Math.round(base+adj+tr+lx),base:Math.round(base),adj,train:Math.round(tr),lauf:lx,bonusAll:all,floored,src,wanted:p.src,bases:b}}
+  /* Zusatz-Verbrauch (17.12.2026, Jonas' Wunsch): von Hand eingetragene kcal + „Rad zur Arbeit“-Fahrten, die Garmin ohne Workout kaum zählt */
+  const zx=g&&typeof g.zus==="function"?Math.max(0,Math.round(+g.zus(date)||0)):0;
+  return{kcal:Math.round(base+adj+tr+lx+zx),base:Math.round(base),adj,train:Math.round(tr),lauf:lx,zus:zx,bonusAll:all,floored,src,wanted:p.src,bases:b}}
  /* Lauf-Extra (16.12.2026, Jonas' Wunsch): An Tagen mit langem Lauf im Plan (ab 14 km) etwas mehr essen dürfen – schon morgens,
     bevor die Uhr die Aktivkalorien liefert (Energie für den Lauf). Bewusst klein: 100 kcal bei 14 km, +15 kcal je weiterem km,
     höchstens 250 kcal. Er will abnehmen – deshalb wird dasselbe an den übrigen Tagen derselben Woche (Mo–So, nur Tage mit Plan)

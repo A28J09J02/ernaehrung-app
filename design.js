@@ -146,6 +146,6 @@ function haptic(){try{if(localStorage.getItem("ern_haptik")==="0")return;haptic.
  if(!l){l=document.createElement("label");l.id="hpt";l.setAttribute("aria-hidden","true");l.style.cssText="position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none";l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(l)}
  l.click()}catch(e){}}
 /* Wo es sinnvoll ist: Abhaken, untere Leiste, Haupt-Knöpfe, Umschalter, Kategorien, Mahlzeit „+“ */
-document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".tabs button,.tdc,[data-gym],.tdfold>.tdh,.btn.p,.seg button,[data-ds-ok],[data-planorig],.mplus,[data-day],.chip2,.drawer .it,[data-mopen] .mpl,.qb,.units button,.qs button,[data-fav],[data-open]"))haptic()},true);
+document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".tabs button,.tdc,[data-gym],.tdfold>.tdh,.btn.p,.seg button,[data-ds-ok],[data-planorig],.mplus,[data-day],.chip2,.drawer .it,[data-mopen] .mpl,.qb,.units button,.qs button,[data-fav],[data-open],[data-zrad]"))haptic()},true);
 /* Erfolg (Essen eingetragen, gespeichert): doppelter Tick wie bei Yazio – aufgerufen aus toast() */
 function hapticOk(){if(Date.now()-(haptic.t||0)>60)haptic();setTimeout(haptic,130)}
