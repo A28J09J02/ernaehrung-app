@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=f531716"></script>
+<script src="design.js?v=18f85e9"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1115,15 +1115,15 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=f531716"></script>
-<script src="todos.js?v=f531716"></script>
-<script src="gesund.js?v=f531716"></script>
-<script src="lauf.js?v=f531716"></script>
-<script src="mpkern.js?v=f531716"></script>
-<script src="prognose.js?v=f531716"></script>
-<script src="mitteilungen.js?v=f531716"></script>
-<script src="suche.js?v=f531716"></script>
-<script src="gefuehl.js?v=f531716"></script>
+<script src="kern.js?v=18f85e9"></script>
+<script src="todos.js?v=18f85e9"></script>
+<script src="gesund.js?v=18f85e9"></script>
+<script src="lauf.js?v=18f85e9"></script>
+<script src="mpkern.js?v=18f85e9"></script>
+<script src="prognose.js?v=18f85e9"></script>
+<script src="mitteilungen.js?v=18f85e9"></script>
+<script src="suche.js?v=18f85e9"></script>
+<script src="gefuehl.js?v=18f85e9"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1439,7 +1439,6 @@ function vTag(sk=streaks()){
   return`<div><small>${l}</small><b>${n0(v)} <small>/ ${n0(g)} g</small></b><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a==="r"||a==="y"?COL[a]:c}"></i></div></div>`}).join("");
  const more=[["fib","Ballaststoffe"],["sug","Zucker"],["salt","Salz"]].map(([k,l])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null,lim=k!=="fib";
   return`<div class="mrow"><div class="t"><span>${l}</span><span><b>${n1(v)}</b> ${lim?"/ max. ":"/ "}${n1(g)} g</span></div><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a?COL[a]:"var(--grid)"}"></i></div></div>`}).join("");
- o+=weekStrip(cur,T);
  o+=`<div class="card"><div class="hero">${ringSvg((pv?t.orig:t.kcal)?i.s.kcal/(pv?t.orig:t.kcal):0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),pv?"kcal bis normal":left>=0?"kcal übrig":"kcal zu viel")}
   <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}${t.lauf?`<div class="s"><span class="mute">${t.lauf>0?"Langer Lauf":"für langen Lauf"}</span><span style="color:${t.lauf>0?"var(--c)":"var(--mute)"}">${t.lauf>0?"+":"−"} ${ic("run")} ${n0(Math.abs(t.lauf))}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
   ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
@@ -1672,7 +1671,7 @@ function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;
   const wt=waageTrend();if(wt){const kg=-wt.perWeek;lines.push(Math.sign(kg)===-dir&&Math.abs(kg)>0.05?`Nach Waage-Trend (${(kg>0?"−":"+")}${n0(Math.abs(kg)*1000)} g/Woche): <b>${fmtW(Math.abs(need/kg))}</b>`:`Waage-Trend: aktuell kaum Veränderung (${n1(wt.now)} kg geglättet).`)}
   est=`<div class="s west">${lines.map(x=>`<div>${ic("clock")} ${x}</div>`).join("")}</div>`}
  let P=null;try{P=wPlan()}catch(e){errLog(e.message,e.stack)}
- const chart=P&&P.pts.length>=3?`<p class="s" style="margin:12px 0 6px">${wPlanLine(P)}</p>${wChart(P)}<p class="s mute" style="margin:4px 0 0">Zieltempo ab ${dm(P.z.d)} (${n1(P.z.w)} kg) → ${n1(P.goal)} kg am ${new Date(P.goalDay+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"})}.</p>`:"";
+ const chart=P&&P.pts.length>=3?`<p class="s" style="margin:12px 0 6px">${wPlanLine(P)}</p><details class="more"><summary>Verlauf ›</summary>${wChart(P)}<p class="s mute" style="margin:4px 0 0">Zieltempo ab ${dm(P.z.d)} (${n1(P.z.w)} kg) → ${n1(P.goal)} kg am ${new Date(P.goalDay+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"})}.</p></details>`:"";
  return`<div class="card"><div class="wt"><div><span>Aktuell</span><b>${w?n1(w):"–"}</b> <small class="mute">kg</small></div><div><span>Ziel</span><b>${goal?n1(goal):"–"}</b> <small class="mute">kg</small></div>
  <div><span>${goal&&w?(w>goal?"noch abnehmen":w<goal?"noch zunehmen":"erreicht"):"Zielgewicht"}</span><b>${goal&&w?n1(Math.abs(w-goal)):`<button class="btn sm" data-go="profil">eintragen</button>`}</b>${goal&&w?' <small class="mute">kg</small>':""}</div></div>${chart}${est}</div>`}
 function actsRow(d){if(!C.store||d>TODAY())return"";const gd=C.store.days[d]||{},A=C.store.acts.filter(a=>a.date===d);if(!A.length&&gd.steps==null)return"";
@@ -2894,7 +2893,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="f531716";
+const APPV="18f85e9";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
