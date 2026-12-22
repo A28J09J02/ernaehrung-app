@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=f403c3f"></script>
+<script src="design.js?v=a14befe"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1125,13 +1125,10 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 .tdc>label.hlb{inset:-12px -8px}:is(.hint .lnk,.res .pl,.tdsort,.btn.sm,.calttl)>label.hlb{inset:-7px}
 :disabled>.hlb,[data-nohp] .hlb{display:none!important}
 /* Knöpfe federn beim Drücken und kommen weich zurück (Wischzeilen ausgenommen, die nutzen transform selbst) */
-.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.dgr,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib{transition:transform .34s cubic-bezier(.3,1.7,.5,1),opacity .2s,background .2s,color .2s}
-:is(.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.dgr,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib):active{transition-duration:.07s;opacity:.85}
-:is(.mpl,.mpb,.plus,.qb,.zb,.wgl button,.ib,.cal button):active{transform:scale(.88)}:is(.res,.agn,.dgr,.cpy,.btn.w):active{transform:scale(.975)}:is(.sgc,.mact button,.units button):active{transform:scale(.94)}
+.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib{transition:transform .34s cubic-bezier(.3,1.7,.5,1),opacity .2s,background .2s,color .2s}
+:is(.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib):active{transition-duration:.07s;opacity:.85}
+:is(.mpl,.mpb,.plus,.qb,.zb,.wgl button,.ib,.cal button):active{transform:scale(.88)}:is(.res,.agn,.cpy,.btn.w):active{transform:scale(.975)}:is(.sgc,.mact button,.units button):active{transform:scale(.94)}
 /* Tagesgruß */
-.dgr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:2px 6px 14px;font-size:15px;line-height:1.35}
-.dgr>span{flex:1;min-width:0}.dgr .dgh{display:block;font-size:22px;font-weight:750;letter-spacing:-.02em;margin-bottom:2px}.dgr>span>span{color:color-mix(in srgb,var(--mute) 75%,var(--ink))}.dgr>span>span b{color:var(--ink);font-weight:650}
-.dgr>.ic{width:18px;height:18px;color:var(--mute);flex:none}
 /* „Wie gestern“ */
 .agn{display:flex;align-items:center;gap:10px;width:calc(100% - 62px);margin:-4px 0 12px 62px;padding:9px 12px;min-height:44px;border:1px solid var(--edge,var(--line));border-radius:14px;background:var(--fill,var(--grid));color:var(--ink);text-align:left;font-size:14px;font-weight:600}
 .agn>.ic{width:17px;height:17px;flex:none;color:var(--acct,var(--acc))}.agn>span{flex:1;min-width:0}.agn small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agn>b{white-space:nowrap;font-size:13.5px}
@@ -1186,14 +1183,15 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 :root[data-neu] .card h2{font-size:17px;font-weight:650;letter-spacing:-.015em}:root[data-neu] .sec{font-size:15px;font-weight:650;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:24px 2px 10px}
 :root[data-neu] .lt h2{font-size:32px;font-weight:750;letter-spacing:-.025em}
 /* Kopf und Leiste wie in einer nativen App: volle Breite, feine Linie, kein Lichtkegel */
-:root[data-neu] .tabs{left:0;right:0;bottom:0;max-width:none;border:0;border-top:.5px solid var(--line);border-radius:0;padding:5px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:none;background:var(--gl-bg);overflow:visible}
+:root[data-neu] .tabs{left:0;right:0;bottom:0;max-width:none;border:0;border-top:.5px solid var(--line);border-radius:0;padding:5px 6px calc(4px + max(env(safe-area-inset-bottom),var(--sab,0px)));box-shadow:none;background:var(--bar);-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+/* reicht nach unten über den Bildrand hinaus: auch wenn iOS die Leiste kurz verschiebt, blitzt darunter kein Inhalt durch */
+:root[data-neu] .tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:var(--bar);pointer-events:none}
+:root[data-bg="klar"]{--bar:#121316}:root[data-bg="klarhell"]{--bar:#fff}:root[data-bg="sport"]{--bar:#000}
 :root[data-neu] .tabs button{font-size:10.5px;font-weight:550;padding:5px 0 3px;border-radius:12px}:root[data-neu] .tabs button.on{color:var(--acct)}:root[data-neu] .tabs button.on svg{filter:none;stroke-width:2.3}
 :root[data-neu] .lamp{display:none}:root[data-neu] .tabs .bdg{box-shadow:0 0 0 2px var(--bg);background:var(--r)!important;color:#fff;top:1px}
 :root[data-neu] .top .ib:not(.glassb){color:var(--ink)}:root[data-neu] .glassb{background:var(--fill);border:0;box-shadow:none;color:var(--ink)}
 :root[data-neu] .top .avt{display:none}:root[data-neu] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}:root[data-neu] body.scrolled .top{background:var(--gl-bg);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
 :root[data-neu] .streak{background:none;border:0;color:var(--c);padding:5px 8px}:root[data-neu] .streak.off{color:var(--mute);background:none}
-/* Garmin-Stand nur zeigen, wenn etwas ist (offline, lädt, wartet) – sonst wirkt es wie eine Webseiten-Statuszeile */
-:root[data-neu] .stat:not(.w):not(:has(.spin)){display:none}
 /* Knöpfe: einfarbig, weiße Schrift */
 :root[data-neu] :is(.btn.p,.mpl,.plus,.res .pl,.today,.sgc i,.fab){background:var(--acc)!important;color:var(--on)!important;box-shadow:none!important;border:0}
 :root[data-neu] .btn{border-radius:14px}:root[data-neu] .btn:not(.p):not(.d){background:var(--fill);border:0;color:var(--ink)}:root[data-neu] .sheet .btn:not(.p):not(.d),:root[data-neu] main>.btn:not(.p):not(.d),:root[data-neu] main>.row .btn:not(.p):not(.d){background:var(--card)}
@@ -1225,7 +1223,6 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 :root[data-neu] .mic{width:48px;height:48px}:root[data-neu] .mic svg:not(.ic){width:48px;height:48px}:root[data-neu] .mic i{inset:6px;border-radius:50%;background:var(--wm);color:var(--mc)}:root[data-neu] .mic i .ic{width:20px;height:20px}:root[data-neu] .mic .gring{stroke-width:7;filter:none!important}:root[data-neu] .mic .gring[stroke^="url"]{stroke:var(--mc)}:root[data-neu] .mic>svg circle:first-child{stroke:var(--trk);stroke-width:7}
 :root[data-neu] .mrw+.mrw,:root[data-neu] .agn+.mrw{border-top:.5px solid var(--line)}:root[data-neu] .mtx b{font-size:16.5px;font-weight:600}
 :root[data-neu] .mhero{height:120px}
-:root[data-neu] .dgr{padding:4px 2px 16px}:root[data-neu] .dgr .dgh{font-size:26px}
 :root[data-neu] .res{padding:13px 14px;margin-bottom:8px}:root[data-neu] .res .again{background:var(--fill);border:0;color:var(--ink)}
 :root[data-neu] .whl .wb{border:0}:root[data-neu] .mgo{background:linear-gradient(transparent,var(--bg) 35%)}
 :root[data-neu] .t-n,:root[data-neu] .wkbar{background:var(--trk)}
@@ -1234,26 +1231,35 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 /* Sport: keine Kästen, große Zahlen, Linien statt Flächen */
 :root[data-bg="sport"] #app>main>:is(.card,.hint):not(.mcard){padding:20px 2px;margin:0;border-top:1px solid var(--line)!important}:root[data-bg="sport"] .card.tagk{border-top:0!important;padding-top:4px}
 :root[data-bg="sport"] :is(.hy svg text:first-of-type){font-size:29px;font-weight:800;letter-spacing:-.05em}:root[data-bg="sport"] .hy .hys b{font-size:25px;font-weight:800;letter-spacing:-.04em}:root[data-bg="sport"] .hero circle{stroke-width:5}
-:root[data-bg="sport"] :is(.wt b,.kp b,.mcb b,.mdh b,.gzk b,.lt h2,.dgr .dgh){font-weight:800;letter-spacing:-.045em}:root[data-bg="sport"] .dgr .dgh{font-size:32px}
+:root[data-bg="sport"] :is(.wt b,.kp b,.mcb b,.mdh b,.gzk b,.lt h2){font-weight:800;letter-spacing:-.045em}
 :root[data-bg="sport"] .mic i{color:var(--ink)}:root[data-bg="sport"] .mic .gring[stroke^="url"]{stroke:var(--acc)}:root[data-bg="sport"] :is(.btn,.seg,.seg button,.inp,.mpl){border-radius:6px}:root[data-bg="sport"] .bar,:root[data-bg="sport"] .bar i{border-radius:0;height:4px}
 :root[data-bg="sport"] :is(.sheet .inp,.sheet main>.btn:not(.p):not(.d),.sheet main>.row .btn:not(.p):not(.d),.sheet .nut div,.res,.sgc,.mcard,.sheet .card,.mgrid,.mhero,.mact button){background:#121315!important;border-radius:6px}
 .bg-klar i{background:linear-gradient(180deg,#0e0f11 0 30%,#1a1c1f 30%)}.bg-klarhell i{background:linear-gradient(180deg,#f4f5f6 0 30%,#fff 30%);border-color:rgba(0,0,0,.1)}.bg-sport i{background:linear-gradient(180deg,#000 0 68%,#ff6a4d 68% 74%,#000 74%)}
+.drawer .it .ic{width:24px;height:24px;flex:none}.mtg{margin-left:auto;width:46px;height:28px;border-radius:99px;background:color-mix(in srgb,var(--mute) 32%,transparent);position:relative;transition:background .25s}.mtg::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+[aria-checked="true"]>.mtg{background:var(--g)}[aria-checked="true"]>.mtg::after{transform:translateX(18px)}
+.stat:empty{display:none}.top::after{content:"";position:absolute;left:50px;bottom:20px;width:13px;height:13px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mute) 30%,transparent);border-top-color:var(--acct,var(--acc));opacity:0;transition:opacity .25s;pointer-events:none}
+.top.syn::after{opacity:1;animation:sp .8s linear infinite}
+/* Tages-Pager und Rollen (22.12.2026) */
+#app>main{touch-action:pan-y}#app.pgr{position:relative;overflow-x:clip}#app.pgr>main,.pgn{will-change:transform}
+.pgn{position:absolute;left:0;width:100%;padding:0 16px;pointer-events:none}
+/* Neue Looks: Reiterwechsel ohne gestaffeltes Einfliegen – Inhalt ist sofort da */
+:root[data-neu] #app>main.anim{animation:nin .16s ease-out}:root[data-neu] #app>main.anim>*{animation:none!important}@keyframes nin{from{opacity:.25}to{opacity:1}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=f403c3f"></script>
-<script src="todos.js?v=f403c3f"></script>
-<script src="gesund.js?v=f403c3f"></script>
-<script src="lauf.js?v=f403c3f"></script>
-<script src="mpkern.js?v=f403c3f"></script>
-<script src="prognose.js?v=f403c3f"></script>
-<script src="mitteilungen.js?v=f403c3f"></script>
-<script src="suche.js?v=f403c3f"></script>
-<script src="gefuehl.js?v=f403c3f"></script>
-<script src="plus.js?v=f403c3f"></script>
+<script src="kern.js?v=a14befe"></script>
+<script src="todos.js?v=a14befe"></script>
+<script src="gesund.js?v=a14befe"></script>
+<script src="lauf.js?v=a14befe"></script>
+<script src="mpkern.js?v=a14befe"></script>
+<script src="prognose.js?v=a14befe"></script>
+<script src="mitteilungen.js?v=a14befe"></script>
+<script src="suche.js?v=a14befe"></script>
+<script src="gefuehl.js?v=a14befe"></script>
+<script src="plus.js?v=a14befe"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1454,12 +1460,13 @@ async function loadBls(force){
   else if(c){BLS=JSON.parse(c);if(m)BLSM=JSON.parse(m)}}
  catch(e){if(c)try{BLS=JSON.parse(c);if(m)BLSM=JSON.parse(m)}catch(x){}}}
 function setStatus(){const e=$("st");if(!e)return;
- const syn=C.store&&C.store.synced?new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"}):null;
+ /* 22.12.2026: Laden, Speichern und Garmin-Sync zeigen nur einen kleinen Kreis in der Kopfzeile. Text gibt es nur bei Netzproblemen. */
+ const top=document.querySelector("#app>.top"),off=status==="offline",slow=status==="langsam";
+ if(top)top.classList.toggle("syn",!off&&(busy||status==="lädt"||slow||!!syncSince()));
  const when=C.ts?(EK.day(new Date(C.ts))===TODAY()?hhmm(C.ts):new Date(C.ts).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})):"";
- e.className="stat"+(status==="offline"||status==="langsam"||Q.length?" w":"")+(BIGT.includes(view)?" q":"");
- e.innerHTML=busy&&status!=="offline"&&status!=="langsam"?`<span class="spin">↻</span> speichert …`:status==="lädt"?`<span class="spin">↻</span> aktualisiert …`:
-  status==="langsam"?`<span class="spin">↻</span> Schlechtes Netz – du siehst den Stand${when?" von "+when:""}`:
-  status==="offline"?`${ic("warn")} Offline – Stand${when?" von "+when:""}${Q.length?` · ${Q.length} Änderung(en) warten und werden automatisch hochgeladen`:""}`:Q.length?`${Q.length} Änderung(en) warten`:syn?`Garmin-Stand ${syn}`+(syncSince()?` · <span class="spin">↻</span> wird aktualisiert`:""):""}
+ e.className="stat"+(off||slow?" w":"")+(BIGT.includes(view)?" q":"");
+ e.innerHTML=slow?`Schlechtes Netz – du siehst den Stand${when?" von "+when:""}`:
+  off?`${ic("warn")} Offline – Stand${when?" von "+when:""}${Q.length?` · ${Q.length} Änderung(en) warten und werden automatisch hochgeladen`:""}`:""}
 
 /* ===== Berechnungen ===== */
 const GW=()=>{const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.tage)||{},k=Object.keys(d).filter(x=>d[x].weight).sort().pop(),m=Object.keys(w).filter(x=>w[x]).sort().pop();
@@ -1523,7 +1530,7 @@ const TABORD=["tag","meintag","todos","gesund"],SCRM={};
 function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render.nav=true;render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function openDrawer(){const d=$("drawer");d.innerHTML=`<div class="ttl">${ic("crown")}KingStats</div>`+NAV.map(([g,L])=>`<div class="hd">${g}</div>`+L.map(([k,i,l])=>`<button class="it ${view===k?"on":""}" data-go="${k}">${svg(i)}${l}${k==="todos"&&tdOpen()?` <i class="dbdg">${tdOpen()}</i>`:""}</button>`).join("")).join("")+
- `<div class="hd">App</div><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
+ `<div class="hd">App</div><button class="it" role="switch" aria-checked="${(C.profil||{}).wasser===true}" data-waston="1">${ic("drop")}Wasser-Tracker<i class="mtg"></i></button><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
  d.classList.add("on");$("scrim").classList.add("on")}
 function closeDrawer(){$("drawer").classList.remove("on");$("scrim").classList.remove("on")}
 /* Untere Leiste – auf allen Seiten gleich. „Mehr“ öffnet das Seitenmenü mit allen übrigen Bereichen. */
@@ -1545,13 +1552,11 @@ function render(){
  const a=$("app"),T=TODAY(),food=["tag","kal","verlauf","rezepte","ideen","lm","profil"].includes(view),sk=reuse?render.sk:streaks();render.rk=rk;render.sk=sk;
  const streakBtn=`<button class="streak ${sk.today?"":"off"}" data-go="${view==="kal"?(BACKV&&BACKV!=="kal"?BACKV:"tag"):"kal"}" aria-label="Streak ${sk.n} Tage – ${view==="kal"?"zurück":"Kalender"}">${ic("flame")}${sk.n}</button>`;
  /* Tagebuch: Datum mit Pfeilen direkt in der Kopfzeile (Tippen auf das Datum = zurück zu heute) */
- const head=view==="tag"?(()=>{const rel=cur===T?"Heute":cur===EK.add(T,-1)?"Gestern":cur===EK.add(T,1)?"Morgen":null,
-   long=new Date(cur+"T12:00:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long"});
-   return`<button class="ib" data-day="-1" aria-label="Vortag">‹</button><button class="dtl" data-day="0" aria-label="Zurück zu heute"><b>${rel||long}</b>${rel?`<small>${long}</small>`:""}</button><button class="ib" data-day="1" aria-label="Folgetag" ${cur>=MAXD()?"disabled":""}>›</button>`})()
+ const head=view==="tag"?`<button class="ib" data-day="-1" aria-label="Vortag">‹</button><button class="dtl" data-day="0" data-d="${cur}" aria-label="Zurück zu heute">${dayTitle(cur)}</button><button class="ib" data-day="1" aria-label="Folgetag" ${cur>=MAXD()?"disabled":""}>›</button>`
   :`<h1 class="${BIGT.includes(view)?"sm":""}${TITLE[view].length>14?" long":""}">${TITLE[view]}</h1>`;
  const right=food?streakBtn:view==="todos"?`<span style="display:flex;gap:6px"><button class="ib glassb" data-tdvoice="1" aria-label="Todos per Sprache">${svg("mic")}</button><button class="ib glassb" data-tdnew="1" aria-label="Neues Todo">${svg("plus")}</button></span>`:`<span style="min-width:44px"></span>`;
  const open=tdOpen(),on=tabOf(view);
- const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"?flowSnap():null;
+ const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"&&!render.noflow?flowSnap():null;
  a.innerHTML=`<div class="top"><button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>${head}${right}</div>
  <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
@@ -1583,7 +1588,6 @@ function vTag(sk=streaks()){
  const i=info(cur),t=i.t,pv=i.sh&&i.sh.preview,left=(pv?t.orig:t.kcal)-i.s.kcal,ka=i.has?(i.done?i.kg:(i.s.kcal<=t.kcal?"g":pv?"n":"r")):null,T=TODAY();
  const src={formel:"Formel",yazio:"Yazio",garmin:"Garmin"}[t.src];
  let o=`${cur!==T?`<button class="today" data-day="0">↩ Zurück zu heute</button>`:""}${cur>T?`<div class="fr">Vorausplanen – Einträge zählen erst an diesem Tag</div>`:""}`;
- if(cur===T)o+=dayLine(i);
  o+=partHint(i)+cheatHint(i)+cheatNote(i)+savingHint(i)+shiftHint(i);
  /* Streak-Hinweis erst ab dem späten Nachmittag – morgens ist „noch nichts eingetragen“ normal */
  if(cur===T&&!sk.today&&sk.n>0&&new Date().getHours()>=17){const eat=EK.sum(entries(T)).kcal,need=Math.ceil(EK.VOLL*EK.target(prof(),G(),T).kcal-eat);o+=`<div class="hint">${ic("flame")}<span>${eat>0&&need>0?`Der Tag zählt ab ${n0(EK.VOLL*EK.target(prof(),G(),T).kcal)} kcal – noch <b>${n0(need)} kcal</b> eintragen, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`:`Trag heute etwas ein, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`}</span></div>`}
@@ -1959,7 +1963,7 @@ function vProfil(){
  <div class="tg"><span>Aktivkalorien als Bonus dazurechnen</span><input type="checkbox" switch name="train" ${p.train?"checked":""}></div>
  <div class="tg"><span>Lange Läufe: etwas mehr essen<br><small class="mute">Ab ${EK.LX.KM} km im Plan ${EK.LX.MIN}–${EK.LX.MAX} kcal mehr am Lauftag, dafür an den anderen Tagen derselben Woche gleichmäßig weniger. Die Woche bleibt gleich.</small></span><input type="checkbox" switch name="laufExtra" ${p.laufExtra!==false?"checked":""}></div>
  <div class="tg"><span>Überschuss ausgleichen<br><small class="mute">Was du an einem Tag zu viel isst, wird auf die Folgetage verteilt. Aus = jeder Tag behält sein normales Ziel. Geht auch je Tag im Tagebuch.</small></span><input type="checkbox" switch name="ausgleich" ${ausOn()?"checked":""}></div>
- <div class="tg"><span>Wasser im Tagebuch<br><small class="mute">Gläser zu 250 ml, Ziel 2 Liter.</small></span><input type="checkbox" switch name="wasser" ${pr.wasser!==false?"checked":""}></div>
+ <div class="tg"><span>Wasser im Tagebuch<br><small class="mute">Gläser zu 250 ml, Ziel 2 Liter.</small></span><input type="checkbox" switch name="wasser" ${pr.wasser===true?"checked":""}></div>
  <h2 style="margin-top:18px">Nährwertziele</h2>
  <div class="tg"><span>Feste Makroziele (z. B. aus Yazio)</span><input type="checkbox" switch name="fixon" ${fx?"checked":""}></div>
  ${fx?`<div class="row"><div><label class="f">Protein g</label><input class="inp" name="fp" type="number" inputmode="numeric" value="${p.fix.p}"></div><div><label class="f">KH g</label><input class="inp" name="fc" type="number" inputmode="numeric" value="${p.fix.c}"></div><div><label class="f">Fett g</label><input class="inp" name="ff" type="number" inputmode="numeric" value="${p.fix.f}"></div></div>`:
@@ -1979,7 +1983,7 @@ const rateOf=p=>p.rate!=null?+p.rate:(()=>{const v=Math.round(EK.goalAdj({...p,r
 function saveProfil(f){const pr0=C.profil||{};
  const v=k=>f.elements[k]?f.elements[k].value.trim():"",nm=k=>v(k)===""?null:+v(k).replace(",",".").replace("−","-");
  const p={...(C.profil||{}),sex:v("sex"),age:nm("age"),height:nm("height"),weight:nm("weight"),zielGewicht:nm("zielGewicht"),job:v("job"),rate:nm("rate"),adj:nm("adj"),yazio:nm("yazio"),src:v("src"),
-  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,wasser:f.elements.wasser.checked?null:false,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
+  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,wasser:f.elements.wasser.checked?true:null,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
  if(f.elements.fixon.checked){p.fix=f.elements.fp?{p:nm("fp"),c:nm("fc"),f:nm("ff")}:(()=>{const m=EK.macros(prof(),EK.target(prof(),G(),TODAY()).kcal);return{p:m.p,c:m.c,f:m.f}})()}
  else{p.fix=null;if(f.elements.protKg){p.protKg=nm("protKg");p.fatPct=nm("fatPct")}}
  for(const k in p)if(p[k]===null&&k!=="fix")delete p[k];
@@ -2759,13 +2763,11 @@ function ptrMove(dy){const e=ptrEl(),d=Math.min(dy*.5,PTH+30);if((d>=PTH)!==PTR_
  e.style.transform=`translateY(${d-30}px)`;e.firstChild.style.transform=`rotate(${d*4}deg)`}
 function ptrReset(){PTR_GO=false;if(!PTR)return;PTR.className="";PTR.style.opacity="";PTR.style.transform="";PTR.firstChild.style.transform=""}
 async function ptrRefresh(){if(PTBUSY)return;PTBUSY=true;const e=ptrEl();e.className="run";e.style.opacity="";e.style.transform="";e.firstChild.style.transform="";
- const head=C.head;let msg;
- try{await refreshIfChanged();await flush();const sy=C.store&&C.store.synced,old=true;
-  if(old&&CFG.token&&!syncSince()){syncGarmin(true);msg="Neu geladen · Garmin-Sync gestartet"}
-  else msg=syncSince()?"Neu geladen · Garmin-Sync läuft":C.head!==head?"Neu geladen":"Alles aktuell";
-  if(sy)msg+=` · Garmin-Stand ${wd(EK.day(new Date(sy*1000)))} ${hhmm(sy*1000)}`}
+ let msg="";
+ try{await refreshIfChanged();await flush();
+  if(CFG.token&&!syncSince())syncGarmin(true)}
  catch(er){msg="Keine Verbindung – Änderungen warten in der Warteschlange"}
- PTBUSY=false;ptrReset();if(status==="offline")msg="Offline – Änderungen werden später hochgeladen";toast(msg,3000);checkUpdate()}
+ PTBUSY=false;ptrReset();if(status==="offline")msg="Offline – Änderungen werden später hochgeladen";if(msg)toast(msg,3000);checkUpdate()}
 document.addEventListener("touchstart",ev=>{PT=null;if(PTBUSY||!["tag","meintag","todos","gesund","stat"].includes(view)||window.scrollY>0||$("sheet").classList.contains("on")||$("drawer").classList.contains("on")||ev.touches.length>1)return;
  PT={x:ev.touches[0].clientX,y:ev.touches[0].clientY,lock:null,dy:0}},{passive:true});
 document.addEventListener("touchmove",ev=>{if(!PT)return;const dx=ev.touches[0].clientX-PT.x,dy=ev.touches[0].clientY-PT.y;
@@ -2774,36 +2776,47 @@ document.addEventListener("touchmove",ev=>{if(!PT)return;const dx=ev.touches[0].
 document.addEventListener("touchend",()=>{if(!PT)return;const go=PT.lock==="y"&&PT.dy*.5>=PTH;PT=null;if(go)ptrRefresh();else ptrReset()});
 document.addEventListener("touchcancel",()=>{PT=null;ptrReset()});
 
+/* ===== Finger-Tempo: px/ms der letzten ~90 ms – ein kurzer Schwung am Ende zählt, wie in iOS ===== */
+let FV=[];const fingerV=()=>{const n=performance.now(),L=FV.filter(p=>n-p.t<90);if(L.length<2)return{x:0,y:0};const a=L[0],b=L[L.length-1],d=Math.max(1,b.t-a.t);return{x:(b.x-a.x)/d,y:(b.y-a.y)/d}};
+["touchstart","touchmove"].forEach(k=>addEventListener(k,ev=>{const t=ev.touches[0];if(k==="touchstart")FV=[];FV.push({x:t.clientX,y:t.clientY,t:performance.now()});if(FV.length>12)FV.shift()},{passive:true,capture:true}));
+
 /* ===== Wischen zum Löschen ===== */
 let SW=null;const OPEN=-92;
 function resetSwipes(except){document.querySelectorAll(".swc").forEach(x=>{if(x!==except){x.style.transform="";x.dataset.swopen=""}})}
 let SD=null;
-document.addEventListener("touchstart",ev=>{SD=null;const c=ev.target.closest(".swc");
+document.addEventListener("touchstart",ev=>{SD=null;if(DP&&DP.fin){DP.fin();/* neu gezeichnet: der Finger liegt jetzt auf der neuen Seite */if(view==="tag")SD={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now(),lock:null,dx:0};return}const c=ev.target.closest(".swc");
  if(!c){resetSwipes();if(view==="tag"&&!$("sheet").classList.contains("on")&&!$("drawer").classList.contains("on")&&!ev.target.closest("input,select,textarea,.bar,.wgl")&&!(ev.target.closest("details")&&!ev.target.closest("summary")))
    SD={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now(),lock:null,dx:0};return}resetSwipes(c);
  SW={c,x:ev.touches[0].clientX,y:ev.touches[0].clientY,base:c.dataset.swopen?OPEN:0,dx:0,lock:null}},{passive:true});
-/* Tageswechsel mit Widerstand: Seite folgt dem Finger gebremst, erst ab DTH px wird gewechselt */
-const DTH=120;let DH=null,DH_GO=false;
-function dHint(dir,p,go,lbl){if(!DH){DH=document.createElement("div");DH.id="dhint";document.body.appendChild(DH)}
- DH.className=(dir<0?"l":"r")+(p>.15?" on":"")+(go?" go":"");DH.textContent=dir<0?"‹ "+lbl:lbl+" ›"}
-function dDrag(dx){const m=document.querySelector("main");if(!m)return;const dir=dx<0?1:-1,a=Math.abs(dx),blocked=dir>0&&cur>=MAXD();
- const dgo=!blocked&&a>=DTH;if(dgo!==!!DH_GO){DH_GO=dgo;haptic()}
- const vis=blocked?a*.08:Math.min(a,DTH)*.32+Math.max(0,a-DTH)*.08;
- m.classList.remove("snap");m.classList.add("dragx");m.style.transform=`translateX(${dx<0?-vis:vis}px)`;
- const t=EK.add(cur,dir);dHint(dx<0?1:-1,a/DTH,!blocked&&a>=DTH,blocked?"Zukunft gesperrt":(t===TODAY()?"Heute":ddm(t)))}
-function dEnd(go,v){const m=document.querySelector("main");DH_GO=false;if(DH)DH.className=DH.className.replace(/ on| go/g,"");if(!m)return;
- m.classList.remove("dragx");
- if(go){haptic();m.classList.add("pgout");m.style.transform=`translateX(${v>0?-72:72}px)`;m.style.opacity="0";
-  setTimeout(()=>{m.classList.remove("pgout");m.style.transform="";m.style.opacity="";shiftDay(v)},110);return}
- m.classList.add("snap");m.style.transform="";setTimeout(()=>m.classList.remove("snap"),300)}
+/* Tageswechsel wie in einer nativen App: Die Seite klebt 1:1 am Finger, der Nachbartag liegt schon daneben. Loslassen ab einem Drittel der
+   Breite oder mit Schwung wechselt, sonst federt sie zurück. Am letzten erlaubten Tag gibt es nur Gummiband. */
+let DP=null;
+function dayTitle(d){const T=TODAY(),rel=d===T?"Heute":d===EK.add(T,-1)?"Gestern":d===EK.add(T,1)?"Morgen":null,
+ long=new Date(d+"T12:00:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long"});return`<b>${rel||long}</b>${rel?`<small>${long}</small>`:""}`}
+function dHead(d){const e=document.querySelector(".top .dtl");if(e&&e.dataset.d!==d){e.dataset.d=d;e.innerHTML=dayTitle(d)}}
+function dSide(dir){const old=document.querySelector("#app>.pgn");if(old)old.remove();DP.dir=dir;DP.n=null;if(dir>0&&cur>=MAXD())return;
+ const keep=cur,n=document.createElement("div");n.className="pgn v-tag";n.setAttribute("aria-hidden","true");
+ try{cur=EK.add(keep,dir);n.innerHTML=safeView(()=>vTag(render.sk))}finally{cur=keep}
+ n.style.top=DP.m.offsetTop+"px";$("app").appendChild(n);DP.n=n}
+function dDrag(dx){if(!DP){const m=document.querySelector("#app>main");if(!m)return;DP={m,W:innerWidth,dir:0};$("app").classList.add("pgr");m.style.transition="none"}
+ const dir=dx<0?1:-1;if(dx&&dir!==DP.dir)dSide(dir);DP.x=DP.n?dx:dx*.22;dPos(DP.x);
+ const go=!!DP.n&&Math.abs(dx)>DP.W/3;if(go!==!!DP.go){DP.go=go;haptic();dHead(go?EK.add(cur,dir):cur)}}
+function dPos(x){DP.m.style.transform=`translate3d(${x}px,0,0)`;if(DP.n)DP.n.style.transform=`translate3d(${x+DP.dir*DP.W}px,0,0)`}
+function dEnd(ok){const p=DP;if(!p||p.fin)return;const v=fingerV().x,to=-p.dir,flick=Math.abs(v)>.3,go=ok&&!!p.n&&(flick?Math.sign(v)===to:p.go),end=go?to*p.W:0;
+ /* Dauer nach Restweg und Schwung: schnell geworfen = schnell da */
+ const ms=Math.round(Math.max(170,Math.min(340,Math.abs(end-p.x)/Math.max(Math.abs(v),.9)*1.3))),nx=go?EK.add(cur,p.dir):cur;
+ dHead(nx);[p.m,p.n].forEach(e=>{if(e)e.style.transition=`transform ${ms}ms cubic-bezier(.22,.8,.3,1)`});void p.m.offsetWidth;dPos(end);
+ p.fin=()=>{clearTimeout(p.t);DP=null;$("app").classList.remove("pgr");if(p.n)p.n.remove();
+  if(go){cur=nx;render.noflow=true;render();render.noflow=false}else{p.m.style.transition="";p.m.style.transform=""}};
+ p.t=setTimeout(p.fin,ms+20)}
 document.addEventListener("touchmove",ev=>{if(SD){const dx=ev.touches[0].clientX-SD.x,dy=ev.touches[0].clientY-SD.y;
-  if(SD.lock==null&&(Math.abs(dx)>10||Math.abs(dy)>10))SD.lock=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";
-  if(SD.lock==="x"){SD.dx=dx;dDrag(dx)}}
+  if(SD.lock==null&&(Math.abs(dx)>10||Math.abs(dy)>10)){SD.lock=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";SD.off=dx}
+  if(SD&&SD.lock==="x"){SD.dx=dx-SD.off;dDrag(SD.dx)}}
  if(!SW)return;const dx=ev.touches[0].clientX-SW.x,dy=ev.touches[0].clientY-SW.y;
- if(SW.lock==null&&(Math.abs(dx)>12||Math.abs(dy)>8))SW.lock=Math.abs(dx)>Math.abs(dy)*1.6?"x":"y";
+ if(SW.lock==null&&(Math.abs(dx)>12||Math.abs(dy)>8)){SW.lock=Math.abs(dx)>Math.abs(dy)*1.6?"x":"y";SW.x=ev.touches[0].clientX;return}
  if(SW.lock!=="x")return;SW.dx=dx;SW.c.classList.add("drag");let sx=Math.min(0,SW.base+dx);const sw=SW.c.offsetWidth;if(-sx>sw)sx=-(sw+(-sx-sw)*.15);SW.c.style.transform=`translateX(${sx}px)`;
  const sg=-sx>sw*.55;if(sg!==!!SW.go){SW.go=sg;SW.c.parentNode.classList.toggle("sw-go",sg);haptic()}},{passive:true});
-document.addEventListener("touchend",ev=>{if(SD){if(SD.lock==="x"){const dx=SD.dx,v=dx<0?1:-1;const fl=Math.abs(dx)>=48&&Math.abs(dx)/Math.max(1,Date.now()-SD.t)>.55;dEnd((Math.abs(dx)>=DTH||fl)&&!(v>0&&cur>=MAXD()),v)}SD=null}
+document.addEventListener("touchend",ev=>{if(SD){if(SD.lock==="x")dEnd(true);SD=null}
  if(!SW)return;const c=SW.c,pos=Math.min(0,SW.base+SW.dx);c.classList.remove("drag");
  if(SW.lock==="x"){SW.moved=true;if(pos<-c.offsetWidth*.55){c.style.transform=`translateX(-100%)`;const wr=c.parentNode,b=wr.querySelector(".bg button");
    setTimeout(()=>{wr.style.height=wr.offsetHeight+"px";void wr.offsetHeight;wr.classList.add("sw-col")},150);setTimeout(()=>b&&b.click(),400)}
@@ -2828,20 +2841,23 @@ document.addEventListener("touchstart",ev=>{SG=null;if(ev.touches.length>1)retur
   SG={k:"sheet",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0,top:sh.scrollTop<=0,
    nox:!!tg.closest(".units,.whl,.sgs,textarea,select,video")||tg===document.activeElement||!!(sw&&sw.dataset.swopen),noy:!!tg.closest(".whl,textarea,select,video"),dirty:sheetDirty(sh)};return}
  if(t.clientX<=EDGE&&CFG.token&&$("app").contains(tg)){SD=null;SG={k:"edge",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0}}},{passive:true});
-document.addEventListener("touchmove",ev=>{if(!SG)return;if(ev.touches.length>1){sgEnd(false);return}
+const sgMove=ev=>{if(!SG)return;if(ev.touches.length>1){sgEnd(false);return}
  const t=ev.touches[0],dx=t.clientX-SG.x,dy=t.clientY-SG.y;SG.dx=dx;SG.dy=dy;
  if(SG.lock==null&&(Math.abs(dx)>10||Math.abs(dy)>10)){const hor=Math.abs(dx)>Math.abs(dy)*1.3,ver=Math.abs(dy)>Math.abs(dx)*1.3;
   SG.lock=SG.k==="sheet"?(hor&&dx>0&&!SG.nox?"x":ver&&dy>0&&SG.top&&!SG.noy&&$("sheet").scrollTop<=0?"y":"no"):SG.k==="drawer"?(hor&&dx<0?"x":"no"):(hor&&dx>0?"x":"no");
   if(SG.lock==="no"){SG=null;return}
+  SG.x=t.clientX;SG.y=t.clientY;SG.dx=SG.dy=0;
   if(SG.k==="sheet"){SW=null;$("sheet").classList.remove("snapb","backin");$("sheet").classList.add("dragg")}
   else{if(SG.k==="edge"){SD=null;PT=null;openDrawer()}$("drawer").classList.add("dragg")}}
- if(!SG.lock)return;if(ev.cancelable)ev.preventDefault();
+ if(!SG.lock)return;if(SG.k!=="edge"&&ev.cancelable)ev.preventDefault();
  if(SG.k==="sheet"){const sh=$("sheet"),f=SG.dirty?.12:1;
-  sh.style.transform=SG.lock==="x"?`translateX(${Math.max(0,dx)*f}px)`:`translateY(${Math.max(0,dy)*.7*f}px)`}
+  sh.style.transform=SG.lock==="x"?`translateX(${Math.max(0,dx)*f}px)`:`translateY(${Math.max(0,dy)*f}px)`}
  else{const dr=$("drawer"),w=dr.offsetWidth;dr.style.transform=`translateX(${SG.k==="edge"?Math.min(0,-w+Math.max(0,dx)*1.2):Math.min(0,dx)}px)`;
-  $("scrim").style.opacity=String(Math.max(0,Math.min(1,SG.k==="edge"?dx*1.2/w:1+dx/w)))}},{passive:false});
-function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;const fast=Date.now()-g.t<260;
- if(g.k==="sheet"){const sh=$("sheet"),x=g.lock==="x",go=done&&!g.dirty&&(x?(g.dx>SGX||(fast&&g.dx>45)):(g.dy>SGY||(fast&&g.dy>60)));
+  $("scrim").style.opacity=String(Math.max(0,Math.min(1,SG.k==="edge"?dx*1.2/w:1+dx/w)))}};
+/* nur Fenster und Seitenmenü dürfen das Rollen anhalten, die Seite selbst rollt ohne Umweg über das Skript */
+["sheet","drawer","scrim"].forEach(k=>$(k).addEventListener("touchmove",sgMove,{passive:false}));$("app").addEventListener("touchmove",sgMove,{passive:true});
+function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;const V=fingerV(),fast=g.lock==="y"?V.y>.4:Math.abs(V.x)>.4&&Math.sign(V.x)===Math.sign(g.dx);
+ if(g.k==="sheet"){const sh=$("sheet"),x=g.lock==="x",go=done&&!g.dirty&&(x?(g.dx>SGX||(fast&&g.dx>16)):(g.dy>SGY||(fast&&g.dy>16)));
   sh.classList.remove("dragg");sh.classList.add("snapb");
   if(!go){sh.style.transform="";setTimeout(()=>sh.classList.remove("snapb"),240);if(done&&g.dirty&&(x?g.dx>SGX:g.dy>SGY))toast("Erst speichern oder mit ✕ verwerfen");return}
   sh.style.transform=x?"translateX(100%)":"translateY(100%)";
@@ -2849,8 +2865,8 @@ function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;const fast=Date.no
    /* Zurück innerhalb des Fensters (z. B. Menge → Suche): neuen Inhalt kurz von links einblenden */
    setTimeout(()=>{if(sh.classList.contains("on")){sh.classList.add("backin");setTimeout(()=>sh.classList.remove("backin","quiet"),220)}else sh.classList.remove("quiet")},20)},190);return}
  const dr=$("drawer"),w=dr.offsetWidth;dr.classList.remove("dragg");dr.style.transform="";$("scrim").style.opacity="";
- if(g.k==="edge"){if(!(done&&(g.dx*1.2>w*.4||(fast&&g.dx>40))))closeDrawer()}
- else if(done&&(g.dx<-w*.3||(fast&&g.dx<-40)))closeDrawer()}
+ if(g.k==="edge"){if(!(done&&(g.dx*1.2>w*.4||(fast&&g.dx>16))))closeDrawer()}
+ else if(done&&(g.dx<-w*.3||(fast&&g.dx<-16)))closeDrawer()}
 document.addEventListener("touchend",()=>sgEnd(true));
 document.addEventListener("touchcancel",()=>sgEnd(false));
 
@@ -2872,7 +2888,7 @@ async function syncGarmin(auto){closeDrawer();
   else{const r=await gh("/actions/workflows/garmin-sync.yml/dispatches",{method:"POST",body:JSON.stringify({ref:CFG.branch,inputs:{schnell:"1"}})});
    if(r.status===403){unlock();return toast("Token darf keine Actions starten – Berechtigung „Actions: Read and write“ ergänzen",4500)}
    if(!r.ok){unlock();return toast("Sync konnte nicht gestartet werden ("+r.status+")")}
-   /* automatisch: kein Hinweis über dem Inhalt – die Statuszeile zeigt „wird aktualisiert“ */
+   /* automatisch: kein Hinweis über dem Inhalt – der Kreis in der Kopfzeile dreht sich */
    if(!auto)toast("Garmin-Sync gestartet – neue Werte in ca. 1 Minute",3500)}
   setStatus();
   const before=C.store&&C.store.synced;let n=0;
@@ -2906,6 +2922,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  const sw=b(".swc");if(sw&&(sw.dataset.swopen||Date.now()-(+sw.dataset.swiped||0)<350)){if(sw.dataset.swopen&&Date.now()-(+sw.dataset.swiped||0)>350){sw.style.transform="";sw.dataset.swopen=""}return}
  if(b("[data-menu]"))openDrawer();
  else if(t===$("scrim"))closeDrawer();
+ else if(x=b("[data-waston]")){const on=(C.profil||{}).wasser!==true,p={...(C.profil||{})};if(on)p.wasser=true;else delete p.wasser;x.setAttribute("aria-checked",on);change(P_PROF,{t:"profil",v:p})}
  else if((x=b(".tabs [data-go]"))&&x.dataset.go===view&&!$("sheet").classList.contains("on")){scrollTo({top:0,behavior:"smooth"})}
  else if(x=b("[data-go]")){if(x.dataset.go==="ideen"&&view!=="ideen"){IMEAL=cur===TODAY()?mealNow():null;IMORE=false}go(x.dataset.go)}
  else if(x=b("[data-zrad]")){const z=zusDay(cur),r=Math.max(0,z.rad+(+x.dataset.zrad));zusSet(cur,r,z.kcal);toast(r?`${r}× Rad zur Arbeit · +${n0(r*RADK)} kcal`:"Radfahrten entfernt")}
@@ -3011,8 +3028,9 @@ addEventListener("online",()=>{if(status==="offline"){status="";setStatus()}flus
 /* Kein Zoomen wie auf einer Webseite: Pinch (iOS-Gesten, Zwei-Finger-Bewegung) und Doppeltipp sperren – auch im Dashboard-Rahmen */
 function noZoom(doc){const stop=e=>{if(e.cancelable)e.preventDefault()},two=e=>{if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()};
  ["gesturestart","gesturechange","gestureend"].forEach(t=>doc.addEventListener(t,stop,{passive:false}));
- /* zweiter Finger: schon beim Aufsetzen abbrechen (während des Rollens lässt sich touchmove nicht mehr abbrechen) */
- doc.addEventListener("touchstart",two,{passive:false});doc.addEventListener("touchmove",two,{passive:false});
+ /* Zweiter Finger: nur im Dashboard-Rahmen abbrechen. Auf der App-Seite verhindert touch-action das Zoomen; blockierende Touch-Listener
+    ließen iOS sonst vor jedem Rollen erst auf das Skript warten (22.12.2026) */
+ if(doc!==document){doc.addEventListener("touchstart",two,{passive:false});doc.addEventListener("touchmove",two,{passive:false})}
  try{doc.documentElement.style.touchAction="pan-x pan-y"}catch(e){}}
 noZoom(document);
 /* Sicherheitsnetz: Ist die Seite trotzdem vergrößert (z. B. Pinch mitten im Rollen, im Dashboard-Rahmen), sofort zurück auf 100 % */
@@ -3041,19 +3059,24 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
  function chk(){const t=document.querySelector(".tabs");if(!t||document.hidden)return;
   const k=innerWidth>innerHeight?"q":"h",m=M[k]=M[k]||{h:0,s:0},sab=pr.offsetHeight;if(sab>m.s)m.s=sab;
   if(ed()||vv.scale>1.01){t.style.translate="";return}
+  /* 22.12.2026: Beim Überrollen am Seitenende (Gummiband) meldet iOS einen verschobenen Bildbereich. Dann nicht messen – sonst wurde die
+     zu große Höhe dauerhaft gemerkt und die Leiste saß danach zu tief. */
+  if(Math.abs(vv.offsetTop)>.5)return;
+  document.documentElement.style.setProperty("--sab",m.s+"px");
   /* 17.12.2026: gemerkte Höhe auf die Bildschirmhöhe begrenzen – ein einmal falsch gemeldeter zu großer Wert schob die Leiste sonst
      dauerhaft zu tief (in den Rand unten). Und ohne die Verschiebung erst zu löschen messen (kein Flackern beim Rollen). */
-  const scr=k==="q"?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),vh=Math.min(vv.offsetTop+vv.height,scr||1e4);if(vh>m.h)m.h=vh;
+  const scr=k==="q"?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),vh=Math.min(vv.height,scr||1e4);if(vh>m.h)m.h=vh;
   const cs=getComputedStyle(t);if(cs.position!=="fixed"){t.style.translate="";return}
   const cur=parseFloat((t.style.translate||"").split(" ")[1])||0;
-  const want=m.h-(parseFloat(cs.bottom)||0)-(m.s-sab),dy=Math.round(want-(t.getBoundingClientRect().bottom-cur));
+  /* randlose Leiste (neue Looks): der Rand unten steckt im Innenabstand (--sab), nicht im Abstand zum Bildrand */
+  const want=m.h-(parseFloat(cs.bottom)||0)-(isNeu()?0:m.s-sab),dy=Math.round(want-(t.getBoundingClientRect().bottom-cur));
   const nt=Math.abs(dy)>3&&Math.abs(dy)<500?"0 "+dy+"px":"";if(t.style.translate!==nt)t.style.translate=nt}
  const later=(ms)=>{clearTimeout(tm);tm=setTimeout(chk,ms||120)};
  vv.addEventListener("resize",()=>later(150));
  addEventListener("orientationchange",()=>later(400));addEventListener("pageshow",()=>later(60));addEventListener("focusout",()=>later(600));
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){later(60);setTimeout(chk,700)}});
- /* auch WÄHREND des Rollens nachführen (höchstens einmal je Bild), nicht nur danach */
- let raf=0;const live=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;chk()})};
+ /* auch WÄHREND des Rollens nachführen (höchstens einmal je Bild), aber nur wenn die Leiste gerade korrigiert wird – sonst kostet es nur Bilder */
+ let raf=0;const live=()=>{const t=document.querySelector(".tabs");if(!raf&&t&&t.style.translate)raf=requestAnimationFrame(()=>{raf=0;chk()})};
  addEventListener("scroll",()=>{live();later(250)},{passive:true});vv.addEventListener("scroll",live);
  /* Notfall-Knopf: untere Leiste lange drücken (0,7 s) = alles neu ausmessen, ohne die App zu schließen (der Tipp danach wird geschluckt) */
  let lp=null,eat=0;const inT=e=>e.target&&e.target.closest&&e.target.closest(".tabs");
@@ -3068,7 +3091,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="f403c3f";
+const APPV="a14befe";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

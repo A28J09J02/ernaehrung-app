@@ -98,4 +98,6 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 ## Stand 22.12.2026
 - **Looks:** „Klar“ (Standard), „Klar hell“ und „Sport“ in `design.js` (`NEU`), gemeinsames CSS unter `:root[data-neu]`. Die älteren Looks bleiben unter Mehr → Design & Farben wählbar.
 - **Haptik:** `gefuehl.js` legt in jeden Knopf einen unsichtbaren iOS-Schalter. Seit iOS 26.5 tickt nur noch ein echter Tipp darauf, nicht mehr ein Klick per Skript.
-- **Neu in `plus.js`:** Wasser (`data/ernaehrung/wasser.json`), „Wie gestern“, Vorschläge je Mahlzeit, Meilensteine.
+- **Neu in `plus.js`:** Wasser (`data/ernaehrung/wasser.json`, ab Werk aus, Schalter unter Mehr → Wasser-Tracker), „Wie gestern“, Vorschläge je Mahlzeit, Meilensteine.
+- **Untere Leiste:** nie während des Gummibands messen (`visualViewport.offsetTop` ≠ 0), sonst sitzt sie danach dauerhaft zu tief. **Wischen im Tagebuch:** Seite und Nachbartag folgen dem Finger 1:1 (`dDrag`/`dEnd`). Keine blockierenden Touch-Listener auf der ganzen Seite, das bremst das Rollen.
+- **Kopfzeile:** Laden, Speichern und Garmin-Sync zeigen nur einen Kreis (`.top.syn`), Text gibt es nur bei Netzproblemen.

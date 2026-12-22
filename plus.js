@@ -2,17 +2,6 @@
    Tagesgruß mit einem passenden Satz · „Wie gestern“ mit einem Tipp · Vorschläge nach Uhrzeit · mehrere Lebensmittel
    nacheinander eintragen · Wasser · Meilensteine mit Konfetti. Nutzt die Bausteine aus index.html (C, EK, entries, change …). */
 
-/* ---------- Tagesgruß: ein Satz, der zur Uhrzeit passt (nur heute) ---------- */
-function dayLine(i){const H=new Date().getHours(),left=Math.round(i.t.kcal-i.s.kcal),pm=Math.round(i.m.p-i.s.p),hi=H<5?"Noch wach?":H<11?"Guten Morgen":H<17?"Guten Tag":H<22?"Guten Abend":"Gute Nacht";
- const pd=planDay(TODAY()),pt=pd?(pd.type==="rest"?"Ruhetag":String(pd.title||"").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").trim()+(pd.km&&!/km/.test(pd.title||"")?` · ${n1(pd.km)} km`:"")):"";
- let t,go="ideen";
- if(!i.has){t=pt&&H<17?`Heute: <b>${h(pt)}</b>`:`Noch nichts eingetragen. Heute sind <b>${n0(i.t.kcal)} kcal</b> drin.`;if(pt&&H<17)go="meintag"}
- else if(left<-50)t=`<b>${n0(-left)} kcal</b> über dem Ziel.${ausOn()?" Der Ausgleich verteilt das von selbst.":""}`;
- else if(left<=50)t=`Punktlandung. ${pm>15?`Beim Protein fehlen noch ${n0(pm)} g.`:"Für heute passt alles."}`;
- else if(pm>15)t=`Noch <b>${n0(left)} kcal</b> frei, <b>${n0(pm)} g</b> Protein fehlen.`;
- else t=`Noch <b>${n0(left)} kcal</b> frei, dein Protein sitzt.`;
- return`<button class="dgr" data-go="${go}"><span><b class="dgh">${hi}</b><span>${t}</span></span>${ic("chev")}</button>`}
-
 /* ---------- „Wie gestern“: leere Mahlzeit von heute, deren Zeit schon da ist, mit 1 Tipp füllen ---------- */
 function againRow(k){if(cur!==TODAY())return"";const O=["fr","mi","ab"],now={fr:0,mi:1,sn:1,ab:2}[mealNow()],H=new Date().getHours();if(!O.includes(k)||O.indexOf(k)>(H>=21?2:H<5?-1:now))return"";
  if(mealOf(cur,k).length)return"";const p=prevMeal(k);if(!p||p.d<EK.add(cur,-7))return"";
@@ -40,7 +29,7 @@ function basketDone(){const b=BASKET;BASKET=null;if(!b)return;const now=EK.sum(e
 /* ---------- Wasser (Glas = 250 ml, Ziel 2 Liter) – data/ernaehrung/wasser.json {"JJJJ-MM-TT": Gläser} ---------- */
 const P_WAS="data/ernaehrung/wasser.json",WGL=250,WZIEL=8,wasN=d=>Math.max(0,+(C.wasser||{})[d]||0);
 const GLAS='<svg viewBox="0 0 24 30" aria-hidden="true"><path class="wf" d="M4.6 9h14.8l-1.5 17.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8z"/><path class="wo" d="M3.2 3h17.6l-2.1 23.4A2.3 2.3 0 0 1 16.4 28.5H7.6A2.3 2.3 0 0 1 5.3 26.4z"/></svg>';
-function waterCard(d){if((C.profil||{}).wasser===false||d>TODAY())return"";const n=wasN(d),cells=Math.min(16,Math.max(WZIEL,n+(n>=WZIEL?1:0)));
+function waterCard(d){if((C.profil||{}).wasser!==true||d>TODAY())return"";const n=wasN(d),cells=Math.min(16,Math.max(WZIEL,n+(n>=WZIEL?1:0)));
  return`<div class="card was"><h2>Wasser <small><b>${n1(n*WGL/1000)}</b> / ${n1(WZIEL*WGL/1000)} Liter</small></h2><div class="wgl"${cells===9||cells===10?` style="grid-template-columns:repeat(${cells},1fr)"`:""}>${Array.from({length:cells},(_,k)=>
   `<button class="${k<n?"on":""}${k===n?" nx":""}" data-was="${k+1}" aria-label="${k<n?"Glas "+(k+1)+" getrunken":"Glas "+(k+1)+" eintragen"}">${GLAS}${k===n?"<i>+</i>":""}</button>`).join("")}</div>
   <div class="bar wasb"><i style="width:${Math.min(100,n/WZIEL*100)}%"></i></div></div>`}
@@ -71,9 +60,9 @@ function erfCheck(){clearTimeout(erfCheck.t);erfCheck.t=setTimeout(()=>{try{if(!
 function erfCheckLater(){clearTimeout(erfCheck.t);erfCheck.t=setTimeout(erfCheck,4000)}
 function feiern(x,mehr){const f=document.createElement("div");f.id="feier";f.innerHTML=`<div class="fcd" role="dialog" aria-label="Meilenstein"><i>${ic(x.ic)}</i><small>Meilenstein</small><b>${h(x.t)}</b><p>${h(x.p)}${mehr?` Dazu ${mehr} weitere${mehr>1?"":"r"}.`:""}</p><button class="btn p w" data-feierx="1">Weiter so</button></div>`;
  document.body.appendChild(f);requestAnimationFrame(()=>f.classList.add("on"));setTimeout(confetti,180)}
-function erfCard(){const H=LS.get("erf",{})||{},W=erfWerte(),n=ERF.filter(x=>H[x.id]!==undefined).length;
+function erfCard(){const H=LS.get("erf",{})||{},W=erfWerte(),L=ERF.filter(x=>x.g!=="wasser"||(C.profil||{}).wasser===true||H[x.id]!==undefined),n=L.filter(x=>H[x.id]!==undefined).length;
  const nx=ERF.find(x=>x.g==="streak"&&H[x.id]===undefined);
- return`<div class="card"><h2>Meilensteine <small>${n} von ${ERF.length}</small></h2>${nx&&W.streak<nx.v?`<p class="s mute p6">Nächste Streak-Marke: ${nx.v} Tage. Dein Rekord steht bei ${W.streak}.</p>`:""}<div class="erg">${ERF.filter(x=>H[x.id]!==undefined||ERF.find(y=>y.g===x.g&&H[y.id]===undefined)===x).map(x=>{const o=H[x.id]!==undefined;
+ return`<div class="card"><h2>Meilensteine <small>${n} von ${L.length}</small></h2>${nx&&W.streak<nx.v?`<p class="s mute p6">Nächste Streak-Marke: ${nx.v} Tage. Dein Rekord steht bei ${W.streak}.</p>`:""}<div class="erg">${L.filter(x=>H[x.id]!==undefined||ERF.find(y=>y.g===x.g&&H[y.id]===undefined)===x).map(x=>{const o=H[x.id]!==undefined;
   return`<div class="${o?"on":""}"><i>${ic(x.ic)}</i><b>${h(x.t)}</b><small>${o?H[x.id]?dm(H[x.id]):"geschafft":"offen"}</small></div>`}).join("")}</div></div>`}
 
 document.addEventListener("click",ev=>{const t=ev.target;let x;if(!t.closest)return;

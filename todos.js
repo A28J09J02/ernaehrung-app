@@ -312,7 +312,7 @@ document.addEventListener("touchstart",ev=>{const t=ev.target,rw=t.closest&&t.cl
  TDSW.a=null;if(!rw||ev.touches.length>1||t.closest(".tdbg,.tdbl")||rw.classList.contains("tdcol"))return;
  TDSW.a={rw,x:T.clientX,y:T.clientY,t:Date.now(),base:rw===TDSW.open?TDSW.side*TD_SWO:0,dx:0,fx:0,lock:null,go:false,gol:false,W:rw.offsetWidth,ser:rw.hasAttribute("data-tdser")}},{passive:true});
 document.addEventListener("touchmove",ev=>{const a=TDSW.a;if(!a)return;const T=ev.touches[0],dx=T.clientX-a.x,dy=T.clientY-a.y;
- if(a.lock==null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;a.lock=Math.abs(dx)>Math.abs(dy)*1.4?"x":"y";if(a.lock==="x"){a.rw.classList.add("sw-drag");a.rw.classList.remove("sw-anim")}}
+ if(a.lock==null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;a.lock=Math.abs(dx)>Math.abs(dy)*1.4?"x":"y";if(a.lock==="x"){a.rw.classList.add("sw-drag");a.rw.classList.remove("sw-anim");a.x=T.clientX}return}
  if(a.lock!=="x")return;
  const W=a.W;let x=a.base+dx;
  if(x>0){if(x>W)x=W+(x-W)*.15}
