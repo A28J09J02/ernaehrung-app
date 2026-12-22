@@ -94,3 +94,8 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank. Karlsruhe.
   DOI: 10.25826/Data20251217-134202-0 – Lizenz CC BY 4.0
 - Open Food Facts (openfoodfacts.org) – Lizenz ODbL
+
+## Stand 22.12.2026
+- **Looks:** „Klar“ (Standard), „Klar hell“ und „Sport“ in `design.js` (`NEU`), gemeinsames CSS unter `:root[data-neu]`. Die älteren Looks bleiben unter Mehr → Design & Farben wählbar.
+- **Haptik:** `gefuehl.js` legt in jeden Knopf einen unsichtbaren iOS-Schalter. Seit iOS 26.5 tickt nur noch ein echter Tipp darauf, nicht mehr ein Klick per Skript.
+- **Neu in `plus.js`:** Wasser (`data/ernaehrung/wasser.json`), „Wie gestern“, Vorschläge je Mahlzeit, Meilensteine.

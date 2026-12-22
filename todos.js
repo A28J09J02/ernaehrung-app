@@ -217,14 +217,14 @@ function tdEdit(id,preset){const T=TODAY(),old=id?tdItems().find(x=>x.id===id):n
  <div class="card mt8">
   <div class="frow"><span class="f-once">Wann</span><span class="f-rep">Ab</span><span class="tdqd"><button class="chip2" type="button" data-tdqd="0">Heute</button><button class="chip2" type="button" data-tdqd="1">Morgen</button></span></div>
   <div class="frow"><span>Datum</span><input class="inp sm2" type="date" name="start" value="${h(x.start||T)}" required></div>
-  <div class="frow f-woche"><span>An</span><div class="wdp">${TD_WD.map((w,i)=>`<label><input type="checkbox" name="wd" value="${i+1}" ${wdays.includes(i+1)?"checked":""}><span>${w}</span></label>`).join("")}</div></div>
+  <div class="frow f-woche"><span>An</span><div class="wdp">${TD_WD.map((w,i)=>`<label><input type="checkbox" switch name="wd" value="${i+1}" ${wdays.includes(i+1)?"checked":""}><span>${w}</span></label>`).join("")}</div></div>
   <div class="frow f-int"><span>Alle</span><span><input class="inp sm2" type="number" name="n" min="2" max="365" inputmode="numeric" value="${r.n||2}" style="width:84px"> Tage</span></div>
   <div class="frow"><span>Erinnerung um<small class="mute block">Zur Uhrzeit meldet sich KingStats, wenn es noch offen ist</small></span><input class="inp sm2" type="time" name="zeit" value="${h(x.zeit||"")}"></div>
  </div>
  <details class="tdopt"${hasOpt?" open":""}><summary>Mehr Optionen</summary>
  <div class="sec">Kategorie</div><div class="chips">${TD_CATS.map(([k,e,l,c])=>chip("cat",k,ic(e)+l,(x.cat||"sonst")===k,c)).join("")}</div>
  <div class="card mt8"><textarea class="inp" name="notiz" rows="2" maxlength="200" placeholder="Notiz (optional)">${h(x.notiz||"")}</textarea>
-  <div class="frow f-bis"><span>Bis erledigt<small class="mute block">Kommt wieder, bis du es einmal abhakst – z. B. Abo kündigen</small></span><input type="checkbox" class="tgl" name="bis" ${x.bis?"checked":""}></div>
+  <div class="frow f-bis"><span>Bis erledigt<small class="mute block">Kommt wieder, bis du es einmal abhakst – z. B. Abo kündigen</small></span><input type="checkbox" switch class="tgl" name="bis" ${x.bis?"checked":""}></div>
   <div class="frow f-vor"><span>Vorher erinnern</span><select class="inp sm2" name="vor">${[[0,"Nein"],[1,"1 Tag vorher"],[2,"2 Tage vorher"],[3,"3 Tage vorher"],[7,"1 Woche vorher"]].map(([v,l])=>`<option value="${v}" ${+(x.vor||0)===v?"selected":""}>${l}</option>`).join("")}</select></div>
   <div class="frow"><span>Automatisch abhaken</span><select class="inp sm2" name="auto">${[["","Nein"],["kcal","wenn Essen eingetragen"],["gewicht","wenn Gewicht eingetragen"]].map(([v,l])=>`<option value="${v}" ${(x.auto||"")===v?"selected":""}>${l}</option>`).join("")}</select></div>
  </div></details>

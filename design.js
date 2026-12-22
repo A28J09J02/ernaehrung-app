@@ -3,20 +3,22 @@
    Farben je Gerät in localStorage „ern_theme“ {acc, bg}. Einstellbar unter Mehr → Design. */
 "use strict";
 /* Akzentfarben: a1 = Hauptfarbe (Knöpfe, Licht, Ringe), a2 = zweite Farbe für Verläufe in Diagrammen */
-const THEMES={apple:["Apple","#0a84ff","#5e5ce6"],blau:["Blau","#3d8bff","#6a5cff"],messing:["Messing","#c2a46d","#a08a5c"],salbei:["Salbei","#8fae8b","#6f917c"],marine:["Marine","#7f9cc4","#617ea8"],tanne:["Tanne","#3f6b52","#6b8a62"],indigo:["Indigo","#6d74ff","#4f9dff"],eis:["Eisblau","#4fb6d6","#8b7bff"],violett:["Violett","#a78bfa","#f472b6"],neon:["Neon","#34d399","#22d3ee"],
+const THEMES={apple:["Apple","#0a84ff","#5e5ce6"],blau:["Blau","#3d8bff","#6a5cff"],messing:["Messing","#c2a46d","#a08a5c"],salbei:["Salbei","#8fae8b","#6f917c"],marine:["Marine","#7f9cc4","#617ea8"],tanne:["Tanne","#3f6b52","#6b8a62"],smaragd:["Smaragd","#1fa971","#1fa971"],koralle:["Koralle","#ff6a4d","#ff6a4d"],indigo:["Indigo","#6d74ff","#4f9dff"],eis:["Eisblau","#4fb6d6","#8b7bff"],violett:["Violett","#a78bfa","#f472b6"],neon:["Neon","#34d399","#22d3ee"],
  pink:["Pink","#f472b6","#a78bfa"],orange:["Orange","#fb923c","#f472b6"],gold:["Gold","#fbbf24","#fb7185"],rot:["Rot","#fb7185","#f59e0b"],weiss:["Weiß","#e5e7eb","#8b7bff"]};
-const BGS={apple:"Apple Health",applehell:"Apple hell",glas:"Glas",matt:"Matt",classic:"Classic",classichell:"Classic hell",hell:"Hell"};
+const BGS={klar:"Klar",klarhell:"Klar hell",sport:"Sport",apple:"Apple Health",applehell:"Apple hell",glas:"Glas",matt:"Matt",classic:"Classic",classichell:"Classic hell",hell:"Hell"};
+/* Neue Stile (22.12.2026): flach, ohne Leuchten und Verläufe, Leiste über die volle Breite, Tagesring in der Mitte wie bei Yazio */
+const NEU={klar:1,klarhell:1,sport:1},isNeu=()=>document.documentElement.hasAttribute("data-neu");
 /* frühere Einstellungen auf die neuen Stile abbilden */
 const BG_ALT={nacht:"glas",schwarz:"matt",grafit:"matt"};
-/* Standard: Matt mit Akzent Tanne. Einmalig (Merker „mt“) wird auch eine früher gespeicherte Wahl darauf umgestellt – danach bleibt jede Wahl bestehen. */
+/* Standard: Klar mit Akzent Smaragd (gewählt, 22.12.2026). Einmalig (Merker „nk“) wird auch eine früher gespeicherte Wahl darauf umgestellt – danach bleibt jede Wahl bestehen. */
 const themeGet=()=>{try{const raw=JSON.parse(localStorage.getItem("ern_theme")||"{}")||{};
- if(!raw.mt){raw.bg="matt";raw.acc="tanne";raw.mt=1;raw.ap=1;try{localStorage.setItem("ern_theme",JSON.stringify(raw))}catch(e){}}
- return{...raw,acc:raw.acc||"tanne",bg:BG_ALT[raw.bg]||raw.bg||"matt"}}catch(e){return{acc:"tanne",bg:"matt"}}};
+ if(!raw.nk){raw.bg="klar";raw.acc="smaragd";raw.mt=1;raw.ap=1;raw.nk=1;try{localStorage.setItem("ern_theme",JSON.stringify(raw))}catch(e){}}
+ return{...raw,acc:raw.acc||"smaragd",bg:BG_ALT[raw.bg]||raw.bg||"klar"}}catch(e){return{acc:"smaragd",bg:"klar"}}};
 function themeApply(t){t=t||themeGet();const a=THEMES[t.acc]||THEMES.tanne,r=document.documentElement;
  r.style.setProperty("--a1",a[1]);r.style.setProperty("--a2",a[2]);r.dataset.bg=BGS[t.bg]?t.bg:"matt";
  /* data-ah = einer der beiden Apple-Health-Stile, data-acc = gewählte Akzentfarbe (färbt dort das Farblicht oben) */
- r.toggleAttribute("data-ah",r.dataset.bg==="apple"||r.dataset.bg==="applehell");r.dataset.acc=THEMES[t.acc]?t.acc:"tanne";
- const m=document.querySelectorAll('meta[name="theme-color"]');m.forEach(x=>x.setAttribute("content",r.dataset.bg==="hell"||r.dataset.bg==="applehell"?"#f2f2f7":r.dataset.bg==="glas"?"#02030a":r.dataset.bg==="classic"?"#141311":r.dataset.bg==="classichell"?"#f3eee5":"#000000"));
+ r.toggleAttribute("data-ah",r.dataset.bg==="apple"||r.dataset.bg==="applehell");r.dataset.acc=THEMES[t.acc]?t.acc:"tanne";r.toggleAttribute("data-neu",!!NEU[r.dataset.bg]);
+ const m=document.querySelectorAll('meta[name="theme-color"]');m.forEach(x=>x.setAttribute("content",r.dataset.bg==="klar"?"#0e0f11":r.dataset.bg==="klarhell"?"#f4f5f6":r.dataset.bg==="hell"||r.dataset.bg==="applehell"?"#f2f2f7":r.dataset.bg==="glas"?"#02030a":r.dataset.bg==="classic"?"#141311":r.dataset.bg==="classichell"?"#f3eee5":"#000000"));
  /* Statusleiste: im Stil „Apple Health“ durchsichtig (Farblicht reicht bis oben, weiße Uhrzeit), sonst normal */
  const sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');if(sb)sb.setAttribute("content",r.dataset.bg==="apple"?"black-translucent":"default")}
 function themeSet(p){const t={...themeGet(),...p};try{localStorage.setItem("ern_theme",JSON.stringify(t))}catch(e){}themeApply(t)}
@@ -116,13 +118,14 @@ function designCard(){const t=dsCur();
  <div class="dsl">Akzentfarbe</div><div class="sw8">${Object.entries(THEMES).map(([k,[l,a1,a2]])=>`<button class="swt${t.acc===k?" on":""}" data-ds-acc="${k}" style="--s1:${a1};--s2:${a2}" aria-label="${l}"><i></i><span>${l}</span></button>`).join("")}</div>
  <div class="dsl">Stil</div><div class="bgsel">${Object.entries(BGS).map(([k,l])=>`<button data-ds-bg="${k}" class="bgo bg-${k}${t.bg===k?" on":""}"><i></i><span>${l}</span></button>`).join("")}</div>
  ${DSP?`<div class="dsprev"><button class="btn w" data-ds-look="1">${ic("grid")}App mit dieser Vorschau ansehen</button><div class="dsrow"><button class="btn p" data-ds-ok="1">Übernehmen</button><button class="btn" data-ds-no="1">Verwerfen</button></div></div>`:""}
+ <label class="frow" style="margin-top:10px"><span>Haptik<small class="mute block">Leichter Tick bei jedem Knopf. Bleibt es still: iPhone-Einstellungen → Töne & Haptik → Systemhaptik einschalten.</small></span><input type="checkbox" switch class="tgl" data-hapt="1" ${typeof hpOn==="function"&&!hpOn()?"":"checked"}></label>
  <p class="s mute" style="margin:10px 0 0">Gilt für dieses Gerät. Auswahl = Vorschau, erst „Übernehmen“ speichert. Die Farbe färbt Knöpfe, Ringe, Diagramme und das Licht in der unteren Leiste.</p></div>`}
 function openDesign(){if(typeof closeDrawer==="function")closeDrawer();const sh=document.getElementById("sheet");sh.classList.add("on");
  sh.innerHTML=`<div class="top"><button class="ib" data-close="1" aria-label="Schließen">${ic("x")}</button><h1>Design</h1><span style="min-width:44px"></span></div><main>${designCard()}</main>`}
 function dsBar(on){let b=document.getElementById("dsBar");if(!on){if(b)b.remove();return}
  if(!b){b=document.createElement("div");b.id="dsBar";document.body.appendChild(b)}
  b.innerHTML=`<span>Design-Vorschau</span><button class="btn sm p" data-ds-ok="1">Übernehmen</button><button class="btn sm" data-ds-no="1">Verwerfen</button><button class="btn sm" data-ds-back="1">Ändern</button>`}
-function dsEnd(keep){if(DSP){if(keep)themeSet(DSP.cur);else themeApply(DSP.orig)}DSP=null;dsBar(false);if(typeof placeLamp==="function")placeLamp()}
+function dsEnd(keep){if(DSP){if(keep)themeSet(DSP.cur);else themeApply(DSP.orig)}DSP=null;dsBar(false);if(typeof render==="function")render();if(typeof placeLamp==="function")placeLamp()}
 document.addEventListener("click",ev=>{
  if(ev.target.closest("[data-design]"))return openDesign();
  if(ev.target.closest("[data-ds-ok]")){dsEnd(true);const b=document.getElementById("dsBox");if(b)b.outerHTML=designCard();else openDesign();return}
@@ -131,21 +134,23 @@ document.addEventListener("click",ev=>{
  if(ev.target.closest("[data-ds-back]")){openDesign();dsBar(false);dsBar(true);return}
  const x=ev.target.closest("[data-ds-acc],[data-ds-bg]");if(!x)return;
  if(!DSP){const o=themeGet();DSP={orig:o,cur:o}}
- let p;if(x.dataset.dsAcc)p={acc:x.dataset.dsAcc};else{const b=x.dataset.dsBg,cur=DSP.cur,F=k=>k==="classic"||k==="classichell"?"c":k==="apple"||k==="applehell"?"a":"o",nf=F(b),of=F(cur.bg);
-  p=nf!==of?{bg:b,acc:nf==="a"?"apple":nf==="c"?(b==="classic"?"messing":"tanne"):"blau"}:{bg:b}}
- DSP.cur={...DSP.cur,...p};themeApply(DSP.cur);
+ let p;if(x.dataset.dsAcc)p={acc:x.dataset.dsAcc};else{const b=x.dataset.dsBg,cur=DSP.cur,F=k=>k==="classic"||k==="classichell"?"c":k==="apple"||k==="applehell"?"a":k==="sport"?"s":NEU[k]?"k":"o",nf=F(b),of=F(cur.bg);
+  p=nf!==of?{bg:b,acc:b===themeGet().bg?themeGet().acc:nf==="k"?"smaragd":nf==="s"?"koralle":nf==="a"?"apple":nf==="c"?(b==="classic"?"messing":"tanne"):"blau"}:{bg:b}}
+ DSP.cur={...DSP.cur,...p};themeApply(DSP.cur);if(typeof render==="function"&&document.getElementById("sheet").classList.contains("on"))render();
  const b=document.getElementById("dsBox");if(b)b.outerHTML=designCard();if(typeof placeLamp==="function")placeLamp()});
 
 /* ---------- Haptisches Feedback ----------
    Android: navigator.vibrate. iPhone (Safari/Home-Bildschirm-App) kennt vibrate nicht – dort löst ein unsichtbarer
-   Schalter (<input switch>, iOS 17.4+) beim Antippen den gleichen leichten Tick aus wie ein echter Schalter.
+   Schalter (<input switch>, iOS 17.4 bis 26.4) beim Antippen den gleichen leichten Tick aus wie ein echter Schalter.
+   Ab iOS 26.5 sperrt Apple das per Code – dort ticken die Knöpfe über gefuehl.js (label.hlb).
    Nur direkt aus einem Tipp heraus; schlägt es fehl, passiert still nichts. Abschaltbar: localStorage ern_haptik = "0". */
 function haptic(){try{if(localStorage.getItem("ern_haptik")==="0")return;haptic.t=Date.now();
  if(navigator.vibrate){navigator.vibrate(10);return}
  let l=document.getElementById("hpt");
  if(!l){l=document.createElement("label");l.id="hpt";l.setAttribute("aria-hidden","true");l.style.cssText="position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none";l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(l)}
  l.click()}catch(e){}}
-/* Wo es sinnvoll ist: Abhaken, untere Leiste, Haupt-Knöpfe, Umschalter, Kategorien, Mahlzeit „+“ */
-document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".tabs button,.tdc,[data-gym],.tdfold>.tdh,.btn.p,.seg button,[data-ds-ok],[data-planorig],.mplus,[data-day],.chip2,.drawer .it,[data-mopen] .mpl,.qb,.units button,.qs button,[data-fav],[data-open],[data-zrad]"))haptic()},true);
+/* Jeder Knopf gibt einen leichten Tick (22.12.2026, vorher nur ausgewählte) */
+document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest||t.closest(".hlb"))return; /* .hlb: iPhone, der Knopf tickt selbst (gefuehl.js) */
+ if(t.closest("button,[role=button],[data-mopen],[data-open],.gztap,summary"))haptic()},true);
 /* Erfolg (Essen eingetragen, gespeichert): doppelter Tick wie bei Yazio – aufgerufen aus toast() */
 function hapticOk(){if(Date.now()-(haptic.t||0)>60)haptic();setTimeout(haptic,130)}

@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KingStats"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=3d222a0"></script>
+<script src="design.js?v=f403c3f"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1116,21 +1116,144 @@ details.more summary,.btn:not(.p):not(.d),.lnk2,.tdsort,.gzadj,:root .tabs butto
 .mute,.mtx small,.mac small,.kc small,.kv .mute,.drow .mute{color:color-mix(in srgb,var(--mute) 75%,var(--ink))}
 .kv b,.mac b,.kc b,.mtx small,.drow b{font-variant-numeric:tabular-nums}
 .tabs{--gl-bg:color-mix(in srgb,var(--card,#1c1c1e) 90%,transparent)}
+/* 22.12.2026: Haptik-Fläche in jedem Knopf (gefuehl.js) */
+:where([data-hp]){position:relative}
+label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;cursor:pointer}
+.hsw{position:absolute;left:0;top:0;width:auto;height:auto;margin:0;opacity:0;pointer-events:none}
+[data-hp] :is(button,[role=button]){z-index:2}:where([data-hp]) :where(button,[role=button]){position:relative}
+/* Knöpfe mit vergrößerter Tippfläche: Haptik-Fläche genauso groß */
+.tdc>label.hlb{inset:-12px -8px}:is(.hint .lnk,.res .pl,.tdsort,.btn.sm,.calttl)>label.hlb{inset:-7px}
+:disabled>.hlb,[data-nohp] .hlb{display:none!important}
+/* Knöpfe federn beim Drücken und kommen weich zurück (Wischzeilen ausgenommen, die nutzen transform selbst) */
+.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.dgr,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib{transition:transform .34s cubic-bezier(.3,1.7,.5,1),opacity .2s,background .2s,color .2s}
+:is(.btn,.mpl,.mpb,.plus,.qb,.res,.agn,.sgc,.dgr,.zb,.streak,.today,.cpy,.mact button,.seg button,.units button,.cal button,.gztap,.wgl button,.ib):active{transition-duration:.07s;opacity:.85}
+:is(.mpl,.mpb,.plus,.qb,.zb,.wgl button,.ib,.cal button):active{transform:scale(.88)}:is(.res,.agn,.dgr,.cpy,.btn.w):active{transform:scale(.975)}:is(.sgc,.mact button,.units button):active{transform:scale(.94)}
+/* Tagesgruß */
+.dgr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:2px 6px 14px;font-size:15px;line-height:1.35}
+.dgr>span{flex:1;min-width:0}.dgr .dgh{display:block;font-size:22px;font-weight:750;letter-spacing:-.02em;margin-bottom:2px}.dgr>span>span{color:color-mix(in srgb,var(--mute) 75%,var(--ink))}.dgr>span>span b{color:var(--ink);font-weight:650}
+.dgr>.ic{width:18px;height:18px;color:var(--mute);flex:none}
+/* „Wie gestern“ */
+.agn{display:flex;align-items:center;gap:10px;width:calc(100% - 62px);margin:-4px 0 12px 62px;padding:9px 12px;min-height:44px;border:1px solid var(--edge,var(--line));border-radius:14px;background:var(--fill,var(--grid));color:var(--ink);text-align:left;font-size:14px;font-weight:600}
+.agn>.ic{width:17px;height:17px;flex:none;color:var(--acct,var(--acc))}.agn>span{flex:1;min-width:0}.agn small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agn>b{white-space:nowrap;font-size:13.5px}
+.agn+.mrw{border-top:1px solid var(--grid)}
+/* Vorschläge nach Uhrzeit */
+.sgs{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 6px;scroll-snap-type:x proximity;scroll-padding-left:16px;overscroll-behavior-x:contain}
+.sgc{flex:none;width:138px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--edge,var(--line));border-radius:18px;background:var(--cardbg,var(--card));color:var(--ink);padding:12px}
+.sgc b{font-size:14.5px;line-height:1.25;height:2.5em;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sgc small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgc>span{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:13.5px;font-weight:600}.sgc i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:500;line-height:1}
+.sgc.added,.again.added{border-color:var(--g)!important}.sgc.added i{background:var(--g);font-size:0;animation:tpop .45s cubic-bezier(.3,1.6,.5,1)}.sgc.added i::after{content:"✓";font-size:16px;font-weight:800}
+.again.added{background:color-mix(in srgb,var(--g) 30%,transparent)!important;animation:tpop .45s cubic-bezier(.3,1.6,.5,1)}
+#sheet:has(#bask) main{padding-bottom:96px}#bask{z-index:6;animation:cin .3s cubic-bezier(.2,.85,.25,1)}
+/* Wasser */
+.was h2 small b{color:var(--ink)}.wgl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px 4px}.wgl button{border:0;background:none;padding:6px 0;position:relative;display:grid;place-items:center;min-height:44px}
+.wgl svg{width:100%;max-width:30px;height:auto;display:block;overflow:visible}.wgl .wo{fill:none;stroke:color-mix(in srgb,var(--mute) 70%,transparent);stroke-width:1.6;stroke-linejoin:round}
+.wgl .wf{fill:#4aa8e8;transform-origin:50% 100%;transform-box:fill-box;transform:scaleY(0);opacity:0}.wgl .on .wf{transform:none;opacity:1}.wgl .on .wo{stroke:#4aa8e8}
+.wgl .fil .wf{animation:wfil .5s var(--dl,0ms) cubic-bezier(.2,.9,.3,1.1) backwards}@keyframes wfil{from{transform:scaleY(0);opacity:.4}}
+.wgl i{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);text-align:center;font-style:normal;font-size:17px;font-weight:600;color:var(--mute)}.wasb{margin-top:10px}.wasb i{background:#4aa8e8}
+/* Meilensteine */
+.erg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center}.erg div{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.42}.erg div.on{opacity:1}
+.erg i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--fill,var(--grid));border:1px solid var(--edge,var(--line));margin-bottom:4px}.erg .on i{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);color:var(--c)}
+.erg .ic{width:23px;height:23px}.erg b{font-size:13px;font-weight:650}.erg small{font-size:11.5px;color:var(--mute)}
+.konf{position:fixed;inset:0;z-index:520;pointer-events:none;overflow:hidden}.konf i{position:absolute;display:block;will-change:transform}
+#feier{position:fixed;inset:0;z-index:510;display:grid;place-items:center;padding:28px;background:rgba(0,0,0,.62);opacity:0;transition:opacity .25s}#feier.on{opacity:1}
+.fcd{width:min(100%,330px);background:var(--card2,var(--card));color:var(--ink);border:1px solid var(--edge,var(--line));border-radius:30px;padding:28px 22px 20px;text-align:center;transform:translateY(24px) scale(.9);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}#feier.on .fcd{transform:none}
+.fcd>i{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border:2px solid color-mix(in srgb,var(--c) 60%,transparent)}.fcd>i .ic{width:44px;height:44px}
+.fcd small{color:var(--mute);font-size:13px}.fcd>b{display:block;font-size:27px;letter-spacing:-.02em;line-height:1.2}.fcd p{margin:6px 0 20px;color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){.wgl .fil .wf,.sgc.added i,.again.added,#bask{animation:none}#feier,.fcd{transition:none}}
+.more summary>.ic,.mdet2 summary>.ic{width:15px;height:15px;margin-left:4px;vertical-align:-2px;transition:transform .25s}details[open]>summary>.ic:last-child{transform:rotate(90deg)}
+.zus .ztx .ic{color:var(--mute)}
+/* ===================================================================================================
+   Neue Stile (22.12.2026): „Klar“, „Klar hell“, „Sport“ – weg vom Leucht-Look: flache Flächen, eine Akzentfarbe, keine Verläufe,
+   klare Schrift-Hierarchie, Leiste über die volle Breite, Listen wie in echten iPhone-Apps. Gilt über :root[data-neu] (design.js: NEU).
+   =================================================================================================== */
+:root[data-neu]{--glow:none;--sh-card:none;--gl-sh:none;--rad:18px;--cardbg:linear-gradient(var(--card),var(--card));--gl-blur:blur(22px) saturate(1.5);--on:#fff}
+:root[data-bg="klar"]{--bg:#0e0f11;--card:#1a1c1f;--card2:#25282c;--ink:#f4f5f6;--mute:#9a9fa6;--line:rgba(255,255,255,.08);--grid:rgba(255,255,255,.08);--fill:#25282c;--edge:transparent;--trk:rgba(255,255,255,.09);
+ --gl-bg:rgba(18,19,22,.9);--gl-brd:transparent;--g:#3ccf8e;--y:#f3b63f;--r:#f2685f;--p:#8f8cf0;--c:#f2a03d;--f:#4db3e6;--wm:color-mix(in srgb,var(--mc) 20%,var(--card));color-scheme:dark}
+:root[data-bg="klarhell"]{--bg:#f4f5f6;--card:#fff;--card2:#fff;--ink:#17191c;--mute:#6d737b;--line:rgba(20,24,28,.09);--grid:#e9ebed;--fill:#eef0f2;--edge:transparent;--trk:#e9ebed;
+ --gl-bg:rgba(255,255,255,.92);--gl-brd:transparent;--g:#189a62;--y:#c9820a;--r:#d9453c;--p:#6a63d9;--c:#dd7a12;--f:#1f8fc9;--wm:color-mix(in srgb,var(--mc) 16%,#fff);color-scheme:light}
+:root[data-bg="sport"]{--bg:#000;--card:#000;--card2:#17181a;--ink:#fff;--mute:#8e9299;--line:rgba(255,255,255,.16);--grid:rgba(255,255,255,.1);--fill:#17181a;--edge:transparent;--trk:#1f2023;--rad:0px;
+ --gl-bg:rgba(0,0,0,.92);--gl-brd:transparent;--g:#4fd07f;--y:#ffc043;--r:#ff5147;--p:#fff;--c:#fff;--f:#fff;--wm:transparent;color-scheme:dark}
+:root[data-neu]{--acct:color-mix(in srgb,var(--acc) 82%,#fff)}:root[data-bg="klarhell"]{--acct:color-mix(in srgb,var(--acc) 82%,#000)}
+:root[data-neu] body{background:var(--bg)}:root[data-neu] body::before{display:none}
+:root[data-neu] body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+/* Flächen */
+:root[data-neu] :is(.card,.tile,.hint,.dnav,.res,.mact button,.btn.idee,.btn.dis,.mcard,.mtile,.mhero,.mgrid,.sgc,.tdhero,.hint.acc,.gzsum){background:var(--card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-neu] :is(.card,.mtile,.tile)::before,:root[data-neu] .card::after{display:none!important}
+:root[data-neu] :is(.card,.mcard,.hint,.mhero,.mgrid,.res){border-radius:var(--rad)}
+:root[data-neu] :is(.sumg div,.wkt div,.nut div,.gzadj,.lblhint,.cpy,.agn){background:var(--fill);border:0}
+:root[data-neu] .sheet :is(.nut div){background:var(--card)}
+/* Schrift: Zahlen ruhig und bündig, Überschriften wie in iOS */
+:root[data-neu] .card h2{font-size:17px;font-weight:650;letter-spacing:-.015em}:root[data-neu] .sec{font-size:15px;font-weight:650;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:24px 2px 10px}
+:root[data-neu] .lt h2{font-size:32px;font-weight:750;letter-spacing:-.025em}
+/* Kopf und Leiste wie in einer nativen App: volle Breite, feine Linie, kein Lichtkegel */
+:root[data-neu] .tabs{left:0;right:0;bottom:0;max-width:none;border:0;border-top:.5px solid var(--line);border-radius:0;padding:5px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:none;background:var(--gl-bg);overflow:visible}
+:root[data-neu] .tabs button{font-size:10.5px;font-weight:550;padding:5px 0 3px;border-radius:12px}:root[data-neu] .tabs button.on{color:var(--acct)}:root[data-neu] .tabs button.on svg{filter:none;stroke-width:2.3}
+:root[data-neu] .lamp{display:none}:root[data-neu] .tabs .bdg{box-shadow:0 0 0 2px var(--bg);background:var(--r)!important;color:#fff;top:1px}
+:root[data-neu] .top .ib:not(.glassb){color:var(--ink)}:root[data-neu] .glassb{background:var(--fill);border:0;box-shadow:none;color:var(--ink)}
+:root[data-neu] .top .avt{display:none}:root[data-neu] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}:root[data-neu] body.scrolled .top{background:var(--gl-bg);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+:root[data-neu] .streak{background:none;border:0;color:var(--c);padding:5px 8px}:root[data-neu] .streak.off{color:var(--mute);background:none}
+/* Garmin-Stand nur zeigen, wenn etwas ist (offline, lädt, wartet) – sonst wirkt es wie eine Webseiten-Statuszeile */
+:root[data-neu] .stat:not(.w):not(:has(.spin)){display:none}
+/* Knöpfe: einfarbig, weiße Schrift */
+:root[data-neu] :is(.btn.p,.mpl,.plus,.res .pl,.today,.sgc i,.fab){background:var(--acc)!important;color:var(--on)!important;box-shadow:none!important;border:0}
+:root[data-neu] .btn{border-radius:14px}:root[data-neu] .btn:not(.p):not(.d){background:var(--fill);border:0;color:var(--ink)}:root[data-neu] .sheet .btn:not(.p):not(.d),:root[data-neu] main>.btn:not(.p):not(.d),:root[data-neu] main>.row .btn:not(.p):not(.d){background:var(--card)}
+:root[data-neu] .btn:not(.p):not(.d)>.ic{color:var(--acct)}
+:root[data-neu] .mpl{width:36px;height:36px;font-size:22px;font-weight:400}
+:root[data-neu] .seg{background:var(--fill);border:0;border-radius:11px;padding:2px}:root[data-neu] .seg button{border-radius:9px;color:var(--ink)}:root[data-neu] .seg button.on{background:color-mix(in srgb,var(--ink) 16%,var(--fill));box-shadow:none;color:var(--ink)}
+:root[data-bg="klarhell"] .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+:root[data-neu] .tgl:checked,:root[data-neu] .tg input[type=checkbox]:checked{box-shadow:none;background:var(--g)}
+:root[data-neu] .inp{background:var(--fill);border:0;border-radius:12px}:root[data-neu] main>.inp{background:var(--card)}:root[data-neu] .inp:focus{outline-width:1.5px}
+:root[data-neu] :is(.qs button,.chip2,.amt .units button){background:var(--fill);border:0;color:var(--ink);box-shadow:none}:root[data-neu] :is(.qs button.on,.chip2.on,.amt .units button.on){background:var(--acc);color:var(--on)}:root[data-neu] .amt .units button.on small{color:inherit}
+:root[data-neu] .qb{border:0;background:var(--fill);color:var(--ink)}
+:root[data-neu] .cal button{background:var(--fill);border:0;color:var(--ink);box-shadow:none}:root[data-neu] .cal button.g{background:var(--g);color:#fff}:root[data-neu] .cal button.n{background:color-mix(in srgb,var(--g) 55%,#000);color:#fff}:root[data-neu] .cal button.y{background:var(--y);color:#fff}:root[data-neu] .cal button.r{background:var(--r);color:#fff}
+/* Symbole ohne Bläschen */
+:root[data-neu] .ct>.ic{padding:0;border:0!important;background:none!important;width:20px;height:20px;color:var(--mute)!important}
+:root[data-neu] :is(.gbub,.gzpi,.cico){border:0;box-shadow:none!important}
+:root[data-neu] .drawer{border:0;border-radius:0;background:var(--bg)}:root[data-neu] .drawer button.it svg{color:var(--mute)}:root[data-neu] .drawer button.it.on{background:var(--fill);box-shadow:none}:root[data-neu] .drawer button.it.on svg{color:var(--acct)}:root[data-neu] .drawer .ttl .ic{filter:none}
+:root[data-neu] .sheet{background:var(--bg)}:root[data-neu] .sheet .top{background:var(--bg)}
+:root[data-neu] .toast{background:var(--card2);color:var(--ink);border:0;box-shadow:0 8px 30px rgba(0,0,0,.28)}:root[data-neu] .toast button{color:var(--acct)}
+/* Tagesring in der Mitte */
+.hy{justify-content:space-between;gap:6px}.hero.hy>svg{width:min(47vw,190px);margin:0 auto}.hy .hys{flex:1;text-align:center;min-width:0}.hy .hys b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.hy .hys span{font-size:12.5px;color:var(--mute)}
+.hy .rfx{left:0;right:0;width:auto;top:-12px}.hyc{text-align:center;margin:6px 0 0}.hero.kvo{margin:4px 0 10px}
+:root[data-neu] .hero circle{stroke-width:8}:root[data-neu] .gring[stroke^="url"]{stroke:var(--acc)}:root[data-neu] .hero .gring{filter:none!important}:root[data-neu] .hy svg text:first-of-type{font-size:23px;font-weight:700;letter-spacing:-.03em}:root[data-neu] .hy svg text+text{font-size:9.5px}
+:root[data-neu] .mac{gap:16px;margin-top:20px;text-align:center}:root[data-neu] .mac small{font-size:12.5px}:root[data-neu] .mac b{font-size:14px;font-weight:600}:root[data-neu] .bar{height:5px;background:var(--trk)}
+/* Aufklapp-Zeilen wie Listenzeilen */
+:root[data-neu] details.more{margin:0;border-top:.5px solid var(--line)}:root[data-neu] .mac+details.more{margin-top:18px}:root[data-neu] details.more>summary{display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-weight:500;font-size:15px;padding:13px 0}:root[data-neu] details.more>summary>.ic{color:var(--mute)}
+:root[data-neu] .card.tagk{padding-bottom:4px}
+/* Mahlzeiten: jede mit eigener Farbe */
+.m-fr{--mc:#f0a02c}.m-mi{--mc:#ea6a47}.m-ab{--mc:#6f7be6}.m-sn{--mc:#35a86e}
+:root[data-neu] .mic{width:48px;height:48px}:root[data-neu] .mic svg:not(.ic){width:48px;height:48px}:root[data-neu] .mic i{inset:6px;border-radius:50%;background:var(--wm);color:var(--mc)}:root[data-neu] .mic i .ic{width:20px;height:20px}:root[data-neu] .mic .gring{stroke-width:7;filter:none!important}:root[data-neu] .mic .gring[stroke^="url"]{stroke:var(--mc)}:root[data-neu] .mic>svg circle:first-child{stroke:var(--trk);stroke-width:7}
+:root[data-neu] .mrw+.mrw,:root[data-neu] .agn+.mrw{border-top:.5px solid var(--line)}:root[data-neu] .mtx b{font-size:16.5px;font-weight:600}
+:root[data-neu] .mhero{height:120px}
+:root[data-neu] .dgr{padding:4px 2px 16px}:root[data-neu] .dgr .dgh{font-size:26px}
+:root[data-neu] .res{padding:13px 14px;margin-bottom:8px}:root[data-neu] .res .again{background:var(--fill);border:0;color:var(--ink)}
+:root[data-neu] .whl .wb{border:0}:root[data-neu] .mgo{background:linear-gradient(transparent,var(--bg) 35%)}
+:root[data-neu] .t-n,:root[data-neu] .wkbar{background:var(--trk)}
+:root[data-neu] .gzrl i{box-shadow:none}:root[data-neu] .gzadj{color:var(--ink);background:var(--fill)}
+[data-ent] span+span{white-space:nowrap}:root[data-neu] .spk2 path{stroke:var(--mute)}
+/* Sport: keine Kästen, große Zahlen, Linien statt Flächen */
+:root[data-bg="sport"] #app>main>:is(.card,.hint):not(.mcard){padding:20px 2px;margin:0;border-top:1px solid var(--line)!important}:root[data-bg="sport"] .card.tagk{border-top:0!important;padding-top:4px}
+:root[data-bg="sport"] :is(.hy svg text:first-of-type){font-size:29px;font-weight:800;letter-spacing:-.05em}:root[data-bg="sport"] .hy .hys b{font-size:25px;font-weight:800;letter-spacing:-.04em}:root[data-bg="sport"] .hero circle{stroke-width:5}
+:root[data-bg="sport"] :is(.wt b,.kp b,.mcb b,.mdh b,.gzk b,.lt h2,.dgr .dgh){font-weight:800;letter-spacing:-.045em}:root[data-bg="sport"] .dgr .dgh{font-size:32px}
+:root[data-bg="sport"] .mic i{color:var(--ink)}:root[data-bg="sport"] .mic .gring[stroke^="url"]{stroke:var(--acc)}:root[data-bg="sport"] :is(.btn,.seg,.seg button,.inp,.mpl){border-radius:6px}:root[data-bg="sport"] .bar,:root[data-bg="sport"] .bar i{border-radius:0;height:4px}
+:root[data-bg="sport"] :is(.sheet .inp,.sheet main>.btn:not(.p):not(.d),.sheet main>.row .btn:not(.p):not(.d),.sheet .nut div,.res,.sgc,.mcard,.sheet .card,.mgrid,.mhero,.mact button){background:#121315!important;border-radius:6px}
+.bg-klar i{background:linear-gradient(180deg,#0e0f11 0 30%,#1a1c1f 30%)}.bg-klarhell i{background:linear-gradient(180deg,#f4f5f6 0 30%,#fff 30%);border-color:rgba(0,0,0,.1)}.bg-sport i{background:linear-gradient(180deg,#000 0 68%,#ff6a4d 68% 74%,#000 74%)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=3d222a0"></script>
-<script src="todos.js?v=3d222a0"></script>
-<script src="gesund.js?v=3d222a0"></script>
-<script src="lauf.js?v=3d222a0"></script>
-<script src="mpkern.js?v=3d222a0"></script>
-<script src="prognose.js?v=3d222a0"></script>
-<script src="mitteilungen.js?v=3d222a0"></script>
-<script src="suche.js?v=3d222a0"></script>
-<script src="gefuehl.js?v=3d222a0"></script>
+<script src="kern.js?v=f403c3f"></script>
+<script src="todos.js?v=f403c3f"></script>
+<script src="gesund.js?v=f403c3f"></script>
+<script src="lauf.js?v=f403c3f"></script>
+<script src="mpkern.js?v=f403c3f"></script>
+<script src="prognose.js?v=f403c3f"></script>
+<script src="mitteilungen.js?v=f403c3f"></script>
+<script src="suche.js?v=f403c3f"></script>
+<script src="gefuehl.js?v=f403c3f"></script>
+<script src="plus.js?v=f403c3f"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1143,7 +1266,7 @@ let CFG=LS.get("cfg",{token:"",repo:"A28J09J02/garmin-dashboard",branch:"main"})
 let C=LS.get("cache",{profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,ts:0});
 /* Zeitpunkt der letzten Prüfung getrennt gemerkt: „nichts geändert“ schreibt nicht mehr den ganzen Zwischenstand (≈1 MB) neu (16.12.2026) */
 C.ts=Math.max(C.ts||0,LS.get("cache_ts",0));
-let Q=LS.get("queue",[]);
+let Q=LS.get("queue",[]);if(!Array.isArray(Q))Q=[];
 /* Datenstand-Zähler: steigt bei jeder Änderung an C – Reiterwechsel ohne Änderung rechnen Ausgleich/Streak nicht neu (16.12.2026) */
 let REV=0;
 let BLS=null;
@@ -1153,7 +1276,11 @@ let BLS=null;
 function saveCNow(){clearTimeout(saveC.t);saveC.t=0;if(LS.set("cache",C))return;
  const keep=EK.add(TODAY(),-62).slice(0,7),months={};for(const m in C.months)if(m>=keep)months[m]=C.months[m];
  if(!LS.set("cache",{...C,months}))console.warn("Cache voll")}
-const saveC=()=>{REV++;if(!saveC.t)saveC.t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(saveCNow)},400)},saveQ=()=>LS.set("queue",Q);
+const saveC=()=>{REV++;if(!saveC.t)saveC.t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(saveCNow)},400)},
+ /* Warteschlange = noch nicht hochgeladene Einträge. Ist der Gerätespeicher voll, weicht zuerst die Kopie der alten Daten (liegt ja im Repo),
+    nie die Warteschlange (22.12.2026) */
+ saveQ=()=>{if(LS.set("queue",Q))return true;try{localStorage.removeItem("ern_cache")}catch(e){}const ok=LS.set("queue",Q);saveCNow();
+  if(!ok)toast("Speicher auf dem iPhone ist voll – bitte kurz online bleiben, damit alles hochgeladen wird",6000);return ok};
 addEventListener("pagehide",()=>{if(saveC.t)saveCNow()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&saveC.t)saveCNow()});
 const $=id=>document.getElementById(id),h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1210,7 +1337,10 @@ async function ghGet(path,accept){const k="et:"+(accept?"r":"j")+path;let c=null
  const t=await r.text(),e=r.headers.get("ETag");if(e&&t.length<4e6)KV.set(k,JSON.stringify({e,b:t}));return{status:200,text:t}}
 async function getJson(file){const r=await ghGet(`/contents/${file}?ref=${CFG.branch}`);
  if(r.status===404)return{data:null,sha:null};if(r.status!==200)throw new Error("GitHub "+r.status);
- const j=JSON.parse(r.text);return{data:j.content?JSON.parse(b64d(j.content)):null,sha:j.sha}}
+ const j=JSON.parse(r.text);
+ /* Dateien über 1 MB liefert GitHub hier ohne Inhalt – dann roh holen. Sonst hielte flush() die Datei für leer und überschriebe sie (22.12.2026) */
+ if(!j.content&&j.size>0){const v=await getRaw(file);if(v==null)throw new Error("Inhalt fehlt: "+file);return{data:v,sha:j.sha}}
+ return{data:j.content?JSON.parse(b64d(j.content)):null,sha:j.sha}}
 async function getRaw(file){const r=await ghGet(`/contents/${file}?ref=${CFG.branch}`,"application/vnd.github.raw+json");
  if(r.status===404)return null;if(r.status!==200)throw new Error("GitHub "+r.status);return JSON.parse(r.text)}
 async function put(file,data,sha,msg){const r=await gh(`/contents/${file}`,{method:"PUT",body:JSON.stringify({message:msg,branch:CFG.branch,
@@ -1225,6 +1355,7 @@ function apply(obj,op){
  if(op.t==="waage")return tdApplyW(obj,op);
  if(op.t==="zus"){const o={...(obj||{})},tg={...(o.tage||{})},rad=Math.max(0,Math.round(+op.rad||0)),kcal=Math.max(0,Math.round(+op.kcal||0));
   if(rad||kcal)tg[op.d]={rad,kcal};else delete tg[op.d];o.tage=tg;if(!o.info)o.info="Zusatz-Verbrauch je Tag (KingStats): rad = Fahrten „Rad zur Arbeit“, kcal = von Hand";return o}
+ if(op.t==="wasser"){const o={...(obj||{})},n=Math.max(0,Math.min(40,Math.round(+op.n||0)));if(n)o[op.d]=n;else delete o[op.d];return o}
  if(op.t==="gym"){const o={...(obj||{})},L=new Set(o[op.d]||[]);op.v?L.add(op.k):L.delete(op.k);if(L.size)o[op.d]=[...L];else delete o[op.d];return o}
  if(op.t==="food"||op.t==="fooddel"){const o=obj||{items:[]},it=(o.items||[]).filter(x=>x.id!==(op.t==="food"?op.item.id:op.id));
   if(op.t==="food")it.push(op.item);return{...o,items:it}}
@@ -1239,25 +1370,30 @@ function local(path,op){REV++;
  else if(path===P_ZIEL)C.ziele=apply(C.ziele,op);
  else if(path===P_GYM)C.gym=apply(C.gym,op);
  else if(path===P_ZUS)C.zus=apply(C.zus,op);
+ else if(path===P_WAS)C.wasser=apply(C.wasser,op);
  else{const m=path.slice(-12,-5);C.months[m]=apply(C.months[m]||{},op)}}
-function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else C.months[path.slice(-12,-5)]=v||{};
+function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else C.months[path.slice(-12,-5)]=v||{};
  for(const x of Q)if(x.path===path)local(path,x.op)}
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
  if("d" in op&&!/^\d{4}-\d\d-\d\d$/.test(op.d||"")){console.warn("Ungültiges Datum beim Speichern",op.d);const d=/^\d{4}-\d\d-\d\d$/.test(cur)?cur:TODAY();op={...op,d};path=pMonth(d)}
+ /* Schutz: keine kaputten Zahlen ins Tagebuch (ein „NaN“ würde Tagessumme, Ausgleich und Streak mitreißen) */
+ if(op.e&&op.e.n){const n={};for(const k in op.e.n){const v=op.e.n[k];n[k]=v==null?null:isFinite(+v)?Math.max(0,+v):null}if(n.kcal==null||n.kcal>20000)n.kcal=Math.min(20000,n.kcal||0);op={...op,e:{...op.e,n}}}
  if(op.t==="add"&&op.d&&op.e&&op.e.n&&!noRender)FX={d:op.d,from:EK.sum(entries(op.d)).kcal,add:op.e.n.kcal||0,t:Date.now()};
  local(path,op);Q.push({path,op});saveC();saveQ();if(!noRender)render();flush();
  if(/\d{4}-\d\d\.json$/.test(path)){clearTimeout(syncZiele.t);syncZiele.t=setTimeout(syncZiele,4000)}}
 async function flush(){
  if(busy||!Q.length||!CFG.token)return;busy=true;setStatus();
- try{for(const path of [...new Set(Q.map(x=>x.path))]){const ops=Q.filter(x=>x.path===path);let ok=false;
+ /* Klemmt eine Datei, werden die anderen trotzdem hochgeladen (22.12.2026); der Fehler kommt erst am Ende */
+ let bad=null;const tried=new Set(Q.map(x=>x.path));
+ try{for(const path of tried)try{const ops=Q.filter(x=>x.path===path);let ok=false;
    for(let i=0;i<4&&!ok;i++){const{data,sha}=await getJson(path);let v=data;for(const x of ops)v=apply(v,x.op);
-    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
+    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
     ok=await put(path,v,sha,msg);if(ok){Q=Q.filter(x=>!ops.includes(x));saveQ();setFile(path,v)}}
-   if(!ok)throw new Error("Konflikt beim Speichern")}
-  saveC();if(status==="offline")status=""}
+   if(!ok)throw new Error("Konflikt beim Speichern")}catch(e){if(e.auth||e.net)throw e;bad=e;errLog("Hochladen "+path+": "+e.message)}
+  saveC();if(bad)throw bad;if(status==="offline")status=""}
  catch(e){if(e.auth){busy=false;return showSetup(e.message)}status="offline"}
- busy=false;setStatus();if(Q.length&&status!=="offline")flush()}
+ busy=false;setStatus();if(Q.length&&(status!=="offline"||(bad&&Q.some(x=>!tried.has(x.path)))))flush()}
 
 /* ===== Laden ===== */
 const trimStore=(st,days)=>{const lim=EK.add(TODAY(),-days),d={},a=[];
@@ -1292,10 +1428,10 @@ async function loadAll(){
    /* geänderte Dateien roh holen (16.12.2026): die Prüfsumme steht schon in der Ordnerliste – spart die Base64-Verpackung (≈ halbe Datenmenge) */
    J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):sha[f]?getRaw(f).then(v=>({data:v,sha:v==null?null:sha[f]})):getJson(f),
    R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
-  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),
+  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),
    ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
   const nm={};ms.forEach((m,i)=>nm[m]=mm[i].data||{});
-  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.months=nm;
+  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.months=nm;
   C.todos=td.data||{items:[],done:{},fertig:{}};C.waage=wg.data||{tage:{}};delete C.shop;
   /* erste Todos anlegen (nur wenn es noch gar keine Datei gibt) */
   const seed=!td.data&&!td.sha&&!td.kept;
@@ -1372,7 +1508,7 @@ function streaks(){const T=TODAY(),p=prof(),g=G(),memo={},has=d=>{if(!(d in memo
  /* Rekord nur über Tage bis heute – vorausgeplante Tage zählen nicht */
  const all=Object.values(C.months).flatMap(m=>Object.keys(m).filter(k=>k<=T&&m[k]&&m[k].length&&has(k))).sort();let best=0,run=0,prev=null;
  for(const k of all){run=prev&&EK.add(prev,1)===k?run+1:1;best=Math.max(best,run);prev=k}
- return{n,best:Math.max(best,n),today:has(T)}}
+ return{n,best:Math.max(best,n),today:has(T),days:all.length}}
 
 /* ===== Gerüst ===== */
 const NAV=[["Alltag",[["todos","todo","Todos"],["woche","stat","Wochenrückblick"]]],
@@ -1415,14 +1551,15 @@ function render(){
   :`<h1 class="${BIGT.includes(view)?"sm":""}${TITLE[view].length>14?" long":""}">${TITLE[view]}</h1>`;
  const right=food?streakBtn:view==="todos"?`<span style="display:flex;gap:6px"><button class="ib glassb" data-tdvoice="1" aria-label="Todos per Sprache">${svg("mic")}</button><button class="ib glassb" data-tdnew="1" aria-label="Neues Todo">${svg("plus")}</button></span>`:`<span style="min-width:44px"></span>`;
  const open=tdOpen(),on=tabOf(view);
- const oldNav=a.querySelector(".tabs");
+ const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"?flowSnap():null;
  a.innerHTML=`<div class="top"><button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>${head}${right}</div>
  <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
-  if(ob.length===nb.length&&nb.length){nb.forEach((b,i)=>{ob[i].classList.toggle("on",b.classList.contains("on"));if(ob[i].innerHTML!==b.innerHTML)ob[i].innerHTML=b.innerHTML});nn.replaceWith(oldNav)}}}
+  if(ob.length===nb.length&&nb.length){nb.forEach((b,i)=>{ob[i].classList.toggle("on",b.classList.contains("on"));const H=b.innerHTML;if(ob[i].__h!==H){ob[i].__h=H;ob[i].innerHTML=H}});nn.replaceWith(oldNav)}}}
  setStatus();placeLamp();render.lv=view;
+ flowRun(flow,!!FX);erfCheck();
  if(FX){const fx=FX;FX=null;if(view==="tag"&&cur===fx.d&&Date.now()-fx.t<4000)ringFx(fx)}}
 /* Erfolgs-Animation nach dem Eintragen (17.12.2026): Ring füllt sich vom alten Stand aus nach, Zahl zählt mit, „+N kcal“ steigt auf */
 let FX=null;
@@ -1446,28 +1583,33 @@ function vTag(sk=streaks()){
  const i=info(cur),t=i.t,pv=i.sh&&i.sh.preview,left=(pv?t.orig:t.kcal)-i.s.kcal,ka=i.has?(i.done?i.kg:(i.s.kcal<=t.kcal?"g":pv?"n":"r")):null,T=TODAY();
  const src={formel:"Formel",yazio:"Yazio",garmin:"Garmin"}[t.src];
  let o=`${cur!==T?`<button class="today" data-day="0">↩ Zurück zu heute</button>`:""}${cur>T?`<div class="fr">Vorausplanen – Einträge zählen erst an diesem Tag</div>`:""}`;
+ if(cur===T)o+=dayLine(i);
  o+=partHint(i)+cheatHint(i)+cheatNote(i)+savingHint(i)+shiftHint(i);
- if(cur===T&&!sk.today&&sk.n>0){const eat=EK.sum(entries(T)).kcal,need=Math.ceil(EK.VOLL*EK.target(prof(),G(),T).kcal-eat);o+=`<div class="hint">${ic("flame")}<span>${eat>0&&need>0?`Der Tag zählt ab ${n0(EK.VOLL*EK.target(prof(),G(),T).kcal)} kcal – noch <b>${n0(need)} kcal</b> eintragen, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`:`Trag heute etwas ein, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`}</span></div>`}
+ /* Streak-Hinweis erst ab dem späten Nachmittag – morgens ist „noch nichts eingetragen“ normal */
+ if(cur===T&&!sk.today&&sk.n>0&&new Date().getHours()>=17){const eat=EK.sum(entries(T)).kcal,need=Math.ceil(EK.VOLL*EK.target(prof(),G(),T).kcal-eat);o+=`<div class="hint">${ic("flame")}<span>${eat>0&&need>0?`Der Tag zählt ab ${n0(EK.VOLL*EK.target(prof(),G(),T).kcal)} kcal – noch <b>${n0(need)} kcal</b> eintragen, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`:`Trag heute etwas ein, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`}</span></div>`}
  const mac=[["p","Protein","var(--p)"],["c","Kohlenhydrate","var(--c)"],["f","Fett","var(--f)"]].map(([k,l,c])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null;
   return`<div><small>${l}</small><b>${n0(v)} <small>/ ${n0(g)} g</small></b><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a==="r"||a==="y"?COL[a]:c}"></i></div></div>`}).join("");
  const more=[["fib","Ballaststoffe"],["sug","Zucker"],["salt","Salz"]].map(([k,l])=>{const v=i.s[k],g=i.m[k],a=i.has?liveAmp(k,v,g,i.done):null,lim=k!=="fib";
   return`<div class="mrow"><div class="t"><span>${l}</span><span><b>${n1(v)}</b> ${lim?"/ max. ":"/ "}${n1(g)} g</span></div><div class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:${a?COL[a]:"var(--grid)"}"></i></div></div>`}).join("");
- o+=`<div class="card"><div class="hero">${ringSvg((pv?t.orig:t.kcal)?i.s.kcal/(pv?t.orig:t.kcal):0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),pv?"kcal bis normal":left>=0?"kcal übrig":"kcal zu viel")}
-  <div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}${t.zus?`<div class="s"><span class="mute">Zusatz</span><span style="color:var(--c)">+ ${n0(t.zus)}</span></div>`:""}${t.lauf?`<div class="s"><span class="mute">${t.lauf>0?"Langer Lauf":"für langen Lauf"}</span><span style="color:${t.lauf>0?"var(--c)":"var(--mute)"}">${t.lauf>0?"+":"−"} ${ic("run")} ${n0(Math.abs(t.lauf))}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
-  ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div></div>
+ const ringH=`${ringSvg((pv?t.orig:t.kcal)?i.s.kcal/(pv?t.orig:t.kcal):0,ka?COL[ka]:"var(--grid)",n0(Math.abs(left)),pv?"kcal bis normal":left>=0?"kcal übrig":"kcal zu viel")}`,kvH=`<div class="kv">${t.aus?`<div><span class="mute">Normales Ziel</span><b>${n0(t.orig)}</b></div><div class="s"><span class="mute">↺ Ausgleich</span><span style="color:var(--y)">− ${n0(t.aus)}</span></div>`:""}<div><span class="mute">Ziel${noGarmin(i)?" (vorläufig)":""}</span><b>${n0(t.kcal)}</b></div>${i.d<=T&&t.train?`<div class="s"><span class="mute">davon aktiv</span><span style="color:var(--c)">+ ${ic("flame")} ${n0(t.train)}</span></div>`:i.d===T&&t.bonusAll?`<div class="s"><span class="mute">davon aktiv</span><span class="mute">${ic("flame")} noch offen</span></div>`:""}${t.zus?`<div class="s"><span class="mute">Zusatz</span><span style="color:var(--c)">+ ${n0(t.zus)}</span></div>`:""}${t.lauf?`<div class="s"><span class="mute">${t.lauf>0?"Langer Lauf":"für langen Lauf"}</span><span style="color:${t.lauf>0?"var(--c)":"var(--mute)"}">${t.lauf>0?"+":"−"} ${ic("run")} ${n0(Math.abs(t.lauf))}</span></div>`:""}<div><span class="mute">Gegessen</span><b>${n0(i.s.kcal)}</b></div>
+  ${i.done&&i.kg?`<div><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen ↺":AMPT[i.kg]}</span></div>`:""}</div>`,nx=isNeu(),akt=i.d<=T?(t.train||0)+(t.zus||0):0;
+ /* neue Stile: Ring in der Mitte, links gegessen, rechts aktiv verbrannt; die Rechnung steckt in „So entsteht dein Ziel“ */
+ o+=`<div class="card tagk">${nx?`<div class="hero hy"><div class="hys"><b>${n0(i.s.kcal)}</b><span>Gegessen</span></div>${ringH}<div class="hys"><b>${n0(akt)}</b><span>Verbrannt</span></div></div>
+  ${i.done&&i.kg?`<p class="hyc"><span class="chip" style="--c0:${COL[i.kg]}">${i.ch&&i.ch.state==="full"?"Ausgeglichen":AMPT[i.kg]}</span></p>`:""}`:`<div class="hero">${ringH}
+  ${kvH}</div>`}
   ${i.d>T?`<p class="s mute ringnote">Aktivkalorien kommen am Tag selbst dazu.</p>`:""}
   <div class="mac">${mac}</div>
-  ${i.d<=T||t.lauf?`<details class="more"><summary>So entsteht dein Ziel ›</summary>${burnRow(i)}${laufNote(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
-  <details class="more"><summary>Weitere Nährwerte ›</summary>${more}<button class="btn w mt10" data-micro="1">Vitamine & Mineralstoffe ›</button></details></div>`;
+  ${nx||i.d<=T||t.lauf?`<details class="more"><summary>So entsteht dein Ziel${ic("chev")}</summary>${nx?`<div class="hero kvo">${kvH}</div>`:""}${burnRow(i)}${laufNote(i)}<p class="s mute" style="margin:8px 0 0">Basis: ${src}${t.aus?` · Ausgleich −${n0(t.aus)} kcal`:""}. Im Ring steht Ziel − gegessen.</p></details>`:""}
+  <details class="more"><summary>Weitere Nährwerte${ic("chev")}</summary>${more}<button class="btn w mt10" data-micro="1">Vitamine & Mineralstoffe ›</button></details></div>`;
  /* Mahlzeiten direkt unter der Ring-Karte (häufigste Aktion), Wochen-/Gewichtskarten darunter */
  /* Mahlzeiten wie bei Yazio: kompakte Zeilen mit Ring (gegessen / Anteil am Tagesziel), Antippen öffnet die Mahlzeit einzeln */
  const clip=CLIP();
  if(clip)o+=`<div class="hint acc">${ic("clip")}<span><b>${h(clip.label)}</b> kopiert – tippe bei einer Mahlzeit auf das Klemmbrett zum Einfügen.</span><button class="lnk" data-clipx="1" aria-label="Kopie verwerfen">${ic("x")}</button></div>`;
  o+=`<div class="card mlist">${EK.MEALS.map(([k,l])=>{const e=i.e.filter(x=>x.meal===k),s=EK.sum(e),mt=mealGoal(i,k),q=mt?s.kcal/mt:0;
-  return`<div class="mrw" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
-  <span class="mtx"><b>${l} <span class="arr">→</span></b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
-  ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
-  o+=carrierNote(i)+weekCardSun()+weekCard()+weightCard()+actsRow(cur)+zusCard(cur);
+  return`<div class="mrw m-${k}" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
+  <span class="mtx"><b>${l}</b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
+  ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>${clip?"":againRow(k)}`}).join("")}</div>`;
+  o+=waterCard(cur)+carrierNote(i)+weekCardSun()+weekCard()+weightCard()+actsRow(cur)+zusCard(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
@@ -1475,7 +1617,7 @@ function vTag(sk=streaks()){
    Kommt zum Garmin-Wert dazu: erhöht Tagesziel, Bilanz und Ausgleich (EK.target, info().gk). */
 function zusCard(d){const z=zusDay(d),tot=z.rad*RADK+z.kcal;
  return`<div class="card zus"><h2>Zusatz-Verbrauch <small>${tot?"+ "+n0(tot)+" kcal":"kommt zu Garmin dazu"}</small></h2>
- <div class="zrw"><span class="ztx"><b>🚲 Rad zur Arbeit</b><small>${RADK} kcal je Fahrt${z.rad?` · ${z.rad}× = ${n0(z.rad*RADK)} kcal`:""}</small></span>
+ <div class="zrw"><span class="ztx"><b>${ic("bike")} Rad zur Arbeit</b><small>${RADK} kcal je Fahrt${z.rad?` · ${z.rad}× = ${n0(z.rad*RADK)} kcal`:""}</small></span>
   <button class="zb" data-zrad="-1" aria-label="Eine Fahrt weniger" ${z.rad?"":"disabled"}>−</button><b class="zn">${z.rad}</b><button class="zb" data-zrad="1" aria-label="Eine Fahrt mehr">+</button></div>
  <div class="zrw"><span class="ztx"><b>Von Hand</b><small>z. B. viel gelaufen auf der Arbeit</small></span>
   <input class="inp zin" id="zkcal" type="number" inputmode="numeric" min="0" step="10" placeholder="0" value="${z.kcal||""}" aria-label="Zusatz-kcal von Hand"><span class="mute">kcal</span></div></div>`}
@@ -1693,7 +1835,7 @@ function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;
   const wt=waageTrend();if(wt){const kg=-wt.perWeek;lines.push(Math.sign(kg)===-dir&&Math.abs(kg)>0.05?`Nach Waage-Trend (${(kg>0?"−":"+")}${n0(Math.abs(kg)*1000)} g/Woche): <b>${fmtW(Math.abs(need/kg))}</b>`:`Waage-Trend: aktuell kaum Veränderung (${n1(wt.now)} kg geglättet).`)}
   est=`<div class="s west">${lines.map(x=>`<div>${ic("clock")} ${x}</div>`).join("")}</div>`}
  let P=null;try{P=wPlan()}catch(e){errLog(e.message,e.stack)}
- const chart=P&&P.pts.length>=3?`<p class="s" style="margin:12px 0 6px">${wPlanLine(P)}</p><details class="more"><summary>Verlauf ›</summary>${wChart(P)}<p class="s mute" style="margin:4px 0 0">Zieltempo ab ${dm(P.z.d)} (${n1(P.z.w)} kg) → ${n1(P.goal)} kg am ${new Date(P.goalDay+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"})}.</p></details>`:"";
+ const chart=P&&P.pts.length>=3?`<p class="s" style="margin:12px 0 6px">${wPlanLine(P)}</p><details class="more"><summary>Verlauf${ic("chev")}</summary>${wChart(P)}<p class="s mute" style="margin:4px 0 0">Zieltempo ab ${dm(P.z.d)} (${n1(P.z.w)} kg) → ${n1(P.goal)} kg am ${new Date(P.goalDay+"T12:00:00").toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"})}.</p></details>`:"";
  return`<div class="card"><div class="wt"><div><span>Aktuell</span><b>${w?n1(w):"–"}</b> <small class="mute">kg</small></div><div><span>Ziel</span><b>${goal?n1(goal):"–"}</b> <small class="mute">kg</small></div>
  <div><span>${goal&&w?(w>goal?"noch abnehmen":w<goal?"noch zunehmen":"erreicht"):"Zielgewicht"}</span><b>${goal&&w?n1(Math.abs(w-goal)):`<button class="btn sm" data-go="profil">eintragen</button>`}</b>${goal&&w?' <small class="mute">kg</small>':""}</div></div>${chart}${est}</div>`}
 function actsRow(d){if(!C.store||d>TODAY())return"";const gd=C.store.days[d]||{},A=C.store.acts.filter(a=>a.date===d);if(!A.length&&gd.steps==null)return"";
@@ -1725,6 +1867,7 @@ function vKal(){
  <div class="card"><div class="dnav" style="border:0;margin-bottom:8px"><button class="ib" data-cal="${pm}" aria-label="Vormonat">‹</button><button class="calttl" data-cal="${T.slice(0,7)}" aria-label="Zurück zum aktuellen Monat"><b>${MON[m-1]} ${y}</b>${calM!==T.slice(0,7)?`<em>Heute</em>`:""}</button><button class="ib" data-cal="${nm}" aria-label="Folgemonat" ${nm>MAXD().slice(0,7)?"disabled":""}>›</button></div>
  <div class="cal">${cells}</div>${ausLeft(T)}
  <div class="leg"><span><i style="background:var(--g)"></i>Ziel ±10 % (${cnt.g})</span>${cnt.n?`<span><i style="background:color-mix(in srgb,var(--g) 55%,#000)"></i>normales Ziel, Ausgleich nicht ganz (${cnt.n})</span>`:""}<span><i style="background:var(--y)"></i>±20 % (${cnt.y})</span><span><i style="background:var(--r)"></i>deutlich daneben (${cnt.r})</span><span><i style="background:var(--acc-bg)"></i>heute/geplant</span><span><i class="lu"></i>zu wenig eingetragen${cnt.u?` (${cnt.u})`:""}</span><span><i style="background:var(--grid)"></i>nicht erfasst</span></div></div>
+ ${erfCard()}
  <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 31 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % des Ziels bzw. 250 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Schaffst du an einem Ausgleichstag nur dein normales Ziel, wird er dunkelgrün: kein Ausrutscher, der nicht geschaffte Teil rutscht nach hinten. Sind die nächsten 31 Tage schon voll (zusammen höchstens ca. 7.700 kcal Ausgleich), verfällt der Rest und der Tag bleibt rot. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (bis 350 kcal pro Tag; dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
 
 /* ===== Verlauf ===== */
@@ -1779,7 +1922,7 @@ function openFoodForm(f,fromAdd,o={}){FF_ADD=!!fromAdd;const sh=$("sheet");sh.cl
  <label class="f">Übliche Portion in g (optional)</label><input class="inp" name="pg" type="text" inputmode="decimal" value="${x.portion&&x.portion.g!==100?x.portion.g:""}" placeholder="z. B. 350">
  <div class="row"><div><label class="f">1 Stück wiegt (g, optional)</label><input class="inp" name="stg" type="text" inputmode="decimal" value="${x.stk?x.stk.g:""}" placeholder="z. B. 21"></div>
  <div><label class="f">Packung (g/ml, optional)</label><input class="inp" name="pkg" type="text" inputmode="decimal" value="${x.pack?x.pack.g:""}" placeholder="z. B. 420"></div></div>
- <div class="tg"><span>Favorit</span><input type="checkbox" name="fav" ${x.fav?"checked":""}></div>
+ <div class="tg"><span>Favorit</span><input type="checkbox" switch name="fav" ${x.fav?"checked":""}></div>
  <input type="hidden" name="id" value="${h(x.id||"")}">
  <button class="btn p w mt12" type="submit">Speichern</button>${f&&f.id?`<button class="btn d w mt8" type="button" data-delfood="${h(f.id)}">Löschen</button>`:""}</form></main>`}
 /* Zahlenfeld lesen: leer → null, ungültig oder negativ → false (wird abgelehnt statt als null/negativ gespeichert) */
@@ -1813,11 +1956,12 @@ function vProfil(){
  <div class="cmp"><span>Formel (inkl. Alltag)</span><b>${n0(b.formel)} kcal</b></div><div class="cmp"><span>Yazio</span><b>${b.yazio?n0(b.yazio)+" kcal":"–"}</b></div>
  <div class="cmp"><span>Garmin Ruheverbrauch<br><small class="mute">+ Aktivkalorien jeden Tag als Bonus</small></span><b>${b.garmin?n0(b.garmin)+" kcal"+(b.aktiv!=null?`<br><small class="mute">Ø aktiv ${n0(b.aktiv)}</small>`:""):"noch zu wenig Daten"}</b></div>
  <label class="f">Tagesziel berechnen aus</label><select class="inp" name="src">${opt(EK.SRC,p.src)}</select>
- <div class="tg"><span>Aktivkalorien als Bonus dazurechnen</span><input type="checkbox" name="train" ${p.train?"checked":""}></div>
- <div class="tg"><span>Lange Läufe: etwas mehr essen<br><small class="mute">Ab ${EK.LX.KM} km im Plan ${EK.LX.MIN}–${EK.LX.MAX} kcal mehr am Lauftag, dafür an den anderen Tagen derselben Woche gleichmäßig weniger. Die Woche bleibt gleich.</small></span><input type="checkbox" name="laufExtra" ${p.laufExtra!==false?"checked":""}></div>
- <div class="tg"><span>Überschuss ausgleichen<br><small class="mute">Was du an einem Tag zu viel isst, wird auf die Folgetage verteilt. Aus = jeder Tag behält sein normales Ziel. Geht auch je Tag im Tagebuch.</small></span><input type="checkbox" name="ausgleich" ${ausOn()?"checked":""}></div>
+ <div class="tg"><span>Aktivkalorien als Bonus dazurechnen</span><input type="checkbox" switch name="train" ${p.train?"checked":""}></div>
+ <div class="tg"><span>Lange Läufe: etwas mehr essen<br><small class="mute">Ab ${EK.LX.KM} km im Plan ${EK.LX.MIN}–${EK.LX.MAX} kcal mehr am Lauftag, dafür an den anderen Tagen derselben Woche gleichmäßig weniger. Die Woche bleibt gleich.</small></span><input type="checkbox" switch name="laufExtra" ${p.laufExtra!==false?"checked":""}></div>
+ <div class="tg"><span>Überschuss ausgleichen<br><small class="mute">Was du an einem Tag zu viel isst, wird auf die Folgetage verteilt. Aus = jeder Tag behält sein normales Ziel. Geht auch je Tag im Tagebuch.</small></span><input type="checkbox" switch name="ausgleich" ${ausOn()?"checked":""}></div>
+ <div class="tg"><span>Wasser im Tagebuch<br><small class="mute">Gläser zu 250 ml, Ziel 2 Liter.</small></span><input type="checkbox" switch name="wasser" ${pr.wasser!==false?"checked":""}></div>
  <h2 style="margin-top:18px">Nährwertziele</h2>
- <div class="tg"><span>Feste Makroziele (z. B. aus Yazio)</span><input type="checkbox" name="fixon" ${fx?"checked":""}></div>
+ <div class="tg"><span>Feste Makroziele (z. B. aus Yazio)</span><input type="checkbox" switch name="fixon" ${fx?"checked":""}></div>
  ${fx?`<div class="row"><div><label class="f">Protein g</label><input class="inp" name="fp" type="number" inputmode="numeric" value="${p.fix.p}"></div><div><label class="f">KH g</label><input class="inp" name="fc" type="number" inputmode="numeric" value="${p.fix.c}"></div><div><label class="f">Fett g</label><input class="inp" name="ff" type="number" inputmode="numeric" value="${p.fix.f}"></div></div>`:
  `<div class="row"><div><label class="f">Protein g je kg</label><input class="inp" name="protKg" type="text" inputmode="decimal" value="${dz(p.protKg)}"></div><div><label class="f">Fett % der kcal</label><input class="inp" name="fatPct" type="number" inputmode="numeric" value="${p.fatPct}"></div></div>`}
  <div class="row"><div><label class="f">Ballastst. ab g</label><input class="inp" name="fib" type="number" inputmode="numeric" value="${p.fib}"></div><div><label class="f">Zucker max g</label><input class="inp" name="sugMax" type="number" inputmode="numeric" value="${p.sugMax}"></div><div><label class="f">Salz max g</label><input class="inp" name="saltMax" type="text" inputmode="decimal" value="${dz(p.saltMax)}"></div></div>
@@ -1825,8 +1969,8 @@ function vProfil(){
  ${designCard()}${pnCard()}
  <div class="card"><h2>Verbindung</h2><p class="s mute" style="margin:0 0 10px">Repo ${h(CFG.repo)} · ${Q.length?Q.length+" Änderung(en) warten":"alles gespeichert"}</p>
  <div class="row"><button class="btn" data-reload="1">Neu laden</button><button class="btn" data-blsload="1">Datenbank aktualisieren</button></div>
- <button class="btn d w" style="margin-top:8px" data-logout="1">Token entfernen</button>
- ${(()=>{const L=LS.get("errlog",[]);return L.length?`<details class="more"><summary>Fehlerprotokoll (${L.length}) ›</summary>${L.slice().reverse().map(x=>`<p class="s mute" style="margin:6px 0;word-break:break-word"><b>${new Date(x.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b> · ${h(x.v||"")}${x.n>1?" · "+x.n+"×":""}<br>${h(x.m)}</p>`).join("")}<button class="btn w mt10" data-errclr="1">Protokoll leeren</button></details>`:""})()}</div>
+ <button class="btn d w" style="margin-top:8px" data-logout="1">Abmelden & Daten vom iPhone löschen</button>
+ ${(()=>{const L=LS.get("errlog",[]);return L.length?`<details class="more"><summary>Fehlerprotokoll (${L.length})${ic("chev")}</summary>${L.slice().reverse().map(x=>`<p class="s mute" style="margin:6px 0;word-break:break-word"><b>${new Date(x.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b> · ${h(x.v||"")}${x.n>1?" · "+x.n+"×":""}<br>${h(x.m)}</p>`).join("")}<button class="btn w mt10" data-errclr="1">Protokoll leeren</button></details>`:""})()}</div>
  <p class="foot">Lebensmitteldaten: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, CC BY 4.0 – DOI 10.25826/Data20251217-134202-0 · Open Food Facts, ODbL (openfoodfacts.org). ${BLS?n0(BLS.length)+" BLS-Lebensmittel geladen.":"BLS wird geladen …"} ${SU.off?n0(SU.off.length)+" Markenprodukte offline.":""}</p>`}
 /* Offline-Start und Mitteilungen: Service Worker anmelden */
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -1835,7 +1979,7 @@ const rateOf=p=>p.rate!=null?+p.rate:(()=>{const v=Math.round(EK.goalAdj({...p,r
 function saveProfil(f){const pr0=C.profil||{};
  const v=k=>f.elements[k]?f.elements[k].value.trim():"",nm=k=>v(k)===""?null:+v(k).replace(",",".").replace("−","-");
  const p={...(C.profil||{}),sex:v("sex"),age:nm("age"),height:nm("height"),weight:nm("weight"),zielGewicht:nm("zielGewicht"),job:v("job"),rate:nm("rate"),adj:nm("adj"),yazio:nm("yazio"),src:v("src"),
-  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
+  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,wasser:f.elements.wasser.checked?null:false,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
  if(f.elements.fixon.checked){p.fix=f.elements.fp?{p:nm("fp"),c:nm("fc"),f:nm("ff")}:(()=>{const m=EK.macros(prof(),EK.target(prof(),G(),TODAY()).kcal);return{p:m.p,c:m.c,f:m.f}})()}
  else{p.fix=null;if(f.elements.protKg){p.protKg=nm("protKg");p.fatPct=nm("fatPct")}}
  for(const k in p)if(p[k]===null&&k!=="fix")delete p[k];
@@ -1896,7 +2040,7 @@ const gymDone=d=>new Set((C.gym||{})[d]||[]);
 function gymCheck(d,desc,open){const{items,notes}=gymList(desc);if(!items.length)return"";const D=gymDone(d),n=items.filter(x=>D.has(x.key)).length;
  return`<div class="gprog"><span>${n===items.length?`${ic("check")} Alles erledigt`:`${n} von ${items.length} erledigt`}</span><i style="width:${Math.round(n/items.length*100)}%"></i></div>
  <div class="gl">${items.map(x=>{const on=D.has(x.key);return`<button class="gx${on?" on":""}" data-gym="${d}|${h(x.key)}"><i>${on?ic("check"):""}</i><span><b>${h(x.name)}</b>${x.sets?`<small>${h(x.sets)}</small>`:""}</span></button>`}).join("")}</div>
- ${notes.length?`<details class="more"${open?" open":""}><summary>Hinweise ›</summary>${bullets(notes.join(". ")+".")}</details>`:""}`}
+ ${notes.length?`<details class="more"${open?" open":""}><summary>Hinweise${ic("chev")}</summary>${bullets(notes.join(". ")+".")}</details>`:""}`}
 /* ===== Trainingsplan (Plan + nächtliche/mittägliche Anpassungen) ===== */
 function vPlan(){
  if(!C.plan)return`<div class="card">Noch kein Trainingsplan geladen.</div>`;
@@ -1913,7 +2057,7 @@ function vPlan(){
    <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[pd.type]||"•"} ${h(pd.type==="rest"?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
    ${meta?`<div class="s mute">${meta}</div>`:""}
    ${it?`<div class="gzadj" style="margin-top:6px">↻ Angepasst${it.vorher&&it.vorher.title?`: vorher „${h(String(it.vorher.title).replace(/^\S+\s/,""))}“`:""}${it.grund?`<br><span style="color:var(--ink)">${h(it.grund)}</span>`:""}</div>`:""}
-   ${pd.type==="gym"&&gymList(pd.desc).items.length?(d===T?gymCheck(d,pd.desc):`<details class="more"><summary>Übungen${gymDone(d).size?` (${gymDone(d).size} erledigt)`:""} ›</summary>${gymCheck(d,pd.desc)}</details>`):pd.desc?`<details class="more"><summary>Details ›</summary><p class="s" style="margin:6px 0 0">${h(pd.desc)}</p></details>`:""}
+   ${pd.type==="gym"&&gymList(pd.desc).items.length?(d===T?gymCheck(d,pd.desc):`<details class="more"><summary>Übungen${gymDone(d).size?` (${gymDone(d).size} erledigt)`:""}${ic("chev")}</summary>${gymCheck(d,pd.desc)}</details>`):pd.desc?`<details class="more"><summary>Details${ic("chev")}</summary><p class="s" style="margin:6px 0 0">${h(pd.desc)}</p></details>`:""}
    ${acts.length||other.length?`<div class="s mute" style="margin-top:6px">${[...acts,...other].map(a=>`<span${acts.includes(a)?"":' style="opacity:.55" title="zählt nicht als Einheit"'}>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min</span>`).join(" · ")}</div>`:""}</div>`}
  return o+`<p class="foot">Der Plan selbst (data/plan.json) wird nie automatisch geändert – Anpassungen liegen als eigene Ebene darüber. Größere Änderungen besprechen wir im Chat.</p>`}
 
@@ -1992,7 +2136,7 @@ function dishToRecipe(f,mode){const z=f.zutaten||[],base=f.portionen||1,ok=z.len
 const bewOf=(n,g)=>{if(!n)return null;if(!g||g===100)return EK.bewertung(n);const o={};for(const k in n)o[k]=n[k]==null?null:n[k]*100/g;return EK.bewertung(o)};
 const rateChip=b=>b?`<span class="rt"><i style="background:${COL[b.a]}"></i>${b.label}</span>`:"";
 function rateRow(b){if(!b)return"";
- return`<div class="rate"><span class="chip" style="--c0:${COL[b.a]}">${b.label}</span>${b.why.map(([t,c])=>`<span class="${c==="r"?"warn":"mute"}">${t}</span>`).join("")}<button class="lnk" data-rinfo="1" aria-label="Wie wird bewertet?">?</button></div>`}
+ return`<div class="rate"><span class="chip" style="--c0:${COL[b.a]}">${b.label}</span>${b.why.map(([t,c])=>`<span class="${c==="r"?"warn":"mute"}">${t.replace(/^[^A-Za-zÄÖÜäöü0-9]+/,"")}</span>`).join("")}<button class="lnk" data-rinfo="1" aria-label="Wie wird bewertet?">?</button></div>`}
 const RINFO="Bewertung je 100 g: Punkte für viel Protein, wenig Kalorien und Ballaststoffe, Abzug für viel Zucker, Salz oder gesättigtes Fett. ≥ 2 Punkte Top, 0–1 Okay, darunter Sparsam. Nur Orientierung – Sparsames darf trotzdem rein.";
 
 /* ===== Einkaufen: Zutaten aus Gerichten/Ideen werden zu Todos in der Kategorie „Einkaufen“ ===== */
@@ -2249,28 +2393,30 @@ const line=f=>{const{kurz:t,c}=srcOf(f),pg=f.portion&&f.portion.g!==100?f.portio
  <span class="kc"><b>${n0(f.n&&f.n.kcal)}</b><small>kcal / 100 g</small>${pg?`<small>Portion ${n0(pg)} g</small>`:""}</span>`};
 let PICK=[],AGAIN=[],FF_ADD=false;
 /* Eintrag mit genau der Menge/Einheit des letzten Mals in die aktuelle Mahlzeit übernehmen (1 Tipp, mit Rückgängig) */
-function logAgain(e){const d=cur,ne={...e,id:EK.uid(),meal:S.meal,ts:Date.now()};change(pMonth(d),{t:"add",d,e:ne});closeSheet();
- toast(`${unitText(e)} · ${n0(e.n&&e.n.kcal)} kcal eingetragen`,4500,"Rückgängig",()=>change(pMonth(d),{t:"del",d,id:ne.id}))}
+function logAgain(e,el){const d=cur,ne={...e,id:EK.uid(),meal:S.meal,ts:Date.now()};basketAdd(d,ne);basketBar();
+ /* Fenster bleibt offen (22.12.2026): kurz ein Haken auf dem Knopf, unten „Fertig“ mit Summe */
+ if(el){el.classList.remove("added");void el.offsetWidth;el.classList.add("added");setTimeout(()=>el.classList.remove("added"),1100)}
+ toast(`${unitText(e)} · ${n0(e.n&&e.n.kcal)} kcal eingetragen`,3500,"Rückgängig",()=>{change(pMonth(d),{t:"del",d,id:ne.id},!!BASKET);basketBar()})}
 function openAdd(meal){S={meal,q:"",off:null,offq:"",mode:"log"};suLoadOff();sheetAdd();setTimeout(()=>{const i=$("q");i&&i.focus()},80)}
 function sheetAdd(){const sh=$("sheet");sh.classList.add("on");
  sh.innerHTML=`<div class="top"><button class="ib" data-close="1" aria-label="Schließen">${ic("x")}</button><h1>${S.mode==="recipe"?"Zutat hinzufügen":EK.MEALS.find(m=>m[0]===S.meal)[1]}</h1><span style="min-width:42px"></span></div><main>
  <input id="q" class="inp" type="search" placeholder="Lebensmittel suchen" value="${h(S.q)}" autocomplete="off">
  <div class="row my10"><button class="btn" data-scan="1">${ic("barcode")} Barcode</button>${S.mode==="recipe"?"":`<button class="btn" data-manual="1">${ic("pencil")} Schnell</button>`}</div>${S.mode==="recipe"?"":`<button class="btn w mb6" data-recipe="1">${ic("pot")} Gericht aus mehreren Zutaten</button>`}<div id="rl"></div></main>`;
- results()}
+ results();basketBar()}
 function results(){const el=$("rl");if(!el)return;const q=S.q.trim();PICK=[];let o="";
  const add=(f,e)=>{PICK.push(f);const i=PICK.length-1,ag=e&&S.mode!=="recipe"&&AGAIN.push(e);
   /* „Zuletzt gegessen“: zweiter Knopf trägt die letzte Menge direkt ein; die Zeile selbst öffnet wie immer die Mengenansicht */
   return ag?`<div class="res" role="button" tabindex="0" style="--src:${srcOf(f).c}" data-pick="${i}">${line(f)}<span class="rbtns"><span class="pl">+</span><button class="again" data-again="${ag-1}" aria-label="Wie zuletzt eintragen: ${h(unitText(e))}">↺ ${h(unitText(e))}</button></span></div>`
    :`<button class="res" style="--src:${srcOf(f).c}" data-pick="${i}">${line(f)}<span class="pl">+</span></button>`};
  AGAIN=[];
- if(!q){const own=foods().filter(f=>isOwn(f)&&!f.fav),fav=foods().filter(f=>f.fav),favSrc=new Set(fav.map(f=>f.src)),
+ if(!q){o+=suggestRow();const own=foods().filter(f=>isOwn(f)&&!f.fav),fav=foods().filter(f=>f.fav),favSrc=new Set(fav.map(f=>f.src)),
    rc=recent().filter(e=>!favSrc.has(e.src)),RN=8,rcs=S.rmore?rc:rc.slice(0,RN);
   /* Favoriten: wie bei „Zuletzt“ mit 1 Tipp in der letzten Menge eintragen, wenn schon mal gegessen (17.12.2026) */
   const last=new Map();for(const e of recent())if(!last.has(e.src))last.set(e.src,e);
   if(fav.length)o+=`<div class="sec">Favoriten</div>`+fav.map(f=>add(f,last.get(f.src))).join("");
   if(rc.length)o+=`<div class="sec">Zuletzt gegessen</div>`+rcs.map(e=>add(fromEntry(e),e)).join("")+(rc.length>rcs.length?`<button class="btn w mb6" data-rmore="1">Mehr (${rc.length-rcs.length})</button>`:"");
   if(own.length)o+=`<div class="sec">Von dir hinzugefügt</div>`+own.slice(0,20).map(f=>add(f)).join("");
-  if(!fav.length&&!rc.length&&!own.length)o=`<p class="mute s">Tippe einen Namen ein (z. B. „Haferflocken“) oder scanne einen Barcode.</p>`}
+  if(!fav.length&&!rc.length&&!own.length)o+=`<p class="mute s">Tippe einen Namen ein (z. B. „Haferflocken“) oder scanne einen Barcode.</p>`}
  else{const mine=foods().filter(f=>matchWords(f.name+" "+(f.marke||""),q)).sort((a,b)=>(isOwn(b)-isOwn(a))||a.name.length-b.name.length);
   const last=new Map();for(const e of recent())if(!last.has(e.src))last.set(e.src,e);
   if(mine.length)o+=`<div class="sec">Von dir & gespeichert</div>`+mine.slice(0,15).map(f=>add(f,last.get(f.src))).join("");
@@ -2556,7 +2702,7 @@ function openManual(){const sh=$("sheet");sh.classList.add("on");
  <div class="row">${fl("kcal","Kalorien","kcal")}${fl("g","Menge (g)","optional")}</div>
  <div class="row">${fl("p","Protein g")}${fl("c","KH g")}${fl("f","Fett g")}</div>
  <p class="s mute">Werte für die ganze Portion bzw. die angegebene Menge.</p>
- <div class="tg"><span>Als eigenes Lebensmittel speichern</span><input type="checkbox" name="keep" checked></div>
+ <div class="tg"><span>Als eigenes Lebensmittel speichern</span><input type="checkbox" switch name="keep" checked></div>
  <button class="btn p w" style="margin-top:12px" type="submit">Eintragen</button></form></main>`}
 function saveManual(f){const v=k=>numIn(f.elements[k]);
  const name=f.elements.name.value.trim(),kc=v("kcal");if(!name||kc==null)return toast("Name und Kalorien angeben");
@@ -2580,8 +2726,8 @@ function renderRecipe(){const sh=$("sheet");sh.classList.add("on");const tot=EK.
  <div class="nut"><div><b>${n0(per("kcal"))}</b><small>kcal</small></div><div><b>${n1(per("p"))}</b><small>Protein g</small></div><div><b>${n1(per("c"))}</b><small>KH g</small></div><div><b>${n1(per("f"))}</b><small>Fett g</small></div></div>
  <p class="s mute" style="margin:-4px 0 8px;text-align:center">pro Portion (${n0(tg/N)} g)</p>
  ${save?"":`<label class="f">Mahlzeit</label><div class="seg">${EK.MEALS.map(([k,l])=>`<button data-rmeal="${k}" class="${R.meal===k?"on":""}">${l.replace("essen","")}</button>`).join("")}</div>
- <div class="tg" style="margin-top:8px"><span>Auf ${N} Tage verteilen<br><small class="mute">je 1 Portion: ${days.map(d=>wd(d)+" "+dm(d)).join(", ")}</small></span><input type="checkbox" id="rspread" ${R.spread?"checked":""}></div>
- <div class="tg"><span>Als Gericht speichern<br><small class="mute">erscheint unter „Gerichte“</small></span><input type="checkbox" id="rkeep" ${R.keep?"checked":""}></div>`}
+ <div class="tg" style="margin-top:8px"><span>Auf ${N} Tage verteilen<br><small class="mute">je 1 Portion: ${days.map(d=>wd(d)+" "+dm(d)).join(", ")}</small></span><input type="checkbox" switch id="rspread" ${R.spread?"checked":""}></div>
+ <div class="tg"><span>Als Gericht speichern<br><small class="mute">erscheint unter „Gerichte“</small></span><input type="checkbox" switch id="rkeep" ${R.keep?"checked":""}></div>`}
  <label class="f">Anleitung (optional)</label><textarea class="inp" id="ranl" rows="${save?6:3}" placeholder="1. Wasser aufsetzen …">${h(R.anleitung)}</textarea>
  <button class="btn p w" style="margin-top:10px" data-rsave="1">${save?"Gericht speichern":R.spread&&N>1?`${N} Portionen eintragen`:"1 Portion eintragen"}</button></div>`:""}</main>`}
 function saveRecipe(){R.name=($("rname")||{}).value||R.name;R.anleitung=($("ranl")||{}).value??R.anleitung;const name=R.name.trim()||"Gericht",save=R.mode==="save";
@@ -2599,9 +2745,10 @@ function sheetGhost(sh){if(!sh.classList.contains("on")||sh.classList.contains("
  try{const g=sh.cloneNode(true);g.removeAttribute("id");g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));g.className="sheet on ghost";g.style.cssText="";g.setAttribute("aria-hidden","true");
   document.body.appendChild(g);g.scrollTop=sh.scrollTop;
   queueMicrotask(()=>{if(sh.classList.contains("on"))g.remove()});setTimeout(()=>g.remove(),320)}catch(e){}}
-function closeSheet(){sheetGhost($("sheet"));stopScan();DISL=false;const sh=$("sheet");sh.classList.remove("on","quiet","backin","dragg","snapb");sh.style.transform="";sh.innerHTML="";A=null;W=null;DSH=null;
+function closeSheet(){sheetGhost($("sheet"));stopScan();DISL=false;const bk=BASKET;const sh=$("sheet");sh.classList.remove("on","quiet","backin","dragg","snapb");sh.style.transform="";sh.innerHTML="";A=null;W=null;DSH=null;
  /* kam das Fenster aus einer geöffneten Mahlzeit (Eintragen, Ändern), dorthin zurück (ohne erneutes Einblenden) */
- if(MRET&&view==="tag"){sh.classList.add("quiet");setTimeout(()=>{if(MRET&&!sh.classList.contains("on"))renderMeal();else if(!sh.classList.contains("on"))sh.classList.remove("quiet")},0)}else MRET=null}
+ if(MRET&&view==="tag"){sh.classList.add("quiet");setTimeout(()=>{if(MRET&&!sh.classList.contains("on"))renderMeal();else if(!sh.classList.contains("on"))sh.classList.remove("quiet")},0)}else MRET=null;
+ if(bk)basketDone()}
 
 /* ===== Ziehen zum Aktualisieren (Tagebuch, Mein Tag): oben nach unten ziehen → Repo-Stand prüfen, Warteschlange hochladen,
    bei Garmin-Werten älter als 30 Min. Cloud-Sync starten (mit der vorhandenen Sperre gegen Doppelstarts) ===== */
@@ -2632,7 +2779,7 @@ let SW=null;const OPEN=-92;
 function resetSwipes(except){document.querySelectorAll(".swc").forEach(x=>{if(x!==except){x.style.transform="";x.dataset.swopen=""}})}
 let SD=null;
 document.addEventListener("touchstart",ev=>{SD=null;const c=ev.target.closest(".swc");
- if(!c){resetSwipes();if(view==="tag"&&!$("sheet").classList.contains("on")&&!$("drawer").classList.contains("on")&&!ev.target.closest("input,select,textarea,.bar")&&!(ev.target.closest("details")&&!ev.target.closest("summary")))
+ if(!c){resetSwipes();if(view==="tag"&&!$("sheet").classList.contains("on")&&!$("drawer").classList.contains("on")&&!ev.target.closest("input,select,textarea,.bar,.wgl")&&!(ev.target.closest("details")&&!ev.target.closest("summary")))
    SD={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now(),lock:null,dx:0};return}resetSwipes(c);
  SW={c,x:ev.touches[0].clientX,y:ev.touches[0].clientY,base:c.dataset.swopen?OPEN:0,dx:0,lock:null}},{passive:true});
 /* Tageswechsel mit Widerstand: Seite folgt dem Finger gebremst, erst ab DTH px wird gewechselt */
@@ -2679,7 +2826,7 @@ document.addEventListener("touchstart",ev=>{SG=null;if(ev.touches.length>1)retur
  if(dr.classList.contains("on")){SG={k:"drawer",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0};return}
  if(sh.classList.contains("on")){if(!sh.contains(tg))return;const sw=tg.closest(".swc");
   SG={k:"sheet",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0,top:sh.scrollTop<=0,
-   nox:!!tg.closest(".units,.whl,textarea,select,video")||tg===document.activeElement||!!(sw&&sw.dataset.swopen),noy:!!tg.closest(".whl,textarea,select,video"),dirty:sheetDirty(sh)};return}
+   nox:!!tg.closest(".units,.whl,.sgs,textarea,select,video")||tg===document.activeElement||!!(sw&&sw.dataset.swopen),noy:!!tg.closest(".whl,textarea,select,video"),dirty:sheetDirty(sh)};return}
  if(t.clientX<=EDGE&&CFG.token&&$("app").contains(tg)){SD=null;SG={k:"edge",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0}}},{passive:true});
 document.addEventListener("touchmove",ev=>{if(!SG)return;if(ev.touches.length>1){sgEnd(false);return}
  const t=ev.touches[0],dx=t.clientX-SG.x,dy=t.clientY-SG.y;SG.dx=dx;SG.dy=dy;
@@ -2749,6 +2896,11 @@ async function setup(f){const repo=f.elements.repo.value.trim(),token=f.elements
   CFG.branch=j.default_branch||"main";LS.set("cfg",CFG);toast("Verbunden");render();loadAll()}
  catch(e){CFG.token="";showSetup(e.message||"Keine Verbindung")}}
 
+/* Abmelden (22.12.2026): nicht nur den Token, auch Tagebuch, Gewicht und Garmin-Werte vom Gerät löschen. Design und Haptik bleiben. */
+async function wipeLocal(){clearTimeout(saveC.t);saveC.t=0;CFG={...CFG,token:""};Q=[];C={profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,ts:0};REV++;for(const k in MEM)delete MEM[k];
+ try{for(const k of Object.keys(localStorage))if(k.startsWith("ern_")&&!["ern_theme","ern_haptik"].includes(k))localStorage.removeItem(k)}catch(e){}
+ try{await caches.delete("ern-kv")}catch(e){}LS.set("cfg",CFG);showSetup()}
+
 /* ===== Ereignisse ===== */
 document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x;
  const sw=b(".swc");if(sw&&(sw.dataset.swopen||Date.now()-(+sw.dataset.swiped||0)<350)){if(sw.dataset.swopen&&Date.now()-(+sw.dataset.swiped||0)>350){sw.style.transform="";sw.dataset.swopen=""}return}
@@ -2756,7 +2908,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(t===$("scrim"))closeDrawer();
  else if((x=b(".tabs [data-go]"))&&x.dataset.go===view&&!$("sheet").classList.contains("on")){scrollTo({top:0,behavior:"smooth"})}
  else if(x=b("[data-go]")){if(x.dataset.go==="ideen"&&view!=="ideen"){IMEAL=cur===TODAY()?mealNow():null;IMORE=false}go(x.dataset.go)}
- else if(x=b("[data-zrad]")){const z=zusDay(cur),r=Math.max(0,z.rad+(+x.dataset.zrad));zusSet(cur,r,z.kcal);toast(r?`🚲 ${r}× Rad zur Arbeit · +${n0(r*RADK)} kcal`:"Radfahrten entfernt")}
+ else if(x=b("[data-zrad]")){const z=zusDay(cur),r=Math.max(0,z.rad+(+x.dataset.zrad));zusSet(cur,r,z.kcal);toast(r?`${r}× Rad zur Arbeit · +${n0(r*RADK)} kcal`:"Radfahrten entfernt")}
  else if(x=b("[data-gym]")){const[d,k]=x.dataset.gym.split("|");const v=!gymDone(d).has(k);change(P_GYM,{t:"gym",d,k,v})}
  else if(x=b("[data-day]")){const v=+x.dataset.day;shiftDay(v===0?null:v)}
  else if(x=b("[data-open]")){cur=x.dataset.open;go("tag")}
@@ -2819,7 +2971,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-rmeal]")){R.meal=x.dataset.rmeal;renderRecipe()}
  else if(b("[data-rsave]"))saveRecipe();
  else if(x=b("[data-back]")){stopScan();if(x.dataset.back==="close")closeSheet();else sheetAdd()}
- else if(x=b("[data-again]"))logAgain(AGAIN[+x.dataset.again]);
+ else if(x=b("[data-again]"))logAgain(AGAIN[+x.dataset.again],x);
  else if(b("[data-rmore]")){S.rmore=true;results()}
  else if(b("[data-bmore]")){S.bmore=true;results()}
  else if(x=b("[data-pick]"))openAmount({food:PICK[+x.dataset.pick]});
@@ -2838,7 +2990,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(b("[data-errclr]")){LS.set("errlog",[]);render()}
  else if(b("[data-reload]"))loadAll();
  else if(b("[data-blsload]")){loadBls(true);suLoadOff(true)}
- else if(b("[data-logout]")){if(confirm("Token von diesem iPhone entfernen?")){CFG.token="";LS.set("cfg",CFG);showSetup()}}});
+ else if(b("[data-logout]")){if(confirm((Q.length?`Achtung: ${Q.length} Änderung(en) sind noch nicht hochgeladen und gehen verloren. `:"")+"Abmelden und alle Daten von diesem iPhone löschen? Im Repo bleibt alles erhalten."))wipeLocal()}});
 document.addEventListener("input",ev=>{if(ev.target.id==="ranl"&&R)R.anleitung=ev.target.value;else if(ev.target.id==="wziel"&&W)W.ziel=ev.target.value;else if(ev.target.id==="rname"&&R)R.name=ev.target.value;else if(ev.target.id==="lmq"){LMQ=ev.target.value;clearTimeout(lmRefresh.t);lmRefresh.t=setTimeout(lmRefresh,100)}else if(ev.target.id==="q"){S.q=ev.target.value;S.bmore=false;clearTimeout(results.t);results.t=setTimeout(results,120)}else if(ev.target.id==="qv"){readQ();nut();wheelSync()}});
 document.addEventListener("change",ev=>{if(ev.target.id==="zkcal"){const z=zusDay(cur),v=Math.max(0,Math.min(3000,Math.round(+ev.target.value||0)));if(v!==z.kcal){zusSet(cur,z.rad,v);toast(v?`+${n0(v)} kcal Zusatz gespeichert`:"Zusatz entfernt")}return}if(ev.target.dataset&&ev.target.dataset.pushuhr){setProf({erinnerung:{an:true,...((C.profil||{}).erinnerung||{}),uhr:+ev.target.value}});toast("Erinnerung ab "+ev.target.value+":00 Uhr");return}if(ev.target.id==="lblfile"){const fl=ev.target.files&&ev.target.files[0];ev.target.value="";if(fl)labelPhoto(fl);return}if(W&&ev.target.id==="wjob"){W.job=ev.target.value;renderWizard();return}if(R&&ev.target.id==="rspread"){R.spread=ev.target.checked;renderRecipe();return}if(R&&ev.target.id==="rkeep"){R.keep=ev.target.checked;return}if(ev.target.name==="fixon"&&fid(ev.target.form)==="pf")saveProfil(ev.target.form)});
 /* Formular-Kennung immer über das Attribut lesen: Ein Feld mit name="id" (Lebensmittel-Formular) überdeckt sonst form.id –
@@ -2916,7 +3068,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="3d222a0";
+const APPV="f403c3f";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
@@ -2942,6 +3094,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 checkUpdate();
 /* Start: sofort mit dem letzten Stand anzeigen, dann im Hintergrund frisch laden */
 if(CFG.token){render();refreshIfChanged();
+ /* iOS bitten, die App-Daten nicht von sich aus wegzuräumen */
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  /* Tempo (16.12.2026): die vollständigen Garmin-/Plandaten (für Training & Statistik) in einer ruhigen Sekunde nach dem Start
    vorbereiten – der erste Wechsel in „Training“ zeichnet dann nur einmal statt zweimal */
  setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{try{gzFull()}catch(e){}}),4000)}else showSetup();

@@ -64,9 +64,9 @@ function pnInner(){const P=pnPrefs(),on=pnOn();
  const head=`<h2><span class="ct">${ic("bell")}Mitteilungen</span></h2>`;
  if(!pnOk())return head+`<p class="s mute" style="margin:0">${pnIOS()&&!pnStandalone()?"Auf dem iPhone gibt es Mitteilungen nur in der App vom Home-Bildschirm: In Safari auf Teilen → „Zum Home-Bildschirm“, dann von dort öffnen und hier einschalten.":"Dieses Gerät unterstützt keine Mitteilungen."}</p>`;
  const blocked=Notification.permission==="denied";
- return head+`<label class="frow"><span>Auf diesem iPhone</span><input type="checkbox" class="tgl" data-pnmain="1" ${on?"checked":""} ${PN.busy||blocked?"disabled":""}></label>
+ return head+`<label class="frow"><span>Auf diesem iPhone</span><input type="checkbox" switch class="tgl" data-pnmain="1" ${on?"checked":""} ${PN.busy||blocked?"disabled":""}></label>
  ${blocked?`<p class="s warn" style="margin:6px 0 0">Mitteilungen sind für KingStats gesperrt – iPhone-Einstellungen → Mitteilungen → KingStats → Erlauben.</p>`:""}
- ${on?`<div class="pnk">${PN_KINDS.map(([k,l,s])=>`<label class="frow"><span><span class="ct">${ic(l[0])}${l[1]}</span><small class="mute block">${s}</small></span><input type="checkbox" class="tgl" data-pnk="${k}" ${P[k]?"checked":""}></label>`).join("")}</div>
+ ${on?`<div class="pnk">${PN_KINDS.map(([k,l,s])=>`<label class="frow"><span><span class="ct">${ic(l[0])}${l[1]}</span><small class="mute block">${s}</small></span><input type="checkbox" switch class="tgl" data-pnk="${k}" ${P[k]?"checked":""}></label>`).join("")}</div>
  ${P.streak?`<label class="frow"><span>Streak-Erinnerung ab</span><select class="inp sm2" data-pushuhr="1">${[18,19,20,21,22].map(u=>`<option value="${u}" ${u===+(((C.profil||{}).erinnerung||{}).uhr||20)?"selected":""}>${u}:00 Uhr</option>`).join("")}</select></label>`:""}
  <button class="btn w mt10" data-pntest="1">Testmitteilung senden</button>
  <p class="s mute" style="margin:8px 0 0">Gesendet wird von GitHub – geplante Läufe starten manchmal ein paar Minuten später.</p>`:

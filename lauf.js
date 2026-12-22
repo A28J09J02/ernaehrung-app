@@ -229,7 +229,7 @@ function lbBody(a,R){
  const zones=sh?`<div class="lbz" aria-hidden="true">${sh.map((x,i)=>x>0.004?`<i style="flex:${x};background:${lbZC[i]}"></i>`:"").join("")}</div><div class="lbzl">${sh.map((x,i)=>`<span><i style="background:${lbZC[i]}"></i>Z${i+1} <b>${n0(x*100)} %</b></span>`).join("")}</div>`:"";
  const rows=R.checks.map(c=>`<div class="cmp lbr"><span>${h(c.name)}</span><span><b>${h(c.wert)}</b>${c.s!=null?" "+tone(c.s===2?"g":c.s===1?"y":"r",c.info&&c.key==="ef"?(c.s===2?"besser":"schwächer"):(c.s===2?"passt":c.s===1?"mittel":"nicht passend")):""}</span></div>`).join("");
  const notes=R.checks.filter(c=>c.note).map(c=>c.note);
- return`${zones}${rows}<details class="more"><summary>Einordnung ›</summary>${notes.length?bullets(notes.join(" ")):""}${R.next?`<p class="s" style="margin:8px 0 0"><b>Nächster Schritt:</b> ${h(R.next)}</p>`:""}${R.hinweis?`<p class="s mute" style="margin:6px 0 0">${h(R.hinweis)}</p>`:""}<p class="s mute" style="margin:6px 0 0">Orientierung aus deinen Garmin-Daten, keine Diagnose. Zonen nach deinen Garmin-Herzfrequenzzonen.</p></details>`}
+ return`${zones}${rows}<details class="more"><summary>Einordnung${ic("chev")}</summary>${notes.length?bullets(notes.join(" ")):""}${R.next?`<p class="s" style="margin:8px 0 0"><b>Nächster Schritt:</b> ${h(R.next)}</p>`:""}${R.hinweis?`<p class="s mute" style="margin:6px 0 0">${h(R.hinweis)}</p>`:""}<p class="s mute" style="margin:6px 0 0">Orientierung aus deinen Garmin-Daten, keine Diagnose. Zonen nach deinen Garmin-Herzfrequenzzonen.</p></details>`}
 /* Karte für den neuesten Lauf (heute oder in den letzten 2 Tagen) */
 function lbCard(){
  const T=TODAY(),lim=EK.add(T,-2),a=lbRuns().find(x=>x.date>=lim);if(!a)return"";
