@@ -53,13 +53,12 @@ function fenster(tag,o){
  /* Bei fast gleich gutem Wetter bleibt es bei der geplanten Zeit */
  if(plan&&plan.lv===lv&&k(plan)-k(pick)<1.2)pick=plan;
  return{pick,plan}}
-/* Ergebnis in Worte fassen */
-function text(F){const p=F.pick,q=F.plan,gr=a=>a.fl.filter(f=>f[0]===a.lv).map(f=>f[1]).join(", ");
- const wie=[`gefühlt ${r0(p.A)}°`,p.fl.some(f=>/Regen|Schnee|Glätte|Gewitter/.test(f[1]))?"":p.pp>=20?"kaum Regen":"trocken",p.dunkel?"dunkel":""].filter(Boolean).join(", ");
- if(p.lv===2)return{ton:"r",kopf:"Besser aufs Laufband",sub:`Draußen: ${gr(p)}`};
- if(p.lv===1)return{ton:"y",kopf:p===q?`${uhr(p.s)} geht, aber nicht ideal`:`Am ehesten um ${uhr(p.s)}`,sub:`${gr(p)}, gefühlt ${r0(p.A)}°`};
- if(p===q)return{ton:"g",kopf:`${uhr(p.s)} passt`,sub:wie};
- return{ton:"g",kopf:`${q?"Besser":"Am besten"} um ${uhr(p.s)}`,sub:q&&q.lv?`${wie} (${uhr(q.s)}: ${gr(q)})`:wie}}
+/* Ergebnis in Worte fassen: eine kurze Zeile, ein Grund nur, wenn er etwas ändert */
+function text(F){const p=F.pick,q=F.plan,gr=a=>a.fl.filter(f=>f[0]===a.lv).map(f=>f[1])[0]||"";
+ if(p.lv===2)return{ton:"r",kopf:"Besser aufs Laufband",sub:gr(p)};
+ if(p.lv===1)return{ton:"y",kopf:p===q?`${uhr(p.s)} geht`:`Am ehesten ${uhr(p.s)}`,sub:gr(p)};
+ if(p===q)return{ton:"g",kopf:`${uhr(p.s)} passt`,sub:""};
+ return{ton:"g",kopf:`${q?"Besser":"Am besten"} ${uhr(p.s)}`,sub:q&&q.lv?`${uhr(q.s)} ${gr(q)}`:""}}
 return{G,lesen,bewerte,fenster,text,uhr,min,r0}})();
 if(typeof module!=="undefined")module.exports=WTK;
 
@@ -74,26 +73,28 @@ const wtSym=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentC
 const wtOrt=()=>{const o=(C.profil||{}).laufOrt;return o&&isFinite(o.lat)&&isFinite(o.lon)?o:null};
 const wtDaten=()=>{const o=wtOrt();if(!o)return null;if(!WT.d)WT.d=LS.get("wetter",null);const w=WT.d;return w&&w.tage&&w.lat===o.lat&&w.lon===o.lon&&Date.now()-w.ts<864e5?w:null};
 const wtMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-/* Für welche Tage gibt es eine Zeile? Geplante Läufe der nächsten 7 Tage, auch die an flexiblen Tagen vorgeschlagenen (type bleibt dort „flex“);
+/* Für welche Tage gibt es eine Zeile? Geplante Läufe von heute bis in 3 Tagen, auch die an flexiblen Tagen vorgeschlagenen (type bleibt dort „flex“);
    an flexiblen Tagen ohne Vorgabe nur heute und morgen */
-function wtTag(d){const T=TODAY(),p=planDay(d);if(!p||d<T||d>EK.add(T,6))return null;
+function wtTag(d){const T=TODAY(),p=planDay(d);if(!p||d<T||d>EK.add(T,3))return null;
  const a=planArt(p),lauf=a==="run"||a==="race"||(a==="flex"&&p.hasAdj&&/lauf|run\b/i.test(p.title||"")&&!/laufband/i.test(p.title||"")),flex=!lauf&&a==="flex";if(!lauf&&!(flex&&d<=EK.add(T,1)))return null;
  if(planActs(d,p).length||(C.store&&C.store.acts||[]).some(a=>a.date===d&&isRunA(a)&&a.min>=15))return null;
  const wt=new Date(d+"T12:00:00").getDay();
  return{flex,start:WTK.min(p.start),dauer:+p.dur||(p.km?Math.round(p.km*7):0)||WTK.G.flex,fest:p.type==="race"||/gruppenlauf/i.test(p.title||""),werktag:wt>=1&&wt<=5,jetzt:d===T?wtMin():null}}
 function wtInnen(d){const o=wtTag(d);if(!o)return"";const W=wtDaten(),tag=W&&W.tage[d],F=tag&&WTK.fenster(tag,o);if(!F)return"";
- const p=F.pick,t=WTK.text(F),nacht=m=>(tag.unter!=null&&m>tag.unter)||(tag.auf!=null&&m<tag.auf),fern=d>EK.add(TODAY(),2);
+ const p=F.pick,t=WTK.text(F),nacht=m=>(tag.unter!=null&&m>tag.unter)||(tag.auf!=null&&m<tag.auf);
  const h0=Math.max(0,Math.floor(Math.min(p.s,F.plan?F.plan.s:p.s)/60)-1),h1=Math.min(23,Math.max(Math.ceil(p.e/60)+1,h0+6));let st="";
- for(let i=h0;i<=h1;i++){const r=tag.h[i];if(r)st+=`<div class="${i*60+30>p.s&&i*60<p.e?"on":""}"><span>${i}</span>${wtSym(wtArt(r.code,nacht(i*60)))}<b>${WTK.r0(r.T)}°</b><small>${r.pp>=10?n0(r.pp)+" %":"&nbsp;"}</small></div>`}
- const L=p.fl.map(f=>f[2]);if(p.lv<2){if(p.Af<3&&!L.some(x=>/^Gefühlt/.test(x)))L.push("Kalt, das Laufband ist eine gute Alternative");if(p.w>=20&&p.w<WTK.G.wind)L.push(`Wind bis ${n0(p.w)} km/h`);if(p.dunkel)L.push(`Dunkel, Licht mitnehmen (Sonne ${WTK.uhr(tag.auf)} bis ${WTK.uhr(tag.unter)})`)}
- if(o.flex)L.push(`Gerechnet mit ${o.dauer} Min`);if(F.fest)L.push("Feste Startzeit");if(fern)L.push("Noch ein paar Tage hin, das kann sich ändern");
- return`<details class="lw" data-wtd="${d}"${WT.auf.has(d)?" open":""}><summary><span class="lwi ${t.ton}">${wtSym(wtArt(p.code,nacht((p.s+p.e)/2)))}</span><span class="lwx"><b>${o.flex?"Falls du läufst: "+t.kopf.replace(/^(Am|Besser)/,x=>x.toLowerCase()):t.kopf}</b><small>${h(t.sub)}</small></span><b class="lwt">${WTK.r0(p.T)}°</b>${ic("chev")}</summary>
- <div class="lwb"><div class="lwh">${st}</div>${L.length?`<ul class="trl">${L.map(x=>`<li>${h(x)}</li>`).join("")}</ul>`:""}
- <p class="lwf"><span>${h(wtOrt().name)}, Stand ${new Date(W.ts).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span><button class="btn sm" data-wtort="1">Ort ändern</button></p></div></details>`}
+ for(let i=h0;i<=h1;i++){const r=tag.h[i];if(r)st+=`<div class="${i*60+30>p.s&&i*60<p.e?"on":""}"><span>${i}</span>${wtSym(wtArt(r.code,nacht(i*60)))}<b>${WTK.r0(r.T)}°</b>${r.pp>=20?`<small>${n0(r.pp)} %</small>`:""}</div>`}
+ /* Höchstens zwei kurze Hinweise */
+ const L=p.fl.map(f=>f[2]);if(p.lv<2){if(p.dunkel)L.push("Dunkel, Licht mitnehmen");if(p.Af<3&&!L.some(x=>/^Gefühlt/.test(x)))L.push(`Gefühlt ${WTK.r0(p.Af)}°`)}
+ const alt=Date.now()-W.ts>108e5?`, Stand ${new Date(W.ts).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}`:"";
+ return`<details class="lw" data-wtd="${d}"${WT.auf.has(d)?" open":""}><summary><span class="lwi ${t.ton}">${wtSym(wtArt(p.code,nacht((p.s+p.e)/2)))}</span><span class="lwx">${o.flex?"Falls du läufst: "+t.kopf.replace(/^(Am|Besser)/,x=>x.toLowerCase()):t.kopf}${t.sub?`<small>${h(t.sub)}</small>`:""}</span><span class="lwt">${WTK.r0(p.T)}°</span>${ic("chev")}</summary>
+ <div class="lwb"><div class="lwh">${st}</div>${L.length?`<p>${h(L.slice(0,2).join(" · "))}</p>`:""}
+ <p class="lwf"><button data-wtort="1">${h(wtOrt().name)} ändern</button><span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>${alt}</span></p></div></details>`}
 /* Ort wählen. Vorschlag: der Ort, den Garmin am häufigsten in die Namen deiner Läufe schreibt */
 function wtVorschlag(){const N={};for(const a of(C.store&&C.store.acts||[])){const m=/^(.+?) (?:Laufen|Running)$/.exec(a.name||"");if(m&&isRunA(a))N[m[1]]=(N[m[1]]||0)+1}return(Object.entries(N).sort((a,b)=>b[1]-a[1])[0]||[""])[0]}
-function wtFormular(){const o=wtOrt();return`<div class="lww"><b>Laufwetter</b><small>Wo läufst du meistens?</small><form data-wtform="1"><input class="inp" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Ort" placeholder="Ort" value="${h(WT.q??(o?o.name:wtVorschlag()))}"><button class="btn p">Suchen</button></form>
- ${WT.msg?`<p class="s mute">${h(WT.msg)}</p>`:""}${(WT.treffer||[]).map((r,i)=>`<button class="btn w lwr" data-wtnimm="${i}"><b>${h(r.name)}</b><small>${h([r.admin1,r.country].filter(Boolean).join(", "))}</small></button>`).join("")}${o?`<button class="btn w" data-wtort="0">Abbrechen</button>`:""}</div>`}
+function wtFormular(){const o=wtOrt();if(!WT.wahl)return`<button class="lwn" data-wtort="1"><span class="lwi">${wtSym("wolke")}</span><span class="lwx">Laufwetter anzeigen</span>${ic("chev")}</button>`;
+ return`<div class="lww"><form data-wtform="1"><input class="inp" name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Ort" placeholder="Wo läufst du?" value="${h(WT.q??(o?o.name:wtVorschlag()))}"><button class="btn p">Suchen</button></form>
+ ${WT.msg?`<p class="s mute">${h(WT.msg)}</p>`:""}${(WT.treffer||[]).map((r,i)=>`<button class="btn w lwr" data-wtnimm="${i}"><b>${h(r.name)}</b><small>${h([r.admin1,r.country].filter(Boolean).join(", "))}</small></button>`).join("")}<button class="lwa" data-wtort="0">Abbrechen</button></div>`}
 /* Platzhalter im Plan. Gefüllt wird im selben Zug und nach jedem Laden, ohne die Seite neu zu zeichnen */
 function wtSlot(d){if(!wtTag(d))return"";queueMicrotask(wtFuellen);return`<div class="lws" data-wt="${d}">${wtInnen(d)}</div>`}
 function wtFuellen(){const S=[...document.querySelectorAll("main [data-wt]")];if(!S.length)return;const frage=!wtOrt()||WT.wahl;
@@ -116,9 +117,9 @@ document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.clos
 document.addEventListener("toggle",ev=>{const d=ev.target.dataset&&ev.target.dataset.wtd;if(d)WT.auf[ev.target.open?"add":"delete"](d)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wtFuellen()});
 (()=>{if(typeof document==="undefined"||!document.head)return;const s=document.createElement("style");s.textContent=`
-.lws:empty{display:none}.lws{margin-top:12px}.lw{border-radius:14px;background:var(--fill,var(--grid))}.lw>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;list-style:none;cursor:pointer;min-height:44px}.lw>summary::-webkit-details-marker{display:none}
-.lwi{flex:none;display:grid}.lwi .ic{width:24px;height:24px}.lwi.g{color:var(--g)}.lwi.y{color:var(--y)}.lwi.r{color:var(--r)}.lwx{flex:1;min-width:0}.lwx b{display:block;font-size:15px;font-weight:600;line-height:1.3}.lwx small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.lwt{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-.lw>summary>.ic{width:16px;height:16px;color:var(--mute);transition:transform .2s}.lw[open]>summary>.ic{transform:rotate(90deg)}.lwb{padding:0 12px 12px}
-.lwh{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:2px 0 10px}.lwh::-webkit-scrollbar{display:none}.lwh div{flex:1 0 40px;display:grid;justify-items:center;gap:3px;padding:7px 0;border-radius:10px;font-variant-numeric:tabular-nums}.lwh .on{background:color-mix(in srgb,var(--acc) 16%,transparent)}.lwh span,.lwh small{font-size:12px;color:var(--mute)}.lwh .ic{width:19px;height:19px}.lwh b{font-size:14px;font-weight:600}
-.lwf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:12.5px;color:var(--mute)}.lwf a{color:inherit;white-space:nowrap}.lwf .btn{flex:none}
-.lww{border-radius:14px;background:var(--fill,var(--grid));padding:12px;display:grid;gap:8px}.lww>small{color:var(--mute);font-size:13px;margin-top:-6px}.lww form{display:flex;gap:8px}.lww .inp.inp{flex:1;min-width:0;background:var(--card)}.lww p{margin:0}.lww .btn.lwr.lwr{display:flex;background:var(--card)!important;justify-content:space-between;align-items:baseline;gap:8px;text-align:left}.lwr small{color:var(--mute);font-weight:400}`;document.head.appendChild(s)})();
+.lws:empty{display:none}.lws{margin:2px 0}.lws+.tra{margin-top:6px}.lw>summary,.lwn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;list-style:none;cursor:pointer}.lw>summary::-webkit-details-marker{display:none}
+.lwi{flex:none;display:grid;color:var(--mute)}.lwi .ic{width:19px;height:19px}.lwi.g{color:var(--g)}.lwi.y{color:var(--y)}.lwi.r{color:var(--r)}.lwx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lwx small{font-size:13px;color:var(--mute);margin-left:8px}.lwt{color:var(--mute);font-variant-numeric:tabular-nums}
+.lw>summary>.ic,.lwn>.ic{width:16px;height:16px;color:var(--mute);transition:transform .2s}.lw[open]>summary>.ic{transform:rotate(90deg)}.lwb{padding-bottom:8px}.lwb p{margin:8px 0 0;font-size:13.5px;color:var(--mute)}
+.lwh{display:flex;overflow-x:auto;scrollbar-width:none}.lwh::-webkit-scrollbar{display:none}.lwh div{flex:1 0 38px;display:grid;justify-items:center;align-content:start;gap:3px;padding:6px 0;border-radius:10px;font-variant-numeric:tabular-nums}.lwh .on{background:var(--fill,var(--grid))}.lwh span,.lwh small{font-size:12px;color:var(--mute)}.lwh .ic{width:17px;height:17px}.lwh b{font-size:13.5px;font-weight:600}
+.lwb .lwf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:12.5px}.lwf a{color:inherit;text-decoration:none}.lwf button,.lwa{border:0;background:none;padding:0;min-height:44px;font:inherit;font-size:13.5px;color:var(--acct,var(--acc))}
+.lww{display:grid;gap:8px;padding:6px 0}.lww form{display:flex;gap:8px}.lww .inp.inp{flex:1;min-width:0;background:var(--fill)}.lww p{margin:0}.lww .btn.lwr.lwr{display:flex;background:var(--fill)!important;justify-content:space-between;align-items:baseline;gap:8px;text-align:left}.lwr small{color:var(--mute);font-weight:400}`;document.head.appendChild(s)})();

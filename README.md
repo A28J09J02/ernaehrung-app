@@ -117,7 +117,7 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Anpassungen**: Kasten mit Ampel, vorher geplanter Einheit und Nachtwerten gegen den eigenen 28-Tage-Schnitt; Gründe unter „Warum?“.
 - **Prognose**: Läufe an flexiblen Tagen zählen in die Trainingsquote; der Renntag rechnet höchstens mit dem Umfang, der sich vom heutigen Stand aufbauen lässt.
 - **Prognose, Aufklapper**: „Was alles einfließt“ zerlegt die Renntag-Zeit in Schritte (`day.teile`, Summe = Prognose), „Was dich schneller macht“ ändert je eine Größe (`day.hebel`), „Verlauf“ rechnet 9 Wochen erst beim Aufklappen nach (`mpVerlauf`).
-- **Laufwetter** (`wetter.js`): Zeile an den Lauftagen der nächsten 7 Tage (Training und Trainingsplan) mit der besten Startzeit, aufklappbar mit Stundenverlauf und Gründen. Grenzwerte wie im Trainingsassistenten des Laptop-Dashboards. Werktags höchstens 3 Stunden vor der geplanten Zeit, Gruppenläufe nur zur festen Zeit, bei fast gleichem Wetter bleibt die geplante Zeit. Vorhersage von Open-Meteo, Ort in `profil.json` → `laufOrt`. Test: `node tools/wetter_test.js`.
+- **Laufwetter** (`wetter.js`): eine schmale Zeile ohne eigenen Kasten an Lauftagen von heute bis in 3 Tagen (Jonas: „nicht too much“) mit der besten Startzeit; Stundenverlauf, Hinweise und Ort erst nach dem Aufklappen. Grenzwerte wie im Trainingsassistenten des Laptop-Dashboards. Werktags höchstens 3 Stunden vor der geplanten Zeit, Gruppenläufe nur zur festen Zeit, bei fast gleichem Wetter bleibt die geplante Zeit. Vorhersage von Open-Meteo, Ort in `profil.json` → `laufOrt`. Test: `node tools/wetter_test.js`.
 
 ## Stand 23.12.2026: Einsichten
 - **`einsichten.js`**, zwei Karten im Reiter Gesundheit, Rechnung in `EIN` (Test: `node tools/einsichten_test.js`).
