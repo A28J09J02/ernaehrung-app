@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=7b57826"></script>
+<script src="design.js?v=f60d3ed"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1283,24 +1283,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=7b57826"></script>
-<script src="todos.js?v=7b57826"></script>
-<script src="gesund.js?v=7b57826"></script>
-<script src="einsichten.js?v=7b57826"></script>
-<script src="training.js?v=7b57826"></script>
-<script src="umplan.js?v=7b57826"></script>
-<script src="planen.js?v=7b57826"></script>
-<script src="gewichte.js?v=7b57826"></script>
-<script src="lauf.js?v=7b57826"></script>
-<script src="wetter.js?v=7b57826"></script>
-<script src="mpkern.js?v=7b57826"></script>
-<script src="prognose.js?v=7b57826"></script>
-<script src="mitteilungen.js?v=7b57826"></script>
-<script src="suche.js?v=7b57826"></script>
-<script src="gefuehl.js?v=7b57826"></script>
-<script src="erfolge.js?v=7b57826"></script><script src="plus.js?v=7b57826"></script>
-<script src="nav.js?v=7b57826"></script>
-<script src="figur.js?v=7b57826"></script>
+<script src="kern.js?v=f60d3ed"></script>
+<script src="todos.js?v=f60d3ed"></script>
+<script src="gesund.js?v=f60d3ed"></script>
+<script src="einsichten.js?v=f60d3ed"></script>
+<script src="training.js?v=f60d3ed"></script>
+<script src="umplan.js?v=f60d3ed"></script>
+<script src="planen.js?v=f60d3ed"></script>
+<script src="gewichte.js?v=f60d3ed"></script>
+<script src="lauf.js?v=f60d3ed"></script>
+<script src="wetter.js?v=f60d3ed"></script>
+<script src="mpkern.js?v=f60d3ed"></script>
+<script src="prognose.js?v=f60d3ed"></script>
+<script src="mitteilungen.js?v=f60d3ed"></script>
+<script src="suche.js?v=f60d3ed"></script>
+<script src="gefuehl.js?v=f60d3ed"></script>
+<script src="erfolge.js?v=f60d3ed"></script><script src="plus.js?v=f60d3ed"></script>
+<script src="nav.js?v=f60d3ed"></script>
+<script src="figur.js?v=f60d3ed"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1790,7 +1790,7 @@ function potCard(d){const T=TODAY();if(d!==T||!ausOn())return"";const P=potSum(T
 const SYNC_ALT_H=14;
 function syncAlt(){const sy=C.store&&C.store.synced;if(cur!==TODAY()||!sy||!CFG.token)return"";const std=(Date.now()/1000-sy)/3600;if(std<SYNC_ALT_H)return"";
  const seit=new Date(sy*1000).toLocaleString("de-DE",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
- return`<button class="card potc no" data-syncalt="1"><span class="poth"><span style="color:var(--ink)">${ic("warn")}Keine neuen Garmin-Daten</span><small>seit ${seit}</small></span><small class="mute" style="display:block;margin-top:4px">Antippen, um es noch einmal zu versuchen.</small></button>`}
+ return`<button class="card potc" data-syncalt="1"><span class="poth" style="margin:0"><span style="display:flex;align-items:center;gap:8px"><span class="warn" style="display:flex">${ic("warn")}</span>Keine neuen Garmin-Daten</span></span><small class="mute" style="display:block;margin-top:6px">Seit ${seit}. Antippen, um es noch einmal zu versuchen.</small></button>`}
 /* Echter Datenstand der Uhr: Garmin liefert für heute nur bis zur letzten Synchronisierung Uhr → Garmin Connect (days[d].wend).
    „Garmin-Stand“ (store.synced) ist nur der Abruf der App und sagt darüber nichts. Veraltet = Uhrdaten enden >90 Min vor dem Abruf. */
 function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=C.store&&C.store.synced;
@@ -3162,7 +3162,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="7b57826";
+const APPV="f60d3ed";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
