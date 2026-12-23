@@ -119,6 +119,8 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Prognose, Aufklapper**: „Was alles einfließt“ zerlegt die Renntag-Zeit in Schritte (`day.teile`, Summe = Prognose), „Was dich schneller macht“ ändert je eine Größe (`day.hebel`), „Verlauf“ rechnet 9 Wochen erst beim Aufklappen nach (`mpVerlauf`).
 - **Laufwetter** (`wetter.js`): eine schmale Zeile ohne eigenen Kasten an Lauftagen von heute bis in 3 Tagen (Jonas: „nicht too much“) mit der besten Startzeit; Stundenverlauf, Hinweise und Ort erst nach dem Aufklappen. Grenzwerte wie im Trainingsassistenten des Laptop-Dashboards. Werktags höchstens 3 Stunden vor der geplanten Zeit, Gruppenläufe nur zur festen Zeit, bei fast gleichem Wetter bleibt die geplante Zeit. Vorhersage von Open-Meteo, Ort in `profil.json` → `laufOrt`. Test: `node tools/wetter_test.js`.
 
+- **Verschieben** (`planen.js`, Rechnung `umplan.js` = Kopie von `src/js/29-umplan-kern.js`): „Verschieben“ unter offenen Einheiten (anderer Tag, fällt aus, krank), dazu eine Zeile mit Grund und „Rückgängig“ bei allem, was von allein verschoben wurde. Regeln in der Haupt-README. Überall sonst `umPlan()`/`planDay()` nutzen, nie `C.plan`/`C.anp` direkt (Ausnahme: Prognose, sie rechnet mit dem ursprünglichen Plan). Test: `node tools/umplan_test.js`.
+
 ## Stand 23.12.2026: Einsichten
 - **`einsichten.js`**, zwei Karten im Reiter Gesundheit, Rechnung in `EIN` (Test: `node tools/einsichten_test.js`).
 - **Erholung auf einen Blick** (`einWoche`): Schlafscore, HRV und Ruhepuls der letzten 7 Tage in der Karte „Gut erholt …“, Farben aus `gzRate`, Zeile antippen öffnet die Detailseite.

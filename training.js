@@ -130,7 +130,7 @@ function trNacht(d){const r=gzDay(d),z=[],b=f=>gzBaseAt(f,d);
 const trPaare=L=>L.length?`<ul class="trp">${L.map(x=>`<li>${x.f?`<b>${h(x.f)}</b>${x.g?`<small>${h(x.g)}</small>`:""}`:h(x.g)}</li>`).join("")}</ul>`:"";
 const trWeg=t=>h(String(t||"").replace(/^[^A-Za-zÄÖÜ0-9]+/,""));
 /* Kasten „Angepasst“: Ampel, was vorher geplant war, Gründe aufklappbar. nacht = Nachtwerte dieses Tages dazu */
-function trAnpassung(d,o={}){const x=((C.anp&&C.anp.items)||[]).filter(y=>y.date===d).pop();if(!x)return"";
+function trAnpassung(d,o={}){const A=umPlan().anp,x=((A&&A.items)||[]).filter(y=>y.date===d).pop();if(!x)return"";
  const G=trGrund(x.grund),v=x.vorher||{},gleich=v.title&&x.jetzt&&v.title===x.jetzt.title;
  return`<div class="tra"><div class="trk"><b>${ic("repeat")}${x.vorlaeufig?"Vorläufig angepasst":"Angepasst"}</b>${!x.vorlaeufig&&G.ampel?tone(G.ampel,TR_AMPEL[G.ampel]):""}</div>
  ${v.title&&!gleich?`<p class="trv">Geplant war: ${trWeg(v.title)}</p>`:""}${o.nacht&&!x.vorlaeufig?trNacht(d):""}

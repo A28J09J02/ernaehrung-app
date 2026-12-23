@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=e41e188"></script>
+<script src="design.js?v=0259801"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1283,22 +1283,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=e41e188"></script>
-<script src="todos.js?v=e41e188"></script>
-<script src="gesund.js?v=e41e188"></script>
-<script src="einsichten.js?v=e41e188"></script>
-<script src="training.js?v=e41e188"></script>
-<script src="gewichte.js?v=e41e188"></script>
-<script src="lauf.js?v=e41e188"></script>
-<script src="wetter.js?v=e41e188"></script>
-<script src="mpkern.js?v=e41e188"></script>
-<script src="prognose.js?v=e41e188"></script>
-<script src="mitteilungen.js?v=e41e188"></script>
-<script src="suche.js?v=e41e188"></script>
-<script src="gefuehl.js?v=e41e188"></script>
-<script src="erfolge.js?v=e41e188"></script><script src="plus.js?v=e41e188"></script>
-<script src="nav.js?v=e41e188"></script>
-<script src="figur.js?v=e41e188"></script>
+<script src="kern.js?v=0259801"></script>
+<script src="todos.js?v=0259801"></script>
+<script src="gesund.js?v=0259801"></script>
+<script src="einsichten.js?v=0259801"></script>
+<script src="training.js?v=0259801"></script>
+<script src="umplan.js?v=0259801"></script>
+<script src="planen.js?v=0259801"></script>
+<script src="gewichte.js?v=0259801"></script>
+<script src="lauf.js?v=0259801"></script>
+<script src="wetter.js?v=0259801"></script>
+<script src="mpkern.js?v=0259801"></script>
+<script src="prognose.js?v=0259801"></script>
+<script src="mitteilungen.js?v=0259801"></script>
+<script src="suche.js?v=0259801"></script>
+<script src="gefuehl.js?v=0259801"></script>
+<script src="erfolge.js?v=0259801"></script><script src="plus.js?v=0259801"></script>
+<script src="nav.js?v=0259801"></script>
+<script src="figur.js?v=0259801"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1403,6 +1405,7 @@ function apply(obj,op){
   if(rad||kcal)tg[op.d]={rad,kcal};else delete tg[op.d];o.tage=tg;if(!o.info)o.info="Zusatz-Verbrauch je Tag (KingStats): rad = Fahrten „Rad zur Arbeit“, kcal = von Hand";return o}
  if(op.t==="wasser"){const o={...(obj||{})},n=Math.max(0,Math.min(40,Math.round(+op.n||0)));if(n)o[op.d]=n;else delete o[op.d];return o}
  if(op.t==="kg")return gwApply(obj,op);
+ if(/^um/.test(op.t))return umApply(obj,op);
  if(op.t==="gym"){const o={...(obj||{})},L=new Set(o[op.d]||[]);op.v?L.add(op.k):L.delete(op.k);if(L.size)o[op.d]=[...L];else delete o[op.d];return o}
  if(op.t==="food"||op.t==="fooddel"){const o=obj||{items:[]},it=(o.items||[]).filter(x=>x.id!==(op.t==="food"?op.item.id:op.id));
   if(op.t==="food")it.push(op.item);return{...o,items:it}}
@@ -1419,10 +1422,11 @@ function local(path,op){REV++;
  else if(path===P_ZUS)C.zus=apply(C.zus,op);
  else if(path===P_WAS)C.wasser=apply(C.wasser,op);
  else if(path===P_GEW)C.gewichte=apply(C.gewichte,op);
+ else if(path===P_TR)C.tr=apply(C.tr,op);
  else{const m=path.slice(-12,-5);C.months[m]=apply(C.months[m]||{},op)}}
-function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else if(path===P_GEW)C.gewichte=v||{};else C.months[path.slice(-12,-5)]=v||{};
+function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else if(path===P_GEW)C.gewichte=v||{};else if(path===P_TR)C.tr=v||{};else C.months[path.slice(-12,-5)]=v||{};
  for(const x of Q)if(x.path===path)local(path,x.op)}
-const lies=p=>p===P_PROF?C.profil:p===P_LM?C.lm:p===TD_P?C.todos:p===TD_W?C.waage:p===P_ZIEL?C.ziele:p===P_GYM?C.gym:p===P_ZUS?C.zus:p===P_WAS?C.wasser:p===P_GEW?C.gewichte:C.months[p.slice(-12,-5)];
+const lies=p=>p===P_PROF?C.profil:p===P_LM?C.lm:p===TD_P?C.todos:p===TD_W?C.waage:p===P_ZIEL?C.ziele:p===P_GYM?C.gym:p===P_ZUS?C.zus:p===P_WAS?C.wasser:p===P_GEW?C.gewichte:p===P_TR?C.tr:C.months[p.slice(-12,-5)];
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
  if("d" in op&&!/^\d{4}-\d\d-\d\d$/.test(op.d||"")){console.warn("Ungültiges Datum beim Speichern",op.d);const d=/^\d{4}-\d\d-\d\d$/.test(cur)?cur:TODAY();op={...op,d};path=pMonth(d)}
@@ -1440,7 +1444,7 @@ async function flush(){
  let bad=null;const tried=new Set(Q.map(x=>x.path));
  try{for(const path of tried)try{const ops=Q.filter(x=>x.path===path);let ok=false;
    for(let i=0;i<4&&!ok;i++){const{data,sha}=await getJson(path);let v=data;for(const x of ops)v=apply(v,x.op);
-    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":path===P_GEW?"Training: Gym-Gewichte (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
+    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":path===P_GEW?"Training: Gym-Gewichte (iPhone)":path===P_TR?"Training: Plan verschoben (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
     ok=await put(path,v,sha,msg);if(ok){HOCH[path]=++HOCHN;Q=Q.filter(x=>!ops.includes(x));saveQ();setFile(path,v)}}
    if(!ok)throw new Error("Konflikt beim Speichern")}catch(e){if(e.auth||e.net)throw e;bad=e;errLog("Hochladen "+path+": "+e.message)}
   saveC();if(bad)throw bad;if(status==="offline")status=""}
@@ -1485,19 +1489,19 @@ async function loadAll(){
    /* geänderte Dateien roh holen (16.12.2026): die Prüfsumme steht schon in der Ordnerliste – spart die Base64-Verpackung (≈ halbe Datenmenge) */
    J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):sha[f]?getRaw(f).then(v=>({data:v,sha:v==null?null:sha[f]})):getJson(f),
    R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
-  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,gk,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),J(P_GEW,C.gewichte),
+  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,gk,tr,uml,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),J(P_GEW,C.gewichte),J(P_TR,C.tr),R("data/umplan.json",C.um),
    ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
   /* Was während des Ladens hochgeladen wurde, ist neuer als das eben Geholte und bleibt stehen. Sonst verschwände ein frischer Eintrag
      aus der Anzeige, obwohl er gespeichert ist (23.12.2026). Ohne Prüfsumme und Kopfstand holt die nächste Prüfung diese Dateien neu. */
   const neuer=Object.keys(HOCH).filter(p=>HOCH[p]>h0),alt={};for(const p of neuer){alt[p]=lies(p);delete sha[p]}
   const nm={};ms.forEach((m,i)=>nm[m]=mm[i].data||{});
-  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.gewichte=gk.data||{};C.months=nm;
+  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.gewichte=gk.data||{};C.tr=tr.data||{};C.months=nm;
   C.todos=td.data||{items:[],done:{},fertig:{}};C.waage=wg.data||{tage:{}};delete C.shop;
   /* erste Todos anlegen (nur wenn es noch gar keine Datei gibt) */
   const seed=!td.data&&!td.sha&&!td.kept;
   if(st&&st.v){C.store=trimStore(st.v,STTAGE);KV.set("store_full",JSON.stringify(st.v))}else if(st===null)C.store=null;
   if(pl&&pl.v){C.plan=trimPlan(pl.v);KV.set("plan_full",JSON.stringify(pl.v))}else if(pl===null)C.plan=null;C.planT=TODAY();
-  C.anp=an&&an.v!==undefined?an.v:an;
+  C.anp=an&&an.v!==undefined?an.v:an;C.um=uml&&uml.v!==undefined?uml.v:uml;
   for(const p of neuer)setFile(p,alt[p]);
   for(const x of Q)if(!neuer.includes(x.path))local(x.path,x.op);
   C.shas=sha;C.cachev=CV;C.head=neuer.length?null:hd;C.ts=Date.now();saveC();status="";
@@ -1531,8 +1535,8 @@ const prof=()=>{const w=GW();return EK.prof({...(w?{weight:Math.round(w*10)/10}:
    nach dem angepassten Lauf (z. B. Long Run auf 7 km gekürzt → kein Extra). Gemerkt, solange Plan/Anpassungen gleich bleiben. */
 let PADJ={};
 function planAdj(){if(!C.plan||!C.plan.days)return null;const pov=localStorage.getItem("ern_plan_orig")||"";
- if(PADJ.p===C.plan&&PADJ.a===C.anp&&PADJ.o===pov&&PADJ.t===TODAY())return PADJ.v;const v={};for(const d in C.plan.days)v[d]=planDay(d);
- PADJ={p:C.plan,a:C.anp,o:pov,t:TODAY(),v};return v}
+ if(PADJ.p===C.plan&&PADJ.a===C.anp&&PADJ.o===pov&&PADJ.t===TODAY()&&PADJ.um===C.um&&PADJ.tr===C.tr)return PADJ.v;const v={};for(const d in C.plan.days)v[d]=planDay(d);
+ PADJ={p:C.plan,a:C.anp,o:pov,t:TODAY(),um:C.um,tr:C.tr,v};return v}
 /* Zusatz-Verbrauch (17.12.2026): „Rad zur Arbeit“ = RADK kcal je Fahrt. Gemessen 59 Pendelfahrten 08–12/2026 (2–3 km): Ø 72 kcal netto
    (ohne Grundumsatz), Median 69; Garmin zählt ohne Workout schon ~15–20 je Fahrt → vorsichtig 50 kcal (er will abnehmen). */
 const RADK=50,zusDay=d=>{const x=((C.zus&&C.zus.tage)||{})[d];return x?{rad:+x.rad||0,kcal:+x.kcal||0}:{rad:0,kcal:0}},zusK=d=>{const x=zusDay(d);return x.rad*RADK+x.kcal};
@@ -2074,8 +2078,9 @@ const istSa=d=>new Date(d+"T12:00:00").getDay()===6;
 const planHit=(pd,a)=>!pd||(istSa(a.date)&&pd.type!=="race")?isSportA(a):pd.type==="run"||pd.type==="race"?isRunA(a):pd.type==="gym"?isGymA(a):isSportA(a);
 const planActs=(d,pd)=>(C.store&&C.store.acts||[]).filter(a=>a.date===d&&planHit(pd,a));
 const POV=()=>LS.get("plan_orig",{});
-function planDay(d){const P=C.plan&&C.plan.days||{},p=P[d];if(!p)return null;let n={...p},ch=false;
- for(const x of(C.anp&&C.anp.items||[]).filter(y=>y.date===d)){const j=x.jetzt||{};if(j.type&&j.type!==p.type&&j.type!=="rest")continue;ch=true;
+/* U = Plan und Anpassungen mit allen Verschiebungen (umplan.js) */
+function planDay(d){const U=umPlan(),P=U.plan&&U.plan.days||{},p=P[d];if(!p)return null;let n={...p},ch=false;
+ for(const x of(U.anp&&U.anp.items||[]).filter(y=>y.date===d)){const j=x.jetzt||{};if(j.type&&j.type!==p.type&&j.type!=="rest")continue;ch=true;
   ["title","dur","km","desc"].forEach(f=>{if(j[f]!==undefined)n[f]=j[f]});if(j.type==="rest")n.type="rest";if(x.zusatz)n.desc=(n.desc||"")+" · Zusatz: "+x.zusatz;n.adj=x.grund||"angepasst"}
  /* „Alten Plan machen“: der Nutzer wählt für diesen Tag den ursprünglichen Plan (nur auf diesem Gerät gemerkt) */
  if(ch&&POV()[d])return{...p,orig:true};
@@ -2101,12 +2106,12 @@ function vPlan(){
    sc=st==="erledigt"?"var(--g)":st==="verpasst"?"var(--r)":"var(--acc)";
   const title=trTitel(pd),meta=[pd.start&&pd.start+" Uhr",pd.dur&&pd.dur+" Min",pd.km&&pd.km+" km"].filter(Boolean).join(" · ");
   o+=`<div class="card" style="padding:12px 14px;${d===T?"border:2px solid var(--acc)":""}${past?";opacity:.75":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
-   <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[planArt(pd)]||"•"} ${h(pd.type==="rest"&&!pd.adj?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
+   <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[planArt(pd)]||"•"} ${h(pd.type==="rest"&&!pd.adj&&!pd.um?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
    ${meta?`<div class="s mute">${meta}</div>`:""}
    ${done&&istSa(d)&&pd.type==="run"&&!acts.some(isRunA)?`<p class="trf">Samstag ist flexibel, deine Einheit zählt.</p>`:""}
-   ${wtSlot(d)}${pd.hasAdj?trAnpassung(d):""}
+   ${wtSlot(d)}${umHinweis(d,pd)}${pd.hasAdj?trAnpassung(d):""}
    ${planArt(pd)==="gym"&&trTeile(pd.desc,true).items.length&&d!==T?trKlapp((g=>`Übungen${g.n?` <small class="mute">${g.n} von ${g.g} erledigt</small>`:""}`)(gymStand(d,pd.desc)),gymCheck(d,pd.desc)):d===T?trInhalt(d,pd):trKlapp("Details",trInhalt(d,pd))}
-   ${acts.length||other.length?`<div class="s mute" style="margin-top:6px">${[...acts,...other].map(a=>`<span${acts.includes(a)?"":' style="opacity:.55" title="zählt nicht als Einheit"'}>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min</span>`).join(" · ")}</div>`:""}</div>`}
+   ${acts.length||other.length?`<div class="s mute" style="margin-top:6px">${[...acts,...other].map(a=>`<span${acts.includes(a)?"":' style="opacity:.55" title="zählt nicht als Einheit"'}>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min</span>`).join(" · ")}</div>`:""}${umKnopf(d,pd,done)}</div>`}
  return o+`<p class="foot">Der Plan selbst (data/plan.json) wird nie automatisch geändert – Anpassungen liegen als eigene Ebene darüber. Größere Änderungen besprechen wir im Chat.</p>`}
 
 /* ===== Vitamine & Mineralstoffe eines Tages ===== */
@@ -2965,7 +2970,7 @@ async function setup(f){const repo=f.elements.repo.value.trim(),token=f.elements
  catch(e){CFG.token="";showSetup(e.message||"Keine Verbindung")}}
 
 /* Abmelden (22.12.2026): nicht nur den Token, auch Tagebuch, Gewicht und Garmin-Werte vom Gerät löschen. Design und Haptik bleiben. */
-async function wipeLocal(){clearTimeout(saveC.t);saveC.t=0;CFG={...CFG,token:""};Q=[];C={profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,ts:0};REV++;for(const k in MEM)delete MEM[k];
+async function wipeLocal(){clearTimeout(saveC.t);saveC.t=0;CFG={...CFG,token:""};Q=[];C={profil:null,lm:{items:[]},months:{},store:null,plan:null,anp:null,um:null,tr:null,ts:0};REV++;for(const k in MEM)delete MEM[k];
  try{for(const k of Object.keys(localStorage))if(k.startsWith("ern_")&&!["ern_theme","ern_haptik"].includes(k))localStorage.removeItem(k)}catch(e){}
  try{await caches.delete("ern-kv")}catch(e){}LS.set("cfg",CFG);showSetup()}
 
@@ -3150,7 +3155,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="e41e188";
+const APPV="0259801";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
