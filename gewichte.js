@@ -53,7 +53,7 @@ function gwFeld(d,x,desc){const K=gwKeys(x.name);if(!K.length)return"";const p=g
   ${gwVerlauf(V)}${k==="beinpresse leicht"&&!V.length?gwNormal(d):""}${p<1&&!w.plan&&!w.heute&&w.last?`<small>Heute leichter, laut Plan ca. ${Math.round(p*100)} %</small>`:""}</div>`}).join("")}</div>`}
 
 /* ---------- Speichern ---------- */
-function gwSichern(){clearTimeout(gwSichern.t);const L=[...GW_NEU.values()];GW_NEU.clear();for(const x of L)change(P_GEW,{t:"kg",d:x.d,k:x.k,kg:x.kg,p:x.p},true)}
+function gwSichern(){clearTimeout(gwSichern.t);const L=[...GW_NEU.values()];GW_NEU.clear();for(const x of L)kfKraft(x),change(P_GEW,{t:"kg",d:x.d,k:x.k,kg:x.kg,p:x.p},true)}
 function gwSetzen(row,kg){const[d,k]=row.dataset.gwk.split("|");GW_NEU.set(d+"|"+k,{d,k,kg,p:+row.dataset.p});
  const inp=row.querySelector("input"),box=row.closest(".gxr"),chip=box&&box.querySelector(".gwc");inp.value=kg?gwFmt(kg):"";
  if(chip){const W=[...box.querySelectorAll(".gwr input")].map(i=>({kg:gwNum(i.value)}));chip.querySelector("span").textContent=gwLabel(W);chip.classList.toggle("leer",!W.some(w=>w.kg))}
@@ -62,7 +62,7 @@ function gwSetzen(row,kg){const[d,k]=row.dataset.gwk.split("|");GW_NEU.set(d+"|"
 function gwHaken(d,key,an){gwSichern();const p=planDay(d);if(!p)return;const x=trTeile(p.desc,true).items.find(y=>y.key===key);if(!x)return;
  for(const k of gwKeys(x.name)){const L=(C.gewichte||{})[k]||[],e=L.find(y=>y.d===d);
   if(!an){if(e&&e.a)change(P_GEW,{t:"kg",d,k,kg:null},true);continue}
-  const w=gwPlanInfo(d,k,p.desc,x.info);if(!e&&w.kg&&(!w.last||w.last.kg!==w.kg))change(P_GEW,{t:"kg",d,k,kg:w.kg,p:gwAnteil(p.desc),a:1},true)}}
+  const w=gwPlanInfo(d,k,p.desc,x.info);if(!e&&w.kg&&(!w.last||w.last.kg!==w.kg))kfKraft({d,k,kg:w.kg}),change(P_GEW,{t:"kg",d,k,kg:w.kg,p:gwAnteil(p.desc),a:1},true)}}
 
 document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;let b;
  if(b=t.closest("[data-gwc]")){const k=b.dataset.gwc,auf=!GW_AUF.has(k),f=b.closest(".gxr").querySelector(".gwe");if(auf)GW_AUF.add(k);else GW_AUF.delete(k);

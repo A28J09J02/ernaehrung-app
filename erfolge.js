@@ -72,7 +72,7 @@ function erfCheck(){clearTimeout(erfCheck.t);erfCheck.t=setTimeout(()=>{try{if(!
   /* Beim ersten Mal gilt alles Bisherige als bekannt; viele auf einmal (neue Daten geladen) werden still übernommen */
   if(!still&&neu.length&&neu.length<=3){neu.sort((a,b)=>a.i-b.i);feiern(neu[neu.length-1],neu.length-1)}}catch(e){errLog("Meilensteine: "+e.message,e.stack)}},1500)}
 function feiern(n,mehr){const x=n.x,pb=n.i<0,f=document.createElement("div");f.id="feier";
- f.innerHTML=`<div class="fcd" role="dialog" aria-label="Meilenstein">${medal(x,pb?4:n.i,"big")}<small>${pb?"Neue Bestzeit":STF[n.i]}</small><b>${h(x.t)}</b><p>${pb?`${erfF(x,n.v)} ${x.u}, das sind ${erfT(n.alt-n.v)} schneller als bisher.`:`${x.inv?`Geschafft in ${erfF(x,n.v)}, das ist ${h(x.s(x.lv[n.i]))}`:h(x.s(x.lv[n.i]))+" geschafft"}.`}${mehr?` Dazu ${mehr} weitere${mehr>1?"":"r"}.`:""}</p><button class="btn p w" data-feierx="1">Weiter so</button></div>`;
+ f.innerHTML=`<div class="fcd" role="dialog" aria-label="Meilenstein">${kfFeier(n)}${medal(x,pb?4:n.i,"big")}<small>${pb?"Neue Bestzeit":STF[n.i]}</small><b>${h(x.t)}</b><p>${pb?`${erfF(x,n.v)} ${x.u}, das sind ${erfT(n.alt-n.v)} schneller als bisher.`:`${x.inv?`Geschafft in ${erfF(x,n.v)}, das ist ${h(x.s(x.lv[n.i]))}`:h(x.s(x.lv[n.i]))+" geschafft"}.`}${mehr?` Dazu ${mehr} weitere${mehr>1?"":"r"}.`:""}</p>${kfNeuText(n)}<button class="btn p w" data-feierx="1">Weiter so</button></div>`;
  document.body.appendChild(f);requestAnimationFrame(()=>f.classList.add("on"));setTimeout(confetti,180)}
 
 /* ---------- Anzeige ---------- */

@@ -130,3 +130,8 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Laden:** Was während des Ladens hochgeladen wurde (`HOCH`), überschreibt der ältere geladene Stand nicht mehr. Antwortet GitHub auf eine Ordnerliste mit einem Fehler, bleibt der letzte Stand stehen, statt ein leeres Tagebuch zu zeigen.
 - **Profil:** Es werden nur geänderte Felder geschrieben (`op.nur`), damit parallele Änderungen erhalten bleiben.
 - **Garmin-Sync:** Bei kurzen Störungen (HTTP 5xx) zwei weitere Versuche. Fehlen die Tageswerte ganz, bleibt der alte „Garmin-Stand“ stehen.
+
+## Stand 23.12.2026: Figur
+- **`figur.js`**: vier Figuren (`KF_ART`), Zubehör zum Freischalten (`KF_ZUB`, hängt an Stufen aus `erfolge.js`), Auswahl und Schalter unter Mehr → App → Figur (je Gerät: `ern_figur`, `ern_figur_art`, `ern_figur_zub`). Alle Figuren haben dieselben beweglichen Teile, eine neue braucht nur einen Eintrag in `KF_ART`.
+- **Auftritte:** Sie steht nirgends dauerhaft. `kfBote()` = von oben mit Sprechblase, `kfGast(ort)` = guckt kurz herein oder läuft durch, `kfFeier()` = im Meilenstein-Fenster.
+- **Regeln:** ein Mini-Update am Tag (`kfUpdate`), dazu nur echte Erfolge (Meilenstein, mehr Gewicht im Gym, geschaffter Lauf). Kein Schimpfen wegen Essen, kein Tagesgruß; Gespartes lobt sie nur, wenn mindestens 75 % des Ziels gegessen wurden. An den Lauf erinnert sie nur, wenn er nach der Anpassung (Ampel) noch gilt. Hereingucken ohne Worte höchstens alle 4 Minuten und 5-mal am Tag.
