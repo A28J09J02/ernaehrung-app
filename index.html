@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=9b6eeb3"></script>
+<script src="design.js?v=2617208"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1274,19 +1274,20 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=9b6eeb3"></script>
-<script src="todos.js?v=9b6eeb3"></script>
-<script src="gesund.js?v=9b6eeb3"></script>
-<script src="training.js?v=9b6eeb3"></script>
-<script src="gewichte.js?v=9b6eeb3"></script>
-<script src="lauf.js?v=9b6eeb3"></script>
-<script src="mpkern.js?v=9b6eeb3"></script>
-<script src="prognose.js?v=9b6eeb3"></script>
-<script src="mitteilungen.js?v=9b6eeb3"></script>
-<script src="suche.js?v=9b6eeb3"></script>
-<script src="gefuehl.js?v=9b6eeb3"></script>
-<script src="plus.js?v=9b6eeb3"></script>
-<script src="nav.js?v=9b6eeb3"></script>
+<script src="kern.js?v=2617208"></script>
+<script src="todos.js?v=2617208"></script>
+<script src="gesund.js?v=2617208"></script>
+<script src="einsichten.js?v=2617208"></script>
+<script src="training.js?v=2617208"></script>
+<script src="gewichte.js?v=2617208"></script>
+<script src="lauf.js?v=2617208"></script>
+<script src="mpkern.js?v=2617208"></script>
+<script src="prognose.js?v=2617208"></script>
+<script src="mitteilungen.js?v=2617208"></script>
+<script src="suche.js?v=2617208"></script>
+<script src="gefuehl.js?v=2617208"></script>
+<script src="plus.js?v=2617208"></script>
+<script src="nav.js?v=2617208"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1477,7 +1478,7 @@ async function loadAll(){
   C.shas=sha;C.cachev=CV;C.head=hd;C.ts=Date.now();saveC();status="";
   if(seed&&!Q.some(x=>x.path===TD_P))change(TD_P,{t:"tdinit",v:{items:TD_SEED(),done:{},fertig:{}}},true)}
  catch(e){clearTimeout(slow);if(e.auth)return showSetup(e.message);status="offline"}
- clearTimeout(slow);setStatus();render();flush();loadBls();if(status!=="offline"){autoSync();setTimeout(syncZiele,1500);setTimeout(pnCheck,2500);setTimeout(()=>{try{zielStartSave()}catch(e){}},3000)}}
+ clearTimeout(slow);setStatus();render();flush();loadBls();if(status!=="offline"){autoSync();setTimeout(syncZiele,1500);setTimeout(pnCheck,2500);setTimeout(()=>{try{zielStartSave();einKorrSave()}catch(e){}},3000)}}
 /* Lebensmitteldatenbank: Zeilen [Code, Name, Werte… (Reihenfolge = BLSM.felder), norm(Name)] */
 const BLSV=2;let BLSM={felder:["kcal","p","c","f","fib","sug","salt"],einheiten:{}};
 async function loadBls(force){
@@ -1762,7 +1763,7 @@ function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=
 const noGarmin=i=>{const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null;return i.d===TODAY()&&sy&&EK.day(sy)!==i.d};
 /* Verbrannt laut Garmin – Aktivkalorien hervorgehoben */
 /* So entsteht das Tagesziel: Grundziel (inkl. Ausgleich) + Aktivkalorien = Ziel heute */
-function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.orig:t.kcal)-t.train-(t.zus||0),bonusL=t.bonusAll?"aktiv verbrannt":"Training";
+function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.orig:t.kcal)-t.train-(t.zus||0)-(t.korr||0),bonusL=t.bonusAll?"aktiv verbrannt":"Training";
  const sy=C.store&&C.store.synced?new Date(C.store.synced*1000):null,isT=i.d===TODAY(),
   /* Der letzte Sync stammt von einem früheren Tag: für heute gibt es noch keine Garmin-Werte – nicht „0 · Stand 22:52“ zeigen */
   us=isT?uhrStand():null,
@@ -1770,7 +1771,7 @@ function burnRow(i){const t=i.t;if(i.d>TODAY())return"";const grund=(t.aus?t.ori
   syn=isT&&sy?(noData?(us&&us.stale?"Uhr zuletzt "+us.t+" synchronisiert":"noch keine Werte von heute<br>letzter Sync "+sy.toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})):us&&us.stale?"Uhr-Stand "+us.t:"Stand "+sy.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})):"";
  return`<div class="burn${t.aus?" b4":""}"><div><b>${n0(grund)}</b><span>Grundziel</span></div>${t.aus?`<div><b style="color:var(--y)">− ${n0(t.aus)}</b><span>↺ Ausgleich</span></div>`:""}
  <div class="fire${noData?" na":""}"><b>+ ${ic("flame")} ${noData?"–":n0(t.train)}</b><span>${noData?"":bonusL}${syn?`${noData?"":"<br>"}${syn}`:""}</span></div>
- ${t.zus?`<div><b style="color:var(--c)">+ ${n0(t.zus)}</b><span>Zusatz</span></div>`:""}<div><b>= ${n0(t.kcal)}</b><span>dein Ziel ${isT?(noData?"(vorläufig)":"heute"):""}</span></div></div>`}
+ ${t.korr?`<div><b>${t.korr>0?"+":"−"} ${n0(Math.abs(t.korr))}</b><span>Verbrauch angepasst</span></div>`:""}${t.zus?`<div><b style="color:var(--c)">+ ${n0(t.zus)}</b><span>Zusatz</span></div>`:""}<div><b>= ${n0(t.kcal)}</b><span>dein Ziel ${isT?(noData?"(vorläufig)":"heute"):""}</span></div></div>`}
 /* Lauf-Extra (Rechenkern EK.laufExtra): langer Lauf im Plan = etwas mehr, die übrigen Tage der Woche zahlen es zurück */
 function laufNote(i){if(!i.t.lauf)return"";const P=planAdj()||{},mo=EK.monday(i.d),L=[];let pay=0,tot=0;
  for(let k=0;k<7;k++){const d=EK.add(mo,k),x=EK.runExtra(P[d]);if(x){L.push(`${ddm(d)} (${n0(P[d].km)} km) +${n0(x)}`);tot+=x}else if(P[d])pay++}
@@ -3099,7 +3100,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="9b6eeb3";
+const APPV="2617208";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

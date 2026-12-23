@@ -75,19 +75,25 @@ const EK=(()=>{
   const v={formel:bmr(p)*pal(p),yazio:p.yazio?+p.yazio:null,
   garmin:g?garminBase(g.days,g.acts,g.today):null,aktiv:g?activeMed(g.days,g.today):null,bmr:bmr(p),pal:pal(p)};
   M.set(key,{v,acts:g&&g.acts});return v}
+ /* Verbrauchs-Korrektur (23.12.2026, Jonas' Wunsch): kcal/Tag, um die der aus Essen und Waage gerechnete Verbrauch von der Uhr abweicht.
+    profil.korr = [{ab:Datum, k:kcal}, …] schreibt die App (einsichten.js, höchstens wöchentlich); 0 = die Uhr passt.
+    Gilt immer erst ab dem Datum, frühere Tage behalten ihr Ziel. Nur bei Quelle Garmin; aus mit verbrauchAuto=false. */
+ const korrAt=(p,date)=>{if(p.verbrauchAuto===false||!Array.isArray(p.korr))return 0;let k=0;for(const x of p.korr)if(x&&x.ab<=date)k=+x.k||0;return Math.max(-250,Math.min(250,k))};
  /* Tagesziel; g = {days, acts, today, plan?} aus den Garmin-Daten (darf fehlen).
     Künftige Tage: Trainingskalorien aus dem Plan geschätzt. Untergrenze: nie unter dem Grundumsatz. */
  function target(p,g,date){
   p=prof(p);const b=bases(p,g);let src=p.src,base=b[src];
   if(base==null){src="formel";base=b.formel}
+  const base0=base;let kx=src==="garmin"?korrAt(p,date):0;base+=kx;
   let adj=src==="yazio"?0:goalAdj(p),floored=false;
   if(base+adj<b.bmr){adj=Math.round(b.bmr-base);floored=true}
+  if(kx)kx=Math.round(base+adj-Math.max(base0+goalAdj(p),b.bmr)); /* was nach der Untergrenze wirklich ankommt */
   let tr=0;const all=src==="garmin";
   if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?Math.max(x.kcal_active,trainKcal(g.acts,date)):trainKcal(g.acts,date)):trainKcal(g.acts,date)}
   const lx=p.laufExtra===false?0:laufExtra(g&&g.plan,date);
   /* Zusatz-Verbrauch (17.12.2026, Jonas' Wunsch): von Hand eingetragene kcal + „Rad zur Arbeit“-Fahrten, die Garmin ohne Workout kaum zählt */
   const zx=g&&typeof g.zus==="function"?Math.max(0,Math.round(+g.zus(date)||0)):0;
-  return{kcal:Math.round(base+adj+tr+lx+zx),base:Math.round(base),adj,train:Math.round(tr),lauf:lx,zus:zx,bonusAll:all,floored,src,wanted:p.src,bases:b}}
+  return{kcal:Math.round(base+adj+tr+lx+zx),base:Math.round(base),adj,korr:kx,train:Math.round(tr),lauf:lx,zus:zx,bonusAll:all,floored,src,wanted:p.src,bases:b}}
  /* Lauf-Extra (16.12.2026, Jonas' Wunsch): An Tagen mit langem Lauf im Plan (ab 14 km) etwas mehr essen dürfen – schon morgens,
     bevor die Uhr die Aktivkalorien liefert (Energie für den Lauf). Bewusst klein: 100 kcal bei 14 km, +15 kcal je weiterem km,
     höchstens 250 kcal. Er will abnehmen – deshalb wird dasselbe an den übrigen Tagen derselben Woche (Mo–So, nur Tage mit Plan)

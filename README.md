@@ -114,3 +114,8 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Anpassungen**: Kasten mit Ampel, vorher geplanter Einheit und Nachtwerten gegen den eigenen 28-Tage-Schnitt; Gründe unter „Warum?“.
 - **Prognose**: Läufe an flexiblen Tagen zählen in die Trainingsquote; der Renntag rechnet höchstens mit dem Umfang, der sich vom heutigen Stand aufbauen lässt.
 - **Prognose, Aufklapper**: „Was alles einfließt“ zerlegt die Renntag-Zeit in Schritte (`day.teile`, Summe = Prognose), „Was dich schneller macht“ ändert je eine Größe (`day.hebel`), „Verlauf“ rechnet 9 Wochen erst beim Aufklappen nach (`mpVerlauf`).
+
+## Stand 23.12.2026: Einsichten
+- **`einsichten.js`**, zwei Karten im Reiter Gesundheit, Rechnung in `EIN` (Test: `node tools/einsichten_test.js`).
+- **Echter Verbrauch**: Ø gegessen − Gewichtstrend × 7.700 kcal/kg über 28 Tage (mind. 23 volle Tage, 14 Gewichte), mit 90-%-Spanne; Vergleich mit Uhr + Zusatz-Verbrauch. Liegt die Uhr in der Spanne, gilt Garmin. Sonst schreibt `einKorrSave` höchstens wöchentlich `profil.korr` (`[{ab,k}]`, Schritte bis 100, Deckel ±250 kcal, gilt ab dem Folgetag); `EK.target` zählt es zur Basis. Abschaltbar im Fenster (`verbrauchAuto:false`).
+- **Was deinen Schlaf stört**: Nächte der letzten 90 Tage mit und ohne Alkohol, viel Essen am Abend, Sport bis nach 20:30, spätem Einschlafen (mind. 5 je Gruppe). Alkohol wird am Namen im Tagebuch erkannt (`istAlk`); Uhrzeiten von Mahlzeiten gibt es nicht, `ts` ist nur der Zeitpunkt des Eintragens.
