@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=b79cbdf"></script>
+<script src="design.js?v=7b57826"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1283,24 +1283,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=b79cbdf"></script>
-<script src="todos.js?v=b79cbdf"></script>
-<script src="gesund.js?v=b79cbdf"></script>
-<script src="einsichten.js?v=b79cbdf"></script>
-<script src="training.js?v=b79cbdf"></script>
-<script src="umplan.js?v=b79cbdf"></script>
-<script src="planen.js?v=b79cbdf"></script>
-<script src="gewichte.js?v=b79cbdf"></script>
-<script src="lauf.js?v=b79cbdf"></script>
-<script src="wetter.js?v=b79cbdf"></script>
-<script src="mpkern.js?v=b79cbdf"></script>
-<script src="prognose.js?v=b79cbdf"></script>
-<script src="mitteilungen.js?v=b79cbdf"></script>
-<script src="suche.js?v=b79cbdf"></script>
-<script src="gefuehl.js?v=b79cbdf"></script>
-<script src="erfolge.js?v=b79cbdf"></script><script src="plus.js?v=b79cbdf"></script>
-<script src="nav.js?v=b79cbdf"></script>
-<script src="figur.js?v=b79cbdf"></script>
+<script src="kern.js?v=7b57826"></script>
+<script src="todos.js?v=7b57826"></script>
+<script src="gesund.js?v=7b57826"></script>
+<script src="einsichten.js?v=7b57826"></script>
+<script src="training.js?v=7b57826"></script>
+<script src="umplan.js?v=7b57826"></script>
+<script src="planen.js?v=7b57826"></script>
+<script src="gewichte.js?v=7b57826"></script>
+<script src="lauf.js?v=7b57826"></script>
+<script src="wetter.js?v=7b57826"></script>
+<script src="mpkern.js?v=7b57826"></script>
+<script src="prognose.js?v=7b57826"></script>
+<script src="mitteilungen.js?v=7b57826"></script>
+<script src="suche.js?v=7b57826"></script>
+<script src="gefuehl.js?v=7b57826"></script>
+<script src="erfolge.js?v=7b57826"></script><script src="plus.js?v=7b57826"></script>
+<script src="nav.js?v=7b57826"></script>
+<script src="figur.js?v=7b57826"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1673,7 +1673,7 @@ function vTag(sk=streaks()){
   return`<div class="mrw m-${k}" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
   <span class="mtx"><b>${l}</b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
   ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
-  o+=waterCard(cur)+carrierNote(i)+weekCardSun()+potCard(cur)+weightCard()+actsRow(cur)+zusCard(cur);
+  o+=syncAlt()+waterCard(cur)+carrierNote(i)+weekCardSun()+potCard(cur)+weightCard()+actsRow(cur)+zusCard(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
@@ -1785,6 +1785,12 @@ function potCard(d){const T=TODAY();if(d!==T||!ausOn())return"";const P=potSum(T
  <span class="potn"><b>${n0(P.sum)}</b> kcal</span>
  <span class="potb"><i style="flex:${Math.max(P.plan,1)}"></i>${P.topf>=1?`<i class="t" style="flex:${P.topf}"></i>`:""}</span>
  <span class="potl"><span><i></i><b>${n0(P.plan)}</b><small>eingeplant${near?`, ca. ${n0(P.plan/near)} am Tag`:""}</small></span><span><i class="t"></i><b>${n0(P.topf)}</b><small>im Topf, kommt danach</small></span></span></button>`}
+/* Garmin-Abgleich steht (23.12.2026): Kurze Garmin-Störungen melden sich nirgends, der nächste Lauf holt alles nach. Erst ab
+   14 Stunden ohne neuen Stand (wie am Desktop, SYNC_MAX_H) steht hier ein Hinweis. Antippen versucht es sofort noch einmal. */
+const SYNC_ALT_H=14;
+function syncAlt(){const sy=C.store&&C.store.synced;if(cur!==TODAY()||!sy||!CFG.token)return"";const std=(Date.now()/1000-sy)/3600;if(std<SYNC_ALT_H)return"";
+ const seit=new Date(sy*1000).toLocaleString("de-DE",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+ return`<button class="card potc no" data-syncalt="1"><span class="poth"><span style="color:var(--ink)">${ic("warn")}Keine neuen Garmin-Daten</span><small>seit ${seit}</small></span><small class="mute" style="display:block;margin-top:4px">Antippen, um es noch einmal zu versuchen.</small></button>`}
 /* Echter Datenstand der Uhr: Garmin liefert für heute nur bis zur letzten Synchronisierung Uhr → Garmin Connect (days[d].wend).
    „Garmin-Stand“ (store.synced) ist nur der Abruf der App und sagt darüber nichts. Veraltet = Uhrdaten enden >90 Min vor dem Abruf. */
 function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=C.store&&C.store.synced;
@@ -2987,6 +2993,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-gym]")){const[d,k]=x.dataset.gym.split("|");const v=!gymDone(d).has(k);gwHaken(d,k,v);change(P_GYM,{t:"gym",d,k,v})}
  else if(x=b("[data-day]")){const v=+x.dataset.day;shiftDay(v===0?null:v)}
  else if(x=b("[data-open]")){cur=x.dataset.open;go("tag")}
+ else if(b("[data-syncalt]"))syncGarmin();
  else if(b("[data-pot]"))openPot();
  else if(x=b("[data-pday]")){closeSheet();cur=x.dataset.pday;go("tag")}
  else if(b("[data-pcal]")){closeSheet();calM=TODAY().slice(0,7);go("kal")}
@@ -3155,7 +3162,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="b79cbdf";
+const APPV="7b57826";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
