@@ -15,7 +15,7 @@ const gzClock=ms=>{if(!ms)return"–";const d=new Date(ms);return String(d.getUT
 /* letzter vorhandener Wert eines Feldes (höchstens maxAge Tage alt) */
 const gzLast=(f,maxAge=2)=>{for(let k=0;k<=maxAge;k++){const d=EK.add(TODAY(),-k),v=gzDay(d)[f];if(v!=null)return{v,d}}return null};
 const gzBase=(f,n=28)=>{const v=[];for(let k=1;k<=n;k++){const x=gzDay(EK.add(TODAY(),-k))[f];if(x!=null)v.push(x)}return v.length>=7?gzAvg(v):null};
-const gzPace=(min,km)=>{if(!min||!km)return null;const s=min*60/km;return Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0")};
+const gzPace=(min,km)=>{if(!min||!km)return null;const s=Math.round(min*60/km);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const gzTime=s=>{s=Math.round(s);return s>=3600?`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
 
 /* ---------- kleine Diagramme (SVG, ohne Bibliothek) ---------- */
@@ -55,7 +55,7 @@ function gzPlanCard(d,big){const p=planDay(d),acts=planActs(d,p),done=acts.lengt
  const t=trTitel(p),meta=[p.start&&p.start+" Uhr",p.dur&&p.dur+" Min",p.km&&p.km+" km"].filter(Boolean).join(" · ");
  return`<div class="gzp"><span class="gzpi ${planArt(p)}">${EMOP[planArt(p)]||ic("bolt")}</span><span><b>${h(p.type==="rest"&&!p.adj?"Ruhetag":t)}</b>${meta?`<small>${meta}</small>`:""}</span>${done?`<span class="gzok">${ic("check")}</span>`:""}</div>
  ${done&&istSa(d)&&p.type==="run"&&!acts.some(isRunA)?`<p class="trf">Samstag ist flexibel, deine Einheit zählt.</p>`:""}
- ${p.hasAdj?trAnpassung(d,{nacht:big}):""}
+ ${wtSlot(d)}${p.hasAdj?trAnpassung(d,{nacht:big}):""}
  ${p.orig?`<div class="gzadj">Ursprünglicher Plan gewählt</div>`:""}
  ${big?trInhalt(d,p):""}
  ${acts.length?`<div class="gzacts">${acts.map(a=>`<span>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${a.km&&/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km)+"/km":""}</span>`).join("")}</div>`:d<T&&p.type!=="rest"?`<div style="margin-top:8px">${tone("r","nicht erledigt")}</div>`:""}

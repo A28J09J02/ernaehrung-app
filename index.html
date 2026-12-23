@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KingStats"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=ed3cb3d"></script>
+<script src="design.js?v=44f5c7d"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1283,20 +1283,21 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=ed3cb3d"></script>
-<script src="todos.js?v=ed3cb3d"></script>
-<script src="gesund.js?v=ed3cb3d"></script>
-<script src="einsichten.js?v=ed3cb3d"></script>
-<script src="training.js?v=ed3cb3d"></script>
-<script src="gewichte.js?v=ed3cb3d"></script>
-<script src="lauf.js?v=ed3cb3d"></script>
-<script src="mpkern.js?v=ed3cb3d"></script>
-<script src="prognose.js?v=ed3cb3d"></script>
-<script src="mitteilungen.js?v=ed3cb3d"></script>
-<script src="suche.js?v=ed3cb3d"></script>
-<script src="gefuehl.js?v=ed3cb3d"></script>
-<script src="erfolge.js?v=ed3cb3d"></script><script src="plus.js?v=ed3cb3d"></script>
-<script src="nav.js?v=ed3cb3d"></script>
+<script src="kern.js?v=44f5c7d"></script>
+<script src="todos.js?v=44f5c7d"></script>
+<script src="gesund.js?v=44f5c7d"></script>
+<script src="einsichten.js?v=44f5c7d"></script>
+<script src="training.js?v=44f5c7d"></script>
+<script src="gewichte.js?v=44f5c7d"></script>
+<script src="lauf.js?v=44f5c7d"></script>
+<script src="wetter.js?v=44f5c7d"></script>
+<script src="mpkern.js?v=44f5c7d"></script>
+<script src="prognose.js?v=44f5c7d"></script>
+<script src="mitteilungen.js?v=44f5c7d"></script>
+<script src="suche.js?v=44f5c7d"></script>
+<script src="gefuehl.js?v=44f5c7d"></script>
+<script src="erfolge.js?v=44f5c7d"></script><script src="plus.js?v=44f5c7d"></script>
+<script src="nav.js?v=44f5c7d"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -2101,7 +2102,7 @@ function vPlan(){
    <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[planArt(pd)]||"•"} ${h(pd.type==="rest"&&!pd.adj?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
    ${meta?`<div class="s mute">${meta}</div>`:""}
    ${done&&istSa(d)&&pd.type==="run"&&!acts.some(isRunA)?`<p class="trf">Samstag ist flexibel, deine Einheit zählt.</p>`:""}
-   ${pd.hasAdj?trAnpassung(d):""}
+   ${wtSlot(d)}${pd.hasAdj?trAnpassung(d):""}
    ${planArt(pd)==="gym"&&trTeile(pd.desc,true).items.length&&d!==T?trKlapp((g=>`Übungen${g.n?` <small class="mute">${g.n} von ${g.g} erledigt</small>`:""}`)(gymStand(d,pd.desc)),gymCheck(d,pd.desc)):d===T?trInhalt(d,pd):trKlapp("Details",trInhalt(d,pd))}
    ${acts.length||other.length?`<div class="s mute" style="margin-top:6px">${[...acts,...other].map(a=>`<span${acts.includes(a)?"":' style="opacity:.55" title="zählt nicht als Einheit"'}>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min</span>`).join(" · ")}</div>`:""}</div>`}
  return o+`<p class="foot">Der Plan selbst (data/plan.json) wird nie automatisch geändert – Anpassungen liegen als eigene Ebene darüber. Größere Änderungen besprechen wir im Chat.</p>`}
@@ -3144,7 +3145,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="ed3cb3d";
+const APPV="44f5c7d";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
