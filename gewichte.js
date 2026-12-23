@@ -3,7 +3,7 @@
    einem Tipp und übernimmt das angezeigte Gewicht von selbst.
    Datei data/ernaehrung/gewichte.json: {"brustpresse":[{"d":"2026-12-24","kg":50,"p":0.8}, …]}
      d = Tag, kg = Gewicht an dem Tag, p = Anteil laut Plan (0.8 = „80 % der Gewichte“, fehlt = volles Gewicht),
-     a = 1, wenn es nur durch Abhaken übernommen wurde
+     a = 1, wenn es nur durch Abhaken übernommen wurde; s = 1, Startwert aus dem Chat, nicht an dem Tag trainiert
    Vorschlag: 1. Kilo aus dem Plantext („Brustpresse 2×10 mit 50 kg“), 2. letztes Gewicht, bei „80 %“ umgerechnet.
    Von selbst wird nie mehr vorgeschlagen, als er schon bewegt hat. Test: node tools/gewichte_test.js */
 "use strict";
@@ -43,10 +43,14 @@ function gwJetzt(d,k,desc,info){const w=gwPlanInfo(d,k,desc,info),n=GW_NEU.get(d
 const gwLabel=W=>W.some(w=>w.kg)?W.map(w=>w.kg?gwFmt(w.kg):"–").join(" / ")+" kg":"+ kg";
 function gwChip(d,x,desc){const K=gwKeys(x.name);if(!K.length)return"";const W=K.map(k=>gwJetzt(d,k,desc,x.info)),k=d+"|"+x.key,auf=GW_AUF.has(k);
  return`<button class="gwc${W.some(w=>w.kg)?"":" leer"}${auf?" on":""}" data-gwc="${h(k)}" aria-expanded="${auf}" aria-label="Gewicht ${h(x.name)}"><span>${gwLabel(W)}</span></button>`}
+function gwVerlauf(V){const L=V.filter(e=>!e.s),s=V.find(e=>e.s);
+ return L.length?`<small>Zuletzt ${L.map(e=>`${gwFmt(e.kg)} kg am ${dm(e.d)}`).join(", ")}</small>`:s?`<small>Startwert ${gwFmt(s.kg)} kg</small>`:""}
+/* „Beinpresse leicht“ ohne eigenen Wert: das normale Gewicht nur als Anhaltspunkt zeigen */
+const gwNormal=d=>{const e=((C.gewichte||{}).beinpresse||[]).filter(x=>x.d<=d).pop();return e?`<small>Beinpresse normal: ${gwFmt(e.kg)} kg</small>`:""};
 function gwFeld(d,x,desc){const K=gwKeys(x.name);if(!K.length)return"";const p=gwAnteil(desc),namen=x.name.split(/\s+\+\s+/);
  return`<div class="gwe"${GW_AUF.has(d+"|"+x.key)?"":" hidden"}>${K.map((k,i)=>{const w=gwJetzt(d,k,desc,x.info),V=((C.gewichte||{})[k]||[]).filter(e=>e.d<d).slice(-3).reverse();
   return`<div class="gwr" data-gwk="${h(d+"|"+k)}" data-p="${p}">${K.length>1?`<b>${h(namen[i]||k)}</b>`:""}<div class="gws"><button data-gws="-1" aria-label="Weniger">−</button><label><input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" placeholder="0" value="${w.kg?gwFmt(w.kg):""}" aria-label="Gewicht in kg"><span>kg</span></label><button data-gws="1" aria-label="Mehr">+</button></div>
-  ${V.length?`<small>Zuletzt ${V.map(e=>`${gwFmt(e.kg)} kg am ${dm(e.d)}`).join(", ")}</small>`:""}${p<1&&!w.plan&&!w.heute&&w.last?`<small>Heute leichter, laut Plan ca. ${Math.round(p*100)} %</small>`:""}</div>`}).join("")}</div>`}
+  ${gwVerlauf(V)}${k==="beinpresse leicht"&&!V.length?gwNormal(d):""}${p<1&&!w.plan&&!w.heute&&w.last?`<small>Heute leichter, laut Plan ca. ${Math.round(p*100)} %</small>`:""}</div>`}).join("")}</div>`}
 
 /* ---------- Speichern ---------- */
 function gwSichern(){clearTimeout(gwSichern.t);const L=[...GW_NEU.values()];GW_NEU.clear();for(const x of L)change(P_GEW,{t:"kg",d:x.d,k:x.k,kg:x.kg,p:x.p},true)}
