@@ -176,7 +176,7 @@ function vGesund(){if(!C.store)return`<div class="lt"><div><h2>Gesundheit</h2></
  const bad=R.filter(x=>x[1][0]==="r"),mid=R.filter(x=>x[1][0]==="y"),lvl=bad.length?"r":mid.length?"y":"g";
  const txt=lvl==="g"?"Schlaf, HRV, Ruhepuls und Energie liegen in deinem gewohnten Bereich. Gute Voraussetzungen fürs Training.":
   [...bad,...mid].map(([k,r])=>`${GZM[k].t}: ${r[1]}`).join(" · ")+(lvl==="r"?" – heute lieber locker machen und früh schlafen.":".");
- o+=`<div class="card gzsum ${lvl}"><span class="gzsi">${ic(lvl==="g"?"check":"warn")}</span><div><b>${lvl==="g"?"Gut erholt":lvl==="y"?"Leicht angeschlagen":"Erholung fehlt"}</b><small>${txt}</small></div></div>`;
+ o+=`<div class="card gzsum ${lvl}"><span class="gzsi">${ic(lvl==="g"?"check":"warn")}</span><div><b>${lvl==="g"?"Gut erholt":lvl==="y"?"Leicht angeschlagen":"Erholung fehlt"}</b><small>${txt}</small></div>${einWoche()}</div>`;
  for(const[g,K]of GZG)o+=`<div class="sec">${g}</div>`+K.map(gzCard).join("")+(g==="Erholung"?einSlCard():g==="Körper"?einVbCard():"");
  return o+`<p class="foot">Antippen zeigt Verlauf, Zusammenfassung und Erklärung. Werte von deiner Garmin-Uhr – Orientierung, keine Diagnose.</p>`}
 

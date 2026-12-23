@@ -89,6 +89,13 @@ function einVbSheet(){const V=einVerbrauch(),sh=$("sheet");if(!V)return;sh.class
  o+=`<div class="sec">Gut zu wissen</div><div class="card about"><p>Nimmst du zu, hast du mehr gegessen als verbraucht, nimmst du ab, weniger. 1 kg entspricht rund 7.700 kcal. Weil Wasser das Gewicht stark schwanken lässt, ist nur eine Spanne möglich. Was nicht im Tagebuch steht, macht den Wert zu niedrig.</p></div></main>`;
  sh.innerHTML=o}
 
+/* ---- Erholung auf einen Blick (23.12.2026): letzte 7 Tage, Farben wie auf den Detailseiten (gzRate); Zeile antippen = Detailseite.
+   Vorlage: „Die letzten 7 Tage im Überblick“ im Laptop-Dashboard (hMatrix). ---- */
+function einWoche(){const L=gzRange(7),D=gzDaysAll(),wd=d=>["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(d+"T12:00:00").getDay()],TX={g:"gut",y:"mittel",r:"ungünstig"};
+ const Z=[["score","Schlaf"],["hrv","HRV"],["rhr","Ruhepuls"]].map(([k,t])=>[k,t,gzSer(k,L)]);if(!Z.some(z=>z[2].some(v=>v!=null)))return"";
+ return`<div class="einw"><div class="einwr"><span></span>${L.map((d,i)=>`<small class="${i===6?"on":""}">${wd(d)}</small>`).join("")}</div>${Z.map(([k,t,V])=>`<button class="einwr" data-gzm="${k}"><span>${t}</span>${V.map((v,i)=>{const r=v==null?null:gzRate(k,v,L[i],D[L[i]]||{}),c=r&&TX[r[0]]?r[0]:"";
+  return`<i class="${c}" aria-label="${wd(L[i])}: ${v==null?"kein Wert":n0(v)+(c?", "+TX[c]:"")}">${v==null?"–":n0(v)}</i>`}).join("")}</button>`).join("")}</div>`}
+
 /* ---- Schlaf ---- */
 const einBett=m=>{const x=(m+1440)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 const EINF={alkohol:{t:"Alkohol am Abend",i:"drop",s:()=>"laut Tagebuch",j:"mit",n:"ohne"},abend:{t:"Viel gegessen am Abend",i:"flame",s:g=>`über ${n0(g)} kcal bei Abendessen und Snacks`,j:"viel",n:"weniger"},
@@ -120,7 +127,11 @@ if(typeof document!=="undefined"){
  document.addEventListener("click",ev=>{const x=ev.target.closest("[data-ein]");if(!x)return;if(x.dataset.ein==="schlaf"){if(einLaden())einSlSheet();else return}else einVbSheet();$("sheet").scrollTop=0});
  document.addEventListener("change",ev=>{const x=ev.target.closest("[data-einauto]");if(!x)return;const p={...(C.profil||{})};if(x.checked)delete p.verbrauchAuto;else p.verbrauchAuto=false;
   change(P_PROF,{t:"profil",v:p},true);if(x.checked)einKorrSave();render();einVbSheet()});
- const s=document.createElement("style");s.textContent=`#sheet main>.mdh:first-child,#sheet main>.einp:first-child{margin-top:12px}.einr{position:relative;height:34px;margin:4px 0 12px;border-radius:10px;background:var(--grid)}.einr i{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--acc);opacity:.35}.einr b,.einr u{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--acc)}.einr u{top:-4px;bottom:-4px;background:var(--ink)}
+ const s=document.createElement("style");s.textContent=`.gzsum:has(.einw){flex-wrap:wrap}.gzsum:has(.einw)>div:nth-child(2){flex:1;min-width:0}.gzsum>.einw{flex:0 0 100%;gap:4px;margin-top:4px}
+.einwr{display:grid;grid-template-columns:66px repeat(7,1fr);gap:4px;align-items:center;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}.einwr>span{font-size:13px;color:var(--mute)}
+.gzsum .einwr small{font-size:12px;text-align:center;margin:0;color:var(--mute);opacity:1}.gzsum .einwr small.on{color:var(--ink);font-weight:700}.einwr i{--c0:var(--mute);font-style:normal;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;text-align:center;padding:9px 0;border-radius:8px;background:color-mix(in srgb,var(--c0) 16%,transparent)}
+.einwr i.g{--c0:var(--g)}.einwr i.y{--c0:var(--y)}.einwr i.r{--c0:var(--r)}.einwr i:is(.g,.y,.r){background:color-mix(in srgb,var(--c0) 26%,transparent)}
+#sheet main>.mdh:first-child,#sheet main>.einp:first-child{margin-top:12px}.einr{position:relative;height:34px;margin:4px 0 12px;border-radius:10px;background:var(--grid)}.einr i{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--acc);opacity:.35}.einr b,.einr u{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--acc)}.einr u{top:-4px;bottom:-4px;background:var(--ink)}
 .mcb b.eint{font-size:21px;line-height:1.2;letter-spacing:-.02em}.mcb .eint+small{font-size:13.5px;line-height:1.35}
 .einh{display:flex;align-items:center;gap:10px}.einh>div{flex:1;min-width:0}.einh b{display:block;font-size:16px;line-height:1.25}.einh small{color:var(--mute);font-size:12.5px}
 .einv{display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}.einv>*{text-align:right}.einv>:first-child{text-align:left}.einv em{font-style:normal;color:var(--mute)}.einv em.ein-r{color:var(--r)}.einv em.ein-g{color:var(--g)}.einv.einhd>*{white-space:nowrap}.einv.einhd{border-top:0;margin-top:8px;padding-bottom:4px;font-size:12px;color:var(--mute)}`;
