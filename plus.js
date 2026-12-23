@@ -3,9 +3,8 @@
    nacheinander eintragen · Wasser · Meilensteine mit Konfetti. Nutzt die Bausteine aus index.html (C, EK, entries, change …). */
 
 /* ---------- „Wie gestern“: leere Mahlzeit von heute, deren Zeit schon da ist, mit 1 Tipp füllen ---------- */
-function againRow(k){if(cur!==TODAY())return"";const O=["fr","mi","ab"],now={fr:0,mi:1,sn:1,ab:2}[mealNow()],H=new Date().getHours();if(!O.includes(k)||O.indexOf(k)>(H>=21?2:H<5?-1:now))return"";
- if(mealOf(cur,k).length)return"";const p=prevMeal(k);if(!p||p.d<EK.add(cur,-7))return"";
- return`<button class="agn" data-cpfrom="${p.d}|${k}">${ic("repeat")}<span>Wie ${relDay(p.d)}<small>${h(p.e.slice(0,3).map(x=>String(x.name||"").split(/[,(]/)[0].trim()).join(", "))}</small></span><b>${n0(EK.sum(p.e).kcal)} kcal</b></button>`}
+function againRow(){const k=S.meal;if(S.mode!=="log"||mealOf(cur,k).length)return"";const p=prevMeal(k);if(!p||p.d<EK.add(cur,-7))return"";
+ return`<button class="agn" data-cpfrom="${p.d}|${k}">${ic("repeat")}<span>Wie ${relDay(p.d)}<small>${h(p.e.map(x=>String(x.name||"").split(/[,(]/)[0].trim()).join(", "))}</small></span><b>${n0(EK.sum(p.e).kcal)} kcal</b></button>`}
 
 /* ---------- Vorschläge nach Uhrzeit: was in dieser Mahlzeit in den letzten 60 Tagen oft vorkam (gleicher Wochentagstyp zählt mehr) ---------- */
 function suggest(meal){const M=new Map(),T=cur,we=d=>[0,6].includes(new Date(d+"T12:00:00").getDay()),w0=we(T),have=new Set(mealOf(T,meal).map(e=>e.src+"|"+e.name));

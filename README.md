@@ -101,3 +101,9 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Neu in `plus.js`:** Wasser (`data/ernaehrung/wasser.json`, ab Werk aus, Schalter unter Mehr → Wasser-Tracker), „Wie gestern“, Vorschläge je Mahlzeit, Meilensteine.
 - **Untere Leiste:** nie während des Gummibands messen (`visualViewport.offsetTop` ≠ 0), sonst sitzt sie danach dauerhaft zu tief. **Wischen im Tagebuch:** Seite und Nachbartag folgen dem Finger 1:1 (`dDrag`/`dEnd`). Keine blockierenden Touch-Listener auf der ganzen Seite, das bremst das Rollen.
 - **Kopfzeile:** Laden, Speichern und Garmin-Sync zeigen nur einen Kreis (`.top.syn`), Text gibt es nur bei Netzproblemen.
+
+## Stand 23.12.2026
+- **`nav.js`:** Seitenwechsel im Fenster schieben sich wie in iOS, beim Zurückwischen liegt ein Standbild der vorherigen Seite darunter (`NV`). Unterseiten (Kalender, Profil …) haben Zurück-Pfeil und Zurückwischen (`VS`). Neue Fensterseiten brauchen nur `.top` mit `h1` und einem Knopf `data-close`, `data-mclose` oder `data-back`.
+- **Fenster:** Abdunkelung ist eine eigene Fläche (`#shb`), untere Knöpfe (`.mgo`) stehen als `sticky` direkt im Fenster hinter `main`, nie `fixed`. `--kb` = Tastaturhöhe.
+- **Offener Ausgleich (`potCard`):** ersetzt den Balken „Hinter dem Plan“. „Eingeplant“ = heute und die nächsten 31 Tage, „im Topf“ = alles danach.
+- **„Wie gestern“** steht nur noch im Fenster „Hinzufügen“.

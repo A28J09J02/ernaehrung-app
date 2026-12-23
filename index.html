@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=a14befe"></script>
+<script src="design.js?v=5689e13"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -192,7 +192,7 @@ video{width:100%;border-radius:var(--rad);background:#000;aspect-ratio:3/4;objec
 .wch{display:block;width:100%;height:auto;margin-top:4px}.wleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:2px}.wleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.wleg i.d{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);opacity:.55}
 .wkt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wkt div{background:var(--fill,var(--grid));border-radius:14px;padding:10px;min-width:0}.wkt span{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute)}.wkt span .ic{width:13px;height:13px}.wkt b{display:block;font-size:19px;margin:4px 0 2px;white-space:nowrap}.wkt small{display:block;font-size:11px;color:var(--mute);line-height:1.3}.wkl{display:flex;gap:8px;align-items:flex-start;margin-top:7px;text-align:left}.wkl>span{flex:1;text-align:left!important;display:block}.wkl>.ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--acc)}.wkr2{cursor:pointer}.wkr2 h2 small{margin-left:auto}.wkn{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.wkn b{font-size:15px}
 .btn.sm{padding:4px 10px;font-size:13px}.west{margin-top:10px;display:grid;gap:4px}
-.burn .na b{color:var(--mute)}.wkbar{position:relative;height:14px;border-radius:99px;background:var(--grid);margin:16px 0 14px}.wkbar i{position:absolute;left:0;top:0;bottom:0;min-width:14px;border-radius:99px;background:var(--acc)}.wkbar s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);opacity:.75}.wkr{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-top:8px}.burn.b4{grid-template-columns:repeat(4,1fr);gap:4px}.burn.b4 b{font-size:17px}
+.burn .na b{color:var(--mute)}
 main.slide-l{animation:sl .34s cubic-bezier(.2,.85,.25,1)}main.slide-r{animation:sr .34s cubic-bezier(.2,.85,.25,1)}main.pgout{transition:transform .11s ease-in,opacity .11s ease-in}
 main.dragx{will-change:transform}main.snap{transition:transform .28s cubic-bezier(.2,.9,.3,1.15)}
 #dhint{position:fixed;top:50%;z-index:40;padding:8px 13px;border-radius:999px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;
@@ -1130,9 +1130,8 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 :is(.mpl,.mpb,.plus,.qb,.zb,.wgl button,.ib,.cal button):active{transform:scale(.88)}:is(.res,.agn,.cpy,.btn.w):active{transform:scale(.975)}:is(.sgc,.mact button,.units button):active{transform:scale(.94)}
 /* Tagesgruß */
 /* „Wie gestern“ */
-.agn{display:flex;align-items:center;gap:10px;width:calc(100% - 62px);margin:-4px 0 12px 62px;padding:9px 12px;min-height:44px;border:1px solid var(--edge,var(--line));border-radius:14px;background:var(--fill,var(--grid));color:var(--ink);text-align:left;font-size:14px;font-weight:600}
+.agn{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 14px;padding:12px 14px;min-height:56px;border:1px solid var(--edge,var(--line));border-radius:14px;background:var(--fill,var(--grid));color:var(--ink);text-align:left;font-size:14px;font-weight:600}
 .agn>.ic{width:17px;height:17px;flex:none;color:var(--acct,var(--acc))}.agn>span{flex:1;min-width:0}.agn small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agn>b{white-space:nowrap;font-size:13.5px}
-.agn+.mrw{border-top:1px solid var(--grid)}
 /* Vorschläge nach Uhrzeit */
 .sgs{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 6px;scroll-snap-type:x proximity;scroll-padding-left:16px;overscroll-behavior-x:contain}
 .sgc{flex:none;width:138px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--edge,var(--line));border-radius:18px;background:var(--cardbg,var(--card));color:var(--ink);padding:12px}
@@ -1174,10 +1173,10 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 :root[data-neu] body{background:var(--bg)}:root[data-neu] body::before{display:none}
 :root[data-neu] body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 /* Flächen */
-:root[data-neu] :is(.card,.tile,.hint,.dnav,.res,.mact button,.btn.idee,.btn.dis,.mcard,.mtile,.mhero,.mgrid,.sgc,.tdhero,.hint.acc,.gzsum){background:var(--card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-neu] :is(.card,.tile,.hint,.dnav,.res,.mact button,.btn.idee,.btn.dis,.mcard,.mtile,.mhero,.mgrid,.sgc,.agn,.tdhero,.hint.acc,.gzsum){background:var(--card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-neu] :is(.card,.mtile,.tile)::before,:root[data-neu] .card::after{display:none!important}
 :root[data-neu] :is(.card,.mcard,.hint,.mhero,.mgrid,.res){border-radius:var(--rad)}
-:root[data-neu] :is(.sumg div,.wkt div,.nut div,.gzadj,.lblhint,.cpy,.agn){background:var(--fill);border:0}
+:root[data-neu] :is(.sumg div,.wkt div,.nut div,.gzadj,.lblhint,.cpy){background:var(--fill);border:0}
 :root[data-neu] .sheet :is(.nut div){background:var(--card)}
 /* Schrift: Zahlen ruhig und bündig, Überschriften wie in iOS */
 :root[data-neu] .card h2{font-size:17px;font-weight:650;letter-spacing:-.015em}:root[data-neu] .sec{font-size:15px;font-weight:650;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:24px 2px 10px}
@@ -1221,11 +1220,11 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 /* Mahlzeiten: jede mit eigener Farbe */
 .m-fr{--mc:#f0a02c}.m-mi{--mc:#ea6a47}.m-ab{--mc:#6f7be6}.m-sn{--mc:#35a86e}
 :root[data-neu] .mic{width:48px;height:48px}:root[data-neu] .mic svg:not(.ic){width:48px;height:48px}:root[data-neu] .mic i{inset:6px;border-radius:50%;background:var(--wm);color:var(--mc)}:root[data-neu] .mic i .ic{width:20px;height:20px}:root[data-neu] .mic .gring{stroke-width:7;filter:none!important}:root[data-neu] .mic .gring[stroke^="url"]{stroke:var(--mc)}:root[data-neu] .mic>svg circle:first-child{stroke:var(--trk);stroke-width:7}
-:root[data-neu] .mrw+.mrw,:root[data-neu] .agn+.mrw{border-top:.5px solid var(--line)}:root[data-neu] .mtx b{font-size:16.5px;font-weight:600}
+:root[data-neu] .mrw+.mrw{border-top:.5px solid var(--line)}:root[data-neu] .mtx b{font-size:16.5px;font-weight:600}
 :root[data-neu] .mhero{height:120px}
 :root[data-neu] .res{padding:13px 14px;margin-bottom:8px}:root[data-neu] .res .again{background:var(--fill);border:0;color:var(--ink)}
 :root[data-neu] .whl .wb{border:0}:root[data-neu] .mgo{background:linear-gradient(transparent,var(--bg) 35%)}
-:root[data-neu] .t-n,:root[data-neu] .wkbar{background:var(--trk)}
+:root[data-neu] .t-n{background:var(--trk)}
 :root[data-neu] .gzrl i{box-shadow:none}:root[data-neu] .gzadj{color:var(--ink);background:var(--fill)}
 [data-ent] span+span{white-space:nowrap}:root[data-neu] .spk2 path{stroke:var(--mute)}
 /* Sport: keine Kästen, große Zahlen, Linien statt Flächen */
@@ -1244,22 +1243,48 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 .pgn{position:absolute;left:0;width:100%;padding:0 16px;pointer-events:none}
 /* Neue Looks: Reiterwechsel ohne gestaffeltes Einfliegen – Inhalt ist sofort da */
 :root[data-neu] #app>main.anim{animation:nin .16s ease-out}:root[data-neu] #app>main.anim>*{animation:none!important}@keyframes nin{from{opacity:.25}to{opacity:1}}
+/* ===== 23.12.2026: Fenster ruckelfrei ===== */
+/* Die Abdunkelung war ein riesiger Schatten am Fenster selbst und musste bei jeder Bewegung neu gezeichnet werden → eigene Fläche */
+#shb{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .26s}#sheet.on~#shb{opacity:1}
+:root .sheet{box-shadow:none}.sheet.dragg,.sheet.snapb,.sheet.still{will-change:transform}
+.sheet.still{z-index:19;pointer-events:none;overflow:hidden;animation:none!important}.sheet.still.over{z-index:21}
+.sheet.on{display:flex;flex-direction:column}.sheet>*{flex-shrink:0}.sheet>main{flex:1 0 auto;width:100%}
+/* unterer Knopf klebt im Fenster (sticky statt fixed): springt beim Ziehen nicht und bleibt über der Tastatur */
+.sheet:has(>.mgo){padding-bottom:0}.sheet>.mgo{position:sticky;bottom:var(--kb,0px);width:100%;margin:0 auto;z-index:6}.sheet .mdet{padding-bottom:8px}#sheet:has(#bask) main{padding-bottom:8px}
+:root[data-neu] .sheet .top{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Suchfeld bleibt oben stehen, die Liste rollt darunter durch */
+.srch{position:sticky;top:54px;z-index:5;padding:4px 16px 10px;background:var(--bg)}:root[data-ah] .srch{top:calc(56px + env(safe-area-inset-top));background:var(--sheet)}:root[data-bg="glas"] .srch{background:rgb(8,10,20)}
+.sfld{display:flex;align-items:center;gap:9px;height:46px;padding:0 13px;border-radius:14px;background:var(--fill)}.sfld .ic{width:19px;height:19px;flex:none;color:var(--mute)}
+.sfld input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}.sfld input::placeholder{color:var(--mute)}
+.sfld:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}.typ .sqk{display:none}.srch+main .my10{margin-top:2px}
+/* Zurück zu heute */
+.today{display:flex;width:max-content;align-items:center;gap:5px;margin:6px auto 14px;padding:8px 16px 8px 11px}.today .ic{width:15px;height:15px;transform:rotate(180deg)}
+/* To-dos: Zahl, Balken und Pfeil stehen in jeder Kategorie auf derselben Linie wie die Pfeile der Zeilen */
+.tdfold:not(.fo)>.tdh{padding-right:12px}.tdfold>.tdh .tdn{min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}.tdh .cbar{flex:0 0 48px}.tdh.over{padding-right:12px}
+/* Offener Ausgleich */
+.potc{display:block;width:100%;text-align:left;color:var(--ink);font:inherit;--pc:var(--y);--pt:color-mix(in srgb,var(--p) 85%,var(--card))}.potc>span{display:flex}
+.poth{justify-content:space-between;align-items:center;font-size:17px;font-weight:650;letter-spacing:-.015em}.poth small{display:flex;align-items:center;gap:3px;font-size:13.5px;font-weight:400;color:var(--mute);letter-spacing:0}.poth .ic{width:15px;height:15px}
+.potn{align-items:baseline;gap:6px;color:var(--mute);margin:8px 0 12px}.potn b{font-size:34px;line-height:1;font-weight:750;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+.potb{gap:3px;height:14px}.potb i{background:var(--pc);border-radius:4px;min-width:6px}.potb i.t{background:var(--pt)}.potb i:first-child{border-radius:7px 4px 4px 7px}.potb i:last-child{border-radius:4px 7px 7px 4px}.potb i:only-child{border-radius:7px}
+.potl{gap:14px;margin-top:12px}.potl>span{flex:1;display:grid;grid-template-columns:10px 1fr;column-gap:8px;align-items:center}.potl i{width:10px;height:10px;border-radius:3px;background:var(--pc)}.potl i.t{background:var(--pt)}.potl b{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.potl small{grid-column:2;font-size:12.5px;color:var(--mute);line-height:1.3}
+.potw{align-items:flex-end;gap:5px;height:54px;margin-top:18px}.potw i{flex:1;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--pc) 45%,var(--card))}.potw i:first-child{background:var(--pc)}.potx{justify-content:space-between;margin-top:6px;gap:8px}.potx small{font-size:12px;color:var(--mute)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
-<div class="sheet" id="sheet"></div>
+<div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=a14befe"></script>
-<script src="todos.js?v=a14befe"></script>
-<script src="gesund.js?v=a14befe"></script>
-<script src="lauf.js?v=a14befe"></script>
-<script src="mpkern.js?v=a14befe"></script>
-<script src="prognose.js?v=a14befe"></script>
-<script src="mitteilungen.js?v=a14befe"></script>
-<script src="suche.js?v=a14befe"></script>
-<script src="gefuehl.js?v=a14befe"></script>
-<script src="plus.js?v=a14befe"></script>
+<script src="kern.js?v=5689e13"></script>
+<script src="todos.js?v=5689e13"></script>
+<script src="gesund.js?v=5689e13"></script>
+<script src="lauf.js?v=5689e13"></script>
+<script src="mpkern.js?v=5689e13"></script>
+<script src="prognose.js?v=5689e13"></script>
+<script src="mitteilungen.js?v=5689e13"></script>
+<script src="suche.js?v=5689e13"></script>
+<script src="gefuehl.js?v=5689e13"></script>
+<script src="plus.js?v=5689e13"></script>
+<script src="nav.js?v=5689e13"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1527,7 +1552,7 @@ const BIGT=["todos","meintag","gesund","stat"];
 const goHash=g=>{const v=HASHV[String(g).replace(/^#/,"")];if(v){if(v==="tag")cur=TODAY();go(v)}};
 let BACKV="tag";
 const TABORD=["tag","meintag","todos","gesund"],SCRM={};
-function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render.nav=true;render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
+function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};vsGo(v,pv);if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render.nav=true;render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function openDrawer(){const d=$("drawer");d.innerHTML=`<div class="ttl">${ic("crown")}KingStats</div>`+NAV.map(([g,L])=>`<div class="hd">${g}</div>`+L.map(([k,i,l])=>`<button class="it ${view===k?"on":""}" data-go="${k}">${svg(i)}${l}${k==="todos"&&tdOpen()?` <i class="dbdg">${tdOpen()}</i>`:""}</button>`).join("")).join("")+
  `<div class="hd">App</div><button class="it" role="switch" aria-checked="${(C.profil||{}).wasser===true}" data-waston="1">${ic("drop")}Wasser-Tracker<i class="mtg"></i></button><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
@@ -1557,8 +1582,8 @@ function render(){
  const right=food?streakBtn:view==="todos"?`<span style="display:flex;gap:6px"><button class="ib glassb" data-tdvoice="1" aria-label="Todos per Sprache">${svg("mic")}</button><button class="ib glassb" data-tdnew="1" aria-label="Neues Todo">${svg("plus")}</button></span>`:`<span style="min-width:44px"></span>`;
  const open=tdOpen(),on=tabOf(view);
  const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"&&!render.noflow?flowSnap():null;
- a.innerHTML=`<div class="top"><button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>${head}${right}</div>
- <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
+ a.innerHTML=`<div class="top">${TABORD.includes(view)?`<button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>`:`<button class="ib" data-vback="1" aria-label="Zurück">‹</button>`}${head}${right}</div>
+ <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view&&!render.noflow?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
@@ -1587,7 +1612,7 @@ const ddm=d=>wd(d)+" "+dm(d);
 function vTag(sk=streaks()){
  const i=info(cur),t=i.t,pv=i.sh&&i.sh.preview,left=(pv?t.orig:t.kcal)-i.s.kcal,ka=i.has?(i.done?i.kg:(i.s.kcal<=t.kcal?"g":pv?"n":"r")):null,T=TODAY();
  const src={formel:"Formel",yazio:"Yazio",garmin:"Garmin"}[t.src];
- let o=`${cur!==T?`<button class="today" data-day="0">↩ Zurück zu heute</button>`:""}${cur>T?`<div class="fr">Vorausplanen – Einträge zählen erst an diesem Tag</div>`:""}`;
+ let o=`${cur!==T?`<button class="today" data-day="0">${ic("chev")}Zurück zu heute</button>`:""}${cur>T?`<div class="fr">Vorausplanen – Einträge zählen erst an diesem Tag</div>`:""}`;
  o+=partHint(i)+cheatHint(i)+cheatNote(i)+savingHint(i)+shiftHint(i);
  /* Streak-Hinweis erst ab dem späten Nachmittag – morgens ist „noch nichts eingetragen“ normal */
  if(cur===T&&!sk.today&&sk.n>0&&new Date().getHours()>=17){const eat=EK.sum(entries(T)).kcal,need=Math.ceil(EK.VOLL*EK.target(prof(),G(),T).kcal-eat);o+=`<div class="hint">${ic("flame")}<span>${eat>0&&need>0?`Der Tag zählt ab ${n0(EK.VOLL*EK.target(prof(),G(),T).kcal)} kcal – noch <b>${n0(need)} kcal</b> eintragen, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`:`Trag heute etwas ein, damit deine <b>${sk.n}-Tage-Streak</b> weiterläuft.`}</span></div>`}
@@ -1612,8 +1637,8 @@ function vTag(sk=streaks()){
  o+=`<div class="card mlist">${EK.MEALS.map(([k,l])=>{const e=i.e.filter(x=>x.meal===k),s=EK.sum(e),mt=mealGoal(i,k),q=mt?s.kcal/mt:0;
   return`<div class="mrw m-${k}" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
   <span class="mtx"><b>${l}</b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
-  ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>${clip?"":againRow(k)}`}).join("")}</div>`;
-  o+=waterCard(cur)+carrierNote(i)+weekCardSun()+weekCard()+weightCard()+actsRow(cur)+zusCard(cur);
+  ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
+  o+=waterCard(cur)+carrierNote(i)+weekCardSun()+potCard(cur)+weightCard()+actsRow(cur)+zusCard(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
@@ -1670,7 +1695,7 @@ function renderMeal(){const k=MRET;if(!k)return;const sh=$("sheet");sh.classList
  <div class="card list"><h2>Einträge<small>${e.length}</small></h2>${e.length?e.map(x=>swRow(`data-ent="${h(x.id)}"`,`<span>${h(x.name)} <small>${unitText(x)}</small></span><span>${n0(x.n&&x.n.kcal)} <small>kcal</small></span>`,`data-delent="${h(x.id)}"`)).join(""):`<p class="empty">Noch nichts eingetragen.</p>`}</div>
  <h2 class="mh">Nährwerte</h2><div class="card">${bar("Kalorien","kcal","kcal")}${bar("Kohlenhydrate","c","g")}${bar("Eiweiß","p","g")}${bar("Fett","f","g")}
  <p class="s mute" style="margin:8px 0 0">Ziel der Mahlzeit = ${Math.round(MSHARE[k]*100)} % deines Tagesziels.</p></div>
- <div class="mgo"><button class="btn p w" data-add="${k}">${e.length?"Weiteres hinzufügen":"Jetzt eintragen"}</button></div></main>`}
+ </main><div class="mgo"><button class="btn p w" data-add="${k}">${e.length?"Weiteres hinzufügen":"Jetzt eintragen"}</button></div>`}
 /* Cheat Day: Überschuss und wohin er verteilt wurde */
 /* Vergangener Tag mit weniger als 50 % des Ziels: zählt wie „nicht eingetragen“ */
 function partHint(i){return i.part?`<div class="hint part"><span><b>Zu wenig eingetragen</b> – ${n0(i.s.kcal)} von ${n0(i.t.orig)} kcal (unter ${Math.round(EK.VOLL*100)} %). Der Tag zählt nicht für Streak, Kalender und Durchschnitte. Fehlt noch etwas? Einfach nachtragen.</span></div>`:""}
@@ -1713,18 +1738,18 @@ function waageTrend(){const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.ta
  if(pts.length<6)return null;const n=pts.length,mx=pts.reduce((a,x)=>a+x[0],0)/n,my=pts.reduce((a,x)=>a+x[1],0)/n;
  let sxy=0,sxx=0;for(const[x,y]of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx)}if(!sxx)return null;
  const sl=sxy/sxx;return{perWeek:sl*7,now:my+sl*(0-mx),n}}
-/* Letzte 7 Tage (gleitend): ein Balken, ein Urteil – Details nur klein darunter */
-function weekCard(){const p=prof(),adj=EK.goalAdj(p),{bal,n}=balance(7,adj);
- if(!n||!(adj<0))return"";
- /* alles in Gramm Körpergewicht: 7.700 kcal ≈ 1 kg Körperfett */
- const g=v=>Math.round(-v/7.7),fg=x=>{x=Math.abs(x);return x>=1000?n1(x/1000)+" kg":n0(x)+" g"},
-  gB=g(bal),gP=g(n*adj),gG=g(7*adj),dg=gP-gB,
-  fill=Math.max(0,Math.min(1,gB/gG)),tick=Math.max(0,Math.min(1,gP/gG)),
-  [word,col]=dg<=26?(dg<-26?["Vor dem Plan","var(--g)"]:["Auf Kurs","var(--g)"]):dg<=gG*.3?["Knapp dahinter","var(--y)"]:["Hinter dem Plan","var(--r)"],
-  b14=balance(14,adj),gX=b14.n>=5?g(b14.bal/b14.n*7):null,wt=waageTrend(),sg=x=>(x<0?"−":"+")+fg(x);
- return`<div class="card"><h2 style="margin-bottom:2px"><span style="color:${col}">${word}</span><small>${fg(Math.max(0,gB))} von ${fg(gG)}</small></h2>
- <div class="wkbar"><i style="width:${fill*100}%;background:${col}"></i><s style="left:${tick*100}%"></s></div>
- <p class="s mute" style="margin:0">Letzte 7 Tage${n<7?` (${n} erfasst)`:""}${wt?` · Waage ${sg(wt.perWeek*1000)}/Woche`:""}${gX!=null?` · so weiter: ${gX>=0?"−":"+"}${fg(gX)}`:""}</p></div>`}
+/* Offener Ausgleich auf einen Blick (23.12.2026, ersetzt den Balken „Hinter dem Plan“): Gesamtzahl wie im Kalender, geteilt in
+   „eingeplant“ (heute + Ausgleichs-Fenster EK.AUS.MAXDAYS) und „im Topf“ (alles danach + was noch keinen Tag hat). Säulen = Rest je Woche. */
+function potSum(T){const sh=AUSR.share||{},ds=Object.keys(sh).filter(d=>d>=T&&sh[d]>=1).sort(),end=EK.add(T,EK.AUS.MAXDAYS);let plan=0,topf=0;
+ for(const d of ds)if(d<=end)plan+=sh[d];else topf+=sh[d];
+ for(const x of AUSR.pot||[])topf+=x[1];return{plan,topf,sum:plan+topf,ds,end,last:ds[ds.length-1]}}
+function potCard(d){const T=TODAY();if(d!==T||!ausOn())return"";const P=potSum(T);if(P.sum<50)return"";const sh=AUSR.share,W=[],near=P.ds.filter(x=>x<=P.end).length;
+ for(let k=0;k<12;k++){const a=EK.add(T,k*7);if(k&&a>P.last)break;W.push(P.sum-P.ds.filter(x=>x<a).reduce((q,x)=>q+sh[x],0))}
+ return`<button class="card potc" data-cal="${T.slice(0,7)}"><span class="poth"><span>Offener Ausgleich</span><small>bis ${dm(P.last||T)} ${ic("chev")}</small></span>
+ <span class="potn"><b>${n0(P.sum)}</b> kcal</span>
+ <span class="potb"><i style="flex:${Math.max(P.plan,1)}"></i>${P.topf>=1?`<i class="t" style="flex:${P.topf}"></i>`:""}</span>
+ <span class="potl"><span><i></i><b>${n0(P.plan)}</b><small>eingeplant${near?`, ca. ${n0(P.plan/near)} am Tag`:""}</small></span><span><i class="t"></i><b>${n0(P.topf)}</b><small>${P.topf>=1?"im Topf, kommt danach":"im Topf"}</small></span></span>
+ ${W.length>2?`<span class="potw" aria-hidden="true">${W.map(v=>`<i style="height:${Math.max(4,v/P.sum*100)}%"></i>`).join("")}</span><span class="potx"><small>heute</small><small>so baut er sich Woche für Woche ab</small><small>${dm(P.last)}</small></span>`:""}</button>`}
 /* Echter Datenstand der Uhr: Garmin liefert für heute nur bis zur letzten Synchronisierung Uhr → Garmin Connect (days[d].wend).
    „Garmin-Stand“ (store.synced) ist nur der Abruf der App und sagt darüber nichts. Veraltet = Uhrdaten enden >90 Min vor dem Abruf. */
 function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=C.store&&C.store.synced;
@@ -2401,19 +2426,20 @@ function logAgain(e,el){const d=cur,ne={...e,id:EK.uid(),meal:S.meal,ts:Date.now
  /* Fenster bleibt offen (22.12.2026): kurz ein Haken auf dem Knopf, unten „Fertig“ mit Summe */
  if(el){el.classList.remove("added");void el.offsetWidth;el.classList.add("added");setTimeout(()=>el.classList.remove("added"),1100)}
  toast(`${unitText(e)} · ${n0(e.n&&e.n.kcal)} kcal eingetragen`,3500,"Rückgängig",()=>{change(pMonth(d),{t:"del",d,id:ne.id},!!BASKET);basketBar()})}
-function openAdd(meal){S={meal,q:"",off:null,offq:"",mode:"log"};suLoadOff();sheetAdd();setTimeout(()=>{const i=$("q");i&&i.focus()},80)}
+function openAdd(meal){S={meal,q:"",off:null,offq:"",mode:"log"};suLoadOff();sheetAdd()}
 function sheetAdd(){const sh=$("sheet");sh.classList.add("on");
- sh.innerHTML=`<div class="top"><button class="ib" data-close="1" aria-label="Schließen">${ic("x")}</button><h1>${S.mode==="recipe"?"Zutat hinzufügen":EK.MEALS.find(m=>m[0]===S.meal)[1]}</h1><span style="min-width:42px"></span></div><main>
- <input id="q" class="inp" type="search" placeholder="Lebensmittel suchen" value="${h(S.q)}" autocomplete="off">
- <div class="row my10"><button class="btn" data-scan="1">${ic("barcode")} Barcode</button>${S.mode==="recipe"?"":`<button class="btn" data-manual="1">${ic("pencil")} Schnell</button>`}</div>${S.mode==="recipe"?"":`<button class="btn w mb6" data-recipe="1">${ic("pot")} Gericht aus mehreren Zutaten</button>`}<div id="rl"></div></main>`;
+ sh.innerHTML=`<div class="top"><button class="ib" data-close="1" aria-label="Schließen">${ic("x")}</button><h1>${S.mode==="recipe"?"Zutat hinzufügen":EK.MEALS.find(m=>m[0]===S.meal)[1]}</h1><span style="min-width:42px"></span></div>
+ <div class="srch"><label class="sfld">${ic("search")}<input id="q" type="search" enterkeyhint="search" placeholder="Lebensmittel suchen" value="${h(S.q)}" autocomplete="off" autocorrect="off"></label></div><main>
+ <div class="row my10 sqk"><button class="btn" data-scan="1">${ic("barcode")} Barcode</button>${S.mode==="recipe"?"":`<button class="btn" data-manual="1">${ic("pencil")} Schnell</button>`}</div>${S.mode==="recipe"?"":`<button class="btn w mb6 sqk" data-recipe="1">${ic("pot")} Gericht aus mehreren Zutaten</button>`}<div id="rl"></div></main>`;
  results();basketBar()}
-function results(){const el=$("rl");if(!el)return;const q=S.q.trim();PICK=[];let o="";
+function results(){const el=$("rl");if(!el)return;const q=S.q.trim(),sh=$("sheet");PICK=[];let o="";
+ el.parentNode.classList.toggle("typ",!!q);if(results.q!==q){results.q=q;if(q&&sh.scrollTop)sh.scrollTop=0}
  const add=(f,e)=>{PICK.push(f);const i=PICK.length-1,ag=e&&S.mode!=="recipe"&&AGAIN.push(e);
   /* „Zuletzt gegessen“: zweiter Knopf trägt die letzte Menge direkt ein; die Zeile selbst öffnet wie immer die Mengenansicht */
   return ag?`<div class="res" role="button" tabindex="0" style="--src:${srcOf(f).c}" data-pick="${i}">${line(f)}<span class="rbtns"><span class="pl">+</span><button class="again" data-again="${ag-1}" aria-label="Wie zuletzt eintragen: ${h(unitText(e))}">↺ ${h(unitText(e))}</button></span></div>`
    :`<button class="res" style="--src:${srcOf(f).c}" data-pick="${i}">${line(f)}<span class="pl">+</span></button>`};
  AGAIN=[];
- if(!q){o+=suggestRow();const own=foods().filter(f=>isOwn(f)&&!f.fav),fav=foods().filter(f=>f.fav),favSrc=new Set(fav.map(f=>f.src)),
+ if(!q){o+=againRow()+suggestRow();const own=foods().filter(f=>isOwn(f)&&!f.fav),fav=foods().filter(f=>f.fav),favSrc=new Set(fav.map(f=>f.src)),
    rc=recent().filter(e=>!favSrc.has(e.src)),RN=8,rcs=S.rmore?rc:rc.slice(0,RN);
   /* Favoriten: wie bei „Zuletzt“ mit 1 Tipp in der letzten Menge eintragen, wenn schon mal gegessen (17.12.2026) */
   const last=new Map();for(const e of recent())if(!last.has(e.src))last.set(e.src,e);
@@ -2839,31 +2865,35 @@ document.addEventListener("touchstart",ev=>{SG=null;if(ev.touches.length>1)retur
  if(dr.classList.contains("on")){SG={k:"drawer",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0};return}
  if(sh.classList.contains("on")){if(!sh.contains(tg))return;const sw=tg.closest(".swc");
   SG={k:"sheet",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0,top:sh.scrollTop<=0,
-   nox:!!tg.closest(".units,.whl,.sgs,textarea,select,video")||tg===document.activeElement||!!(sw&&sw.dataset.swopen),noy:!!tg.closest(".whl,textarea,select,video"),dirty:sheetDirty(sh)};return}
- if(t.clientX<=EDGE&&CFG.token&&$("app").contains(tg)){SD=null;SG={k:"edge",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0}}},{passive:true});
+   nox:t.clientX>30&&!!tg.closest(".units,.whl,.sgs,textarea,select,video")||tg===document.activeElement||!!(sw&&sw.dataset.swopen),noy:!!tg.closest(".whl,textarea,select,video"),dirty:sheetDirty(sh)};return}
+ if(CFG.token&&$("app").contains(tg)&&!VP&&(vpMay(tg)&&view!=="profil"||!TABORD.includes(view)&&t.clientX<=EDGE)){SG={k:"vb",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0};return}
+ if(!VP&&t.clientX<=EDGE&&CFG.token&&$("app").contains(tg)){SD=null;SG={k:"edge",x:t.clientX,y:t.clientY,t:Date.now(),lock:null,dx:0,dy:0}}},{passive:true});
 const sgMove=ev=>{if(!SG)return;if(ev.touches.length>1){sgEnd(false);return}
  const t=ev.touches[0],dx=t.clientX-SG.x,dy=t.clientY-SG.y;SG.dx=dx;SG.dy=dy;
  if(SG.lock==null&&(Math.abs(dx)>10||Math.abs(dy)>10)){const hor=Math.abs(dx)>Math.abs(dy)*1.3,ver=Math.abs(dy)>Math.abs(dx)*1.3;
   SG.lock=SG.k==="sheet"?(hor&&dx>0&&!SG.nox?"x":ver&&dy>0&&SG.top&&!SG.noy&&$("sheet").scrollTop<=0?"y":"no"):SG.k==="drawer"?(hor&&dx<0?"x":"no"):(hor&&dx>0?"x":"no");
+  {const a=document.activeElement;if(SG.k==="sheet"&&a&&a.id==="q"&&ver)a.blur()}
   if(SG.lock==="no"){SG=null;return}
   SG.x=t.clientX;SG.y=t.clientY;SG.dx=SG.dy=0;
-  if(SG.k==="sheet"){SW=null;$("sheet").classList.remove("snapb","backin");$("sheet").classList.add("dragg")}
+  if(SG.k==="sheet"){SW=null;$("sheet").classList.remove("snapb","backin");$("sheet").classList.add("dragg");if(SG.lock==="x"&&!SG.dirty)nvUnder()}
+  else if(SG.k==="vb")vpStart();
   else{if(SG.k==="edge"){SD=null;PT=null;openDrawer()}$("drawer").classList.add("dragg")}}
- if(!SG.lock)return;if(SG.k!=="edge"&&ev.cancelable)ev.preventDefault();
+ if(!SG.lock)return;if(SG.k==="vb"){if(VP)vpPos(Math.max(0,dx));return}if(SG.k!=="edge"&&ev.cancelable)ev.preventDefault();
  if(SG.k==="sheet"){const sh=$("sheet"),f=SG.dirty?.12:1;
-  sh.style.transform=SG.lock==="x"?`translateX(${Math.max(0,dx)*f}px)`:`translateY(${Math.max(0,dy)*f}px)`}
+  sh.style.transform=SG.lock==="x"?`translateX(${Math.max(0,dx)*f}px)`:`translateY(${Math.max(0,dy)*f}px)`;const w=innerWidth;
+  if(SG.lock==="x")nvMove(Math.min(1,Math.max(0,dx)*f/w));if(!NV.un)shbTo(1-Math.min(1,SG.lock==="x"?Math.max(0,dx)*f/w:Math.max(0,dy)*f/innerHeight))}
  else{const dr=$("drawer"),w=dr.offsetWidth;dr.style.transform=`translateX(${SG.k==="edge"?Math.min(0,-w+Math.max(0,dx)*1.2):Math.min(0,dx)}px)`;
   $("scrim").style.opacity=String(Math.max(0,Math.min(1,SG.k==="edge"?dx*1.2/w:1+dx/w)))}};
 /* nur Fenster und Seitenmenü dürfen das Rollen anhalten, die Seite selbst rollt ohne Umweg über das Skript */
 ["sheet","drawer","scrim"].forEach(k=>$(k).addEventListener("touchmove",sgMove,{passive:false}));$("app").addEventListener("touchmove",sgMove,{passive:true});
-function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;const V=fingerV(),fast=g.lock==="y"?V.y>.4:Math.abs(V.x)>.4&&Math.sign(V.x)===Math.sign(g.dx);
+function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;if(g.k==="vb")return vpEnd(done);const V=fingerV(),fast=g.lock==="y"?V.y>.4:Math.abs(V.x)>.4&&Math.sign(V.x)===Math.sign(g.dx);
  if(g.k==="sheet"){const sh=$("sheet"),x=g.lock==="x",go=done&&!g.dirty&&(x?(g.dx>SGX||(fast&&g.dx>16)):(g.dy>SGY||(fast&&g.dy>16)));
   sh.classList.remove("dragg");sh.classList.add("snapb");
-  if(!go){sh.style.transform="";setTimeout(()=>sh.classList.remove("snapb"),240);if(done&&g.dirty&&(x?g.dx>SGX:g.dy>SGY))toast("Erst speichern oder mit ✕ verwerfen");return}
-  sh.style.transform=x?"translateX(100%)":"translateY(100%)";
-  setTimeout(()=>{sh.classList.remove("snapb");sh.classList.add("quiet");sh.style.transform="";const b=sheetBack(sh);if(b)b.click();else closeSheet();
+  if(!go){sh.style.transform="";shbTo(null);nvMove(0,220);nvDrop(240);setTimeout(()=>sh.classList.remove("snapb"),240);if(done&&g.dirty&&(x?g.dx>SGX:g.dy>SGY))toast("Erst speichern oder mit ✕ verwerfen");return}
+  sh.style.transform=x?"translateX(100%)":"translateY(100%)";const un=!!NV.un;if(un){nvMove(1,220);NV.swiped=true}else shbTo(0);
+  setTimeout(()=>{sh.classList.remove("snapb");sh.classList.add("quiet");sh.style.transform="";const b=sheetBack(sh);if(b)b.click();else closeSheet();shbTo(null);nvDrop(60);
    /* Zurück innerhalb des Fensters (z. B. Menge → Suche): neuen Inhalt kurz von links einblenden */
-   setTimeout(()=>{if(sh.classList.contains("on")){sh.classList.add("backin");setTimeout(()=>sh.classList.remove("backin","quiet"),220)}else sh.classList.remove("quiet")},20)},190);return}
+   setTimeout(()=>{if(sh.classList.contains("on")&&un)sh.classList.remove("quiet");else if(sh.classList.contains("on")){sh.classList.add("backin");setTimeout(()=>sh.classList.remove("backin","quiet"),220)}else sh.classList.remove("quiet")},20)},220);return}
  const dr=$("drawer"),w=dr.offsetWidth;dr.classList.remove("dragg");dr.style.transform="";$("scrim").style.opacity="";
  if(g.k==="edge"){if(!(done&&(g.dx*1.2>w*.4||(fast&&g.dx>16))))closeDrawer()}
  else if(done&&(g.dx<-w*.3||(fast&&g.dx<-16)))closeDrawer()}
@@ -2921,6 +2951,7 @@ async function wipeLocal(){clearTimeout(saveC.t);saveC.t=0;CFG={...CFG,token:""}
 document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x;
  const sw=b(".swc");if(sw&&(sw.dataset.swopen||Date.now()-(+sw.dataset.swiped||0)<350)){if(sw.dataset.swopen&&Date.now()-(+sw.dataset.swiped||0)>350){sw.style.transform="";sw.dataset.swopen=""}return}
  if(b("[data-menu]"))openDrawer();
+ else if(b("[data-vback]"))goBack();
  else if(t===$("scrim"))closeDrawer();
  else if(x=b("[data-waston]")){const on=(C.profil||{}).wasser!==true,p={...(C.profil||{})};if(on)p.wasser=true;else delete p.wasser;x.setAttribute("aria-checked",on);change(P_PROF,{t:"profil",v:p})}
  else if((x=b(".tabs [data-go]"))&&x.dataset.go===view&&!$("sheet").classList.contains("on")){scrollTo({top:0,behavior:"smooth"})}
@@ -2939,7 +2970,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-mcopy]"))copyMeal(x.dataset.mcopy);
  else if(x=b("[data-mtoday]"))copyToday(x.dataset.mtoday);
  else if(b("[data-clipx]")){LS.set("clip",null);render();toast("Kopie verworfen")}
- else if(x=b("[data-cpfrom]")){const[d,k]=x.dataset.cpfrom.split("|"),L=mealOf(d,k);if(!L.length)return;copyEntries(L,[cur],k)}
+ else if(x=b("[data-cpfrom]")){const[d,k]=x.dataset.cpfrom.split("|"),L=mealOf(d,k);if(!L.length)return;const add=$("q");copyEntries(L,[cur],k);if(add)closeSheet()}
  else if(b("[data-addnow]")){if(view!=="tag"){cur=TODAY();go("tag")}openAdd(mealNow())}
  else if(x=b("[data-ent]")){const e=entries(cur).find(y=>y.id===x.dataset.ent);if(e)openAmount({entry:e})}
  else if(x=b("[data-delent]")){const id=x.dataset.delent;if($("sheet").classList.contains("on"))closeSheet();delEntry(id)}
@@ -3091,7 +3122,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="a14befe";
+const APPV="5689e13";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
