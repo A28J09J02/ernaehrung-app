@@ -52,11 +52,12 @@ function gzPhase(){const m=C.plan&&C.plan.meta||{},T=TODAY(),ph=(m.phases||[]).f
  const rest=race.date?Math.round((new Date(race.date+"T12:00:00")-new Date(T+"T12:00:00"))/864e5):null;return{ph,race,rest}}
 function gzPlanCard(d,big){const p=planDay(d),acts=planActs(d,p),done=acts.length>0,T=TODAY();
  if(!p)return`<p class="mute" style="margin:0">Kein Training geplant.</p>`;
- const t=String(p.title||"").replace(/^\S+\s/,""),meta=[p.start&&p.start+" Uhr",p.dur&&p.dur+" Min",p.km&&p.km+" km"].filter(Boolean).join(" · ");
- return`<div class="gzp"><span class="gzpi ${p.type}">${EMOP[p.type]||ic("bolt")}</span><span><b>${h(p.type==="rest"?"Ruhetag":t)}</b>${meta?`<small>${meta}</small>`:""}</span>${done?`<span class="gzok">${ic("check")}</span>`:""}</div>
- ${p.adj?`<div class="gzadj">↻ Angepasst: ${h(p.adj)}</div>`:""}
+ const t=trTitel(p),meta=[p.start&&p.start+" Uhr",p.dur&&p.dur+" Min",p.km&&p.km+" km"].filter(Boolean).join(" · ");
+ return`<div class="gzp"><span class="gzpi ${planArt(p)}">${EMOP[planArt(p)]||ic("bolt")}</span><span><b>${h(p.type==="rest"&&!p.adj?"Ruhetag":t)}</b>${meta?`<small>${meta}</small>`:""}</span>${done?`<span class="gzok">${ic("check")}</span>`:""}</div>
+ ${done&&istSa(d)&&p.type==="run"&&!acts.some(isRunA)?`<p class="trf">Samstag ist flexibel, deine Einheit zählt.</p>`:""}
+ ${p.hasAdj?trAnpassung(d,{nacht:big}):""}
  ${p.orig?`<div class="gzadj">Ursprünglicher Plan gewählt</div>`:""}
- ${big?(p.type==="gym"&&gymList(p.desc).items.length?gymCheck(d,p.desc):p.desc?`<details class="more"><summary>Details${ic("chev")}</summary><p class="s" style="margin:6px 0 0">${h(p.desc)}</p></details>`:""):""}
+ ${big?trInhalt(d,p):""}
  ${acts.length?`<div class="gzacts">${acts.map(a=>`<span>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${a.km&&/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km)+"/km":""}</span>`).join("")}</div>`:d<T&&p.type!=="rest"?`<div style="margin-top:8px">${tone("r","nicht erledigt")}</div>`:""}
  ${p.adj&&d>=T?`<button class="btn w mt10 gzswitch" data-planorig="${d}|1">${ic("repeat")}Alten Plan machen</button>`:""}${p.orig?`<button class="btn w mt10 gzswitch" data-planorig="${d}|0">${ic("repeat")}Zurück zur Anpassung</button>`:""}`}
 function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></div></div><div class="card">Noch keine Garmin-Daten geladen.</div>`;
@@ -69,9 +70,9 @@ function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></
  /* Woche: Plan gegen Ist */
  let soll=0,ist=0,kmS=0,kmI=0,minI=0;
  const wk=[0,1,2,3,4,5,6].map(k=>{const d=EK.add(mon,k),pp=planDay(d),done=planActs(d,pp).length>0;
-  if(pp&&pp.type!=="rest"&&d<=T){soll++;if(done)ist++}if(pp&&(pp.type==="run"||pp.type==="race")&&pp.km)kmS+=+pp.km;
+  if(pp&&pp.type!=="rest"&&d<=T){soll++;if(done)ist++}if(pp&&(pp.type==="run"||pp.type==="race"||pp.type==="flex")&&pp.km)kmS+=+pp.km;
   for(const a of A)if(a.date===d){if(/running/.test(a.type))kmI+=a.km||0;minI+=a.min||0}
-  return`<div class="${d===T?"t":""}">${TD_WD[k]}<b>${pp?EMOP[pp.type]||"•":"·"}</b>${d<=T?(done?`<span class="mk g">${ic("check")}</span>`:pp&&pp.type!=="rest"&&d<T?`<span class="mk r">${ic("x")}</span>`:"&nbsp;"):"&nbsp;"}</div>`}).join("");
+  return`<div class="${d===T?"t":""}">${TD_WD[k]}<b>${pp?EMOP[planArt(pp)]||"•":"·"}</b>${d<=T?(done?`<span class="mk g">${ic("check")}</span>`:pp&&pp.type!=="rest"&&d<T?`<span class="mk r">${ic("x")}</span>`:"&nbsp;"):"&nbsp;"}</div>`}).join("");
  const bar=(l,v,g,u)=>`<div class="mrow"><div class="t"><span>${l}</span><span><b>${u==="km"?n1(v):n0(v)}</b>${g?" / "+(u==="km"?n0(g):n0(g)):""} ${u}</span></div><div class="bar"><i style="width:${g?Math.min(100,v/g*100):v?100:0}%;background:${g&&v>=g?"var(--g)":"var(--acc)"}"></i></div></div>`;
  o+=`<div class="card"><h2>Diese Woche<button class="btn sm" data-go="plan">Plan ›</button></h2><div class="wkp">${wk}</div>
   ${bar("Einheiten erledigt",ist,soll,"")}${bar("Laufen",kmI,kmS,"km")}<div class="cmp"><span>Trainingszeit</span><b>${gzHm(minI*60)} h</b></div></div>`;
@@ -80,7 +81,8 @@ function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></
  /* Bereitschaft (Kurzform, Details unter Gesundheit) */
  const sl=gzLast("sleep_score",1),bb=gzLast("bb_high",1),hv=gzLast("hrv",1),HS={BALANCED:"ausgeglichen",UNBALANCED:"unausgeglichen",LOW:"niedrig",POOR:"niedrig"};
  o+=`<button class="card gzready" data-go="gesund"><span>${ic("moon")}<b>${sl?sl.v:"–"}</b><small>Schlaf</small></span><span>${ic("battery")}<b>${bb?bb.v:"–"}</b><small>Body Battery</small></span><span>${ic("heart")}<b>${hv?hv.v:"–"}</b><small>HRV ${hv&&HS[gzDay(hv.d).hrv_status]||""}</small></span>${ic("chev")}</button>`;
- if(C.anp&&C.anp.fazit)o+=`<div class="card"><details class="more" style="margin:0"><summary><b style="color:var(--ink)">Einschätzung</b> <small class="mute">${h(C.anp.stand||"")}</small>${ic("chev")}</summary>${bullets(C.anp.fazit)}</details></div>`;
+ /* Die Einschätzung steht im Trainingsplan (vPlan). Hier nur, wenn die heutige Einheit selbst keine Begründung hat. */
+ if(!(planDay(T)||{}).hasAdj)o+=trFazit();
  const last=A.slice().sort((a,b)=>(a.date+(a.t0||""))<(b.date+(b.t0||""))?1:-1).slice(0,6);
  if(last.length)o+=`<div class="card"><h2>Letzte Aktivitäten<button class="btn sm" data-go="stat">Statistik ›</button></h2>${last.map(a=>{const f=`<div class="act"><span>${EMO[a.type]||ic("bolt")} ${tdLong(a.date)} · ${h(a.name||a.type)}</span><span>${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km):""}</span></div>`;return typeof lbRow==='function'?lbRow(a,f):f}).join("")}</div>`;
  return o+`<div class="row mb"><button class="btn" data-sync="1">↻ Garmin-Sync</button><button class="btn" data-go="plan">Trainingsplan</button></div><p class="foot">${gzStand()}.</p>`}

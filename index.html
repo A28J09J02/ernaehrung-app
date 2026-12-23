@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=5689e13"></script>
+<script src="design.js?v=078a342"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1274,17 +1274,18 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=5689e13"></script>
-<script src="todos.js?v=5689e13"></script>
-<script src="gesund.js?v=5689e13"></script>
-<script src="lauf.js?v=5689e13"></script>
-<script src="mpkern.js?v=5689e13"></script>
-<script src="prognose.js?v=5689e13"></script>
-<script src="mitteilungen.js?v=5689e13"></script>
-<script src="suche.js?v=5689e13"></script>
-<script src="gefuehl.js?v=5689e13"></script>
-<script src="plus.js?v=5689e13"></script>
-<script src="nav.js?v=5689e13"></script>
+<script src="kern.js?v=078a342"></script>
+<script src="todos.js?v=078a342"></script>
+<script src="gesund.js?v=078a342"></script>
+<script src="training.js?v=078a342"></script>
+<script src="lauf.js?v=078a342"></script>
+<script src="mpkern.js?v=078a342"></script>
+<script src="prognose.js?v=078a342"></script>
+<script src="mitteilungen.js?v=078a342"></script>
+<script src="suche.js?v=078a342"></script>
+<script src="gefuehl.js?v=078a342"></script>
+<script src="plus.js?v=078a342"></script>
+<script src="nav.js?v=078a342"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -2023,7 +2024,9 @@ const EMOP={gym:ic("gym"),run:ic("run"),rest:ic("moon"),flex:ic("run"),race:ic("
    Flexibel/Ruhetag: Laufen, Kraft oder eine andere Sporteinheit ab 20 Min (Rad erst ab 30 Min, Gehen/Motorrad nie). */
 const isRunA=a=>/running/.test(a.type||""),isGymA=a=>/strength|fitness_equipment|hiit|indoor_cardio/.test(a.type||"");
 const isSportA=a=>isRunA(a)||isGymA(a)||(!/cycling|e_bike|walking|motorcycl/.test(a.type||"")&&a.min>=20)||(/cycling/.test(a.type||"")&&a.min>=30);
-const planHit=(pd,a)=>!pd?isSportA(a):pd.type==="run"||pd.type==="race"?isRunA(a):pd.type==="gym"?isGymA(a):isSportA(a);
+/* Samstag ist flexibel (23.12.2026): Dort zählt jede Sporteinheit (Padel, Bouldern, Gym …), egal was im Plan steht. Rennen ausgenommen. */
+const istSa=d=>new Date(d+"T12:00:00").getDay()===6;
+const planHit=(pd,a)=>!pd||(istSa(a.date)&&pd.type!=="race")?isSportA(a):pd.type==="run"||pd.type==="race"?isRunA(a):pd.type==="gym"?isGymA(a):isSportA(a);
 const planActs=(d,pd)=>(C.store&&C.store.acts||[]).filter(a=>a.date===d&&planHit(pd,a));
 const POV=()=>LS.get("plan_orig",{});
 function planDay(d){const P=C.plan&&C.plan.days||{},p=P[d];if(!p)return null;let n={...p},ch=false;
@@ -2041,52 +2044,23 @@ const ago=d=>d===TODAY()?"heute":d===EK.add(TODAY(),-1)?"gestern":dm(d);
 const tile=(l,v,u,sub,a,sa)=>{const sc=sa!==undefined?sa:a;return`<div class="tile" style="${a?`border-left:4px solid ${COL[a]}`:""}"><span>${l}</span><b style="${a?`color:color-mix(in srgb,${COL[a]} 75%,var(--ink))`:""}">${v}${u?` <small>${u}</small>`:""}</b><em style="color:${sc?COL[sc]:"var(--mute)"}">${sub||"&nbsp;"}</em></div>`};
 /* Fließtext → Stichpunkte (an Satzenden und Semikolons) */
 const bullets=t=>`<ul class="s" style="margin:0;padding-left:18px;display:grid;gap:4px">${String(t).split(/(?<=[.!])\s+(?=[A-ZÄÖÜ0-9])|;\s*/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${h(x)}</li>`).join("")}</ul>`;
-/* ===== Gym-Checkliste: Übungen aus der Plan-Beschreibung, sortiert nach Geräte-Reihenfolge im Studio =====
-   Gespeichert in data/ernaehrung/gym.json {"JJJJ-MM-TT":[Übungsschlüssel,…]}. Reihenfolge ändern = GYM_ORDER umstellen. */
-const GYM_ORDER=[/beinpresse/,/rückenstreck/,/beinstreck/,/beinbeug/,/adduktor/,/abduktor/,/wade/,/bizeps/,/trizeps/,/schulterpresse/,/seitheb/,/^butterfly/,/brustpresse/,/reverse butterfly/,/rudern/,/latzug/,null,/klimmz[uü]g|dead hang/,/bauch/,/rad\b|laufband|crosstrainer|ergometer/];
-const gymRank=n=>{n=n.toLowerCase();const i=GYM_ORDER.findIndex(r=>r&&r.test(n));return i<0?-1:i};
-function gymList(desc){const items=[],notes=[],CARDIO=/\b(Rad|Laufband|Crosstrainer|Ergometer)\b/;
- const note=t=>{t=t.trim().replace(/[.;]$/,"");if(t)notes.push(t)};
- const push=t=>{t=t.trim().replace(/[.;]$/,"").replace(/^danach\s+/i,"");if(!t)return;
-  if(CARDIO.test(t)&&/\bMin\b/.test(t)){const m=t.match(/\d+(–\d+)?\s*Min/);items.push({name:t.replace(/\d+(–\d+)?\s*Min\.?\s*/,"").trim(),sets:m?m[0]:""});return}
-  let m=t.match(/^(.*?)\s+((?:\d+(?:–\d+)?\s*×|\d+(?:–\d+)?\s+Sätze).*)$/),name=m?m[1]:t,sets=m?m[2]:"";name=name.replace(/\s+je$/,"");
-  if(gymRank(name)<0&&!m)return note(t);
-  /* „Bizeps/Trizeps je 2×12“, „Seitheben, Bizeps, Trizeps je 2×12“ → einzelne Übungen, wenn sie an verschiedenen Geräten sind */
-  const parts=name.split(/\s*\/\s*|,\s+/),rs=parts.map(gymRank);
-  if(parts.length>1&&rs.every(r=>r>=0)&&new Set(rs).size===parts.length)parts.forEach(x=>items.push({name:x,sets}));else items.push({name,sets})};
- for(const seg of String(desc||"").split(/\s+·\s+/))for(let part of seg.split(/(?<=\.)\s+(?=[A-ZÄÖÜ0-9])/)){
-  part=part.trim();if(!part)continue;
-  if(/^(Woche|RIR|Ziel|DELOAD|Phase)\b/i.test(part)){note(part);continue}
-  let m=part.match(/^Superset\s+(.+?)\s+je\s+(.+)$/i);if(m){m[1].split(/\s*\+\s*/).forEach(x=>push(x+" "+m[2]));continue}
-  m=part.match(/^([^:]{1,40}):\s*(.+)$/);
-  if(m){if(/^(Finisher|.*Block)$/i.test(m[1]))part=m[2];else if(gymRank(m[1])<0&&gymRank(m[2])>=0)part=m[2];else{note(part);continue}}
-  if(!/×|\bMin\b|Sätze/.test(part)&&gymRank(part)<0){note(part);continue}
-  part.split(/(?<=×[^,]*),\s+(?=[A-ZÄÖÜ])|\s+\+\s+/).forEach(push)}
- const nul=GYM_ORDER.indexOf(null);
- items.forEach((x,i)=>{x.key=x.name.toLowerCase().replace(/\s+/g," ");const r=gymRank(x.name);x.r=r<0?nul:r;x.i=i});
- items.sort((a,b)=>a.r-b.r||a.i-b.i);return{items,notes}}
-const gymDone=d=>new Set((C.gym||{})[d]||[]);
-function gymCheck(d,desc,open){const{items,notes}=gymList(desc);if(!items.length)return"";const D=gymDone(d),n=items.filter(x=>D.has(x.key)).length;
- return`<div class="gprog"><span>${n===items.length?`${ic("check")} Alles erledigt`:`${n} von ${items.length} erledigt`}</span><i style="width:${Math.round(n/items.length*100)}%"></i></div>
- <div class="gl">${items.map(x=>{const on=D.has(x.key);return`<button class="gx${on?" on":""}" data-gym="${d}|${h(x.key)}"><i>${on?ic("check"):""}</i><span><b>${h(x.name)}</b>${x.sets?`<small>${h(x.sets)}</small>`:""}</span></button>`}).join("")}</div>
- ${notes.length?`<details class="more"${open?" open":""}><summary>Hinweise${ic("chev")}</summary>${bullets(notes.join(". ")+".")}</details>`:""}`}
 /* ===== Trainingsplan (Plan + nächtliche/mittägliche Anpassungen) ===== */
 function vPlan(){
  if(!C.plan)return`<div class="card">Noch kein Trainingsplan geladen.</div>`;
- const T=TODAY(),mon=EK.add(T,-((new Date(T+"T12:00:00").getDay()+6)%7)),A=C.anp||{},items=A.items||[];
- let o=A.fazit?`<div class="card"><h2>Einschätzung & Anpassungen<small>${h(A.stand||"")}</small></h2>${bullets(A.fazit)}
-  <p class="s mute" style="margin:8px 0 0">Die Anpassung läuft automatisch jeden Mittag (Mo–Fr 12:00, Sa/So 11:00) aus Schlaf, HRV, Ruhepuls und Body Battery. Die Art der Einheit bleibt gleich, Freitag bleibt Ruhetag.</p></div>`:"";
- for(let k=0;k<14;k++){const d=EK.add(mon,k),pd=planDay(d),orig=(C.plan.days||{})[d],it=items.find(x=>x.date===d),acts=planActs(d,pd),other=(C.store&&C.store.acts||[]).filter(a=>a.date===d&&!acts.includes(a)&&a.min>=5);
+ const T=TODAY(),mon=EK.add(T,-((new Date(T+"T12:00:00").getDay()+6)%7));
+ let o=trFazit();
+ for(let k=0;k<14;k++){const d=EK.add(mon,k),pd=planDay(d),acts=planActs(d,pd),other=(C.store&&C.store.acts||[]).filter(a=>a.date===d&&!acts.includes(a)&&a.min>=5);
   if(k===7)o+=`<div class="sec">Nächste Woche</div>`;else if(k===0)o+=`<div class="sec">Diese Woche</div>`;
   if(!pd){o+=`<div class="card" style="padding:10px 14px;opacity:.7"><b>${ddm(d)}</b> <span class="mute s">– kein Eintrag</span></div>`;continue}
   const done=acts.length>0,past=d<T,st=pd.type==="rest"?(done?"Aktivität am Ruhetag":""):past?(done?"erledigt":"verpasst"):d===T?(done?"erledigt":"heute"):"",
    sc=st==="erledigt"?"var(--g)":st==="verpasst"?"var(--r)":"var(--acc)";
-  const title=String(pd.title||"").replace(/^\S+\s/,""),meta=[pd.start&&pd.start+" Uhr",pd.dur&&pd.dur+" Min",pd.km&&pd.km+" km"].filter(Boolean).join(" · ");
+  const title=trTitel(pd),meta=[pd.start&&pd.start+" Uhr",pd.dur&&pd.dur+" Min",pd.km&&pd.km+" km"].filter(Boolean).join(" · ");
   o+=`<div class="card" style="padding:12px 14px;${d===T?"border:2px solid var(--acc)":""}${past?";opacity:.75":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
-   <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[pd.type]||"•"} ${h(pd.type==="rest"?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
+   <span><span class="s mute">${ddm(d)}</span><br><b style="font-size:16px">${EMOP[planArt(pd)]||"•"} ${h(pd.type==="rest"&&!pd.adj?"Ruhetag":title)}</b></span><span class="s" style="color:${sc};white-space:nowrap">${st}</span></div>
    ${meta?`<div class="s mute">${meta}</div>`:""}
-   ${it?`<div class="gzadj" style="margin-top:6px">↻ Angepasst${it.vorher&&it.vorher.title?`: vorher „${h(String(it.vorher.title).replace(/^\S+\s/,""))}“`:""}${it.grund?`<br><span style="color:var(--ink)">${h(it.grund)}</span>`:""}</div>`:""}
-   ${pd.type==="gym"&&gymList(pd.desc).items.length?(d===T?gymCheck(d,pd.desc):`<details class="more"><summary>Übungen${gymDone(d).size?` (${gymDone(d).size} erledigt)`:""}${ic("chev")}</summary>${gymCheck(d,pd.desc)}</details>`):pd.desc?`<details class="more"><summary>Details${ic("chev")}</summary><p class="s" style="margin:6px 0 0">${h(pd.desc)}</p></details>`:""}
+   ${done&&istSa(d)&&pd.type==="run"&&!acts.some(isRunA)?`<p class="trf">Samstag ist flexibel, deine Einheit zählt.</p>`:""}
+   ${pd.hasAdj?trAnpassung(d):""}
+   ${planArt(pd)==="gym"&&trTeile(pd.desc,true).items.length&&d!==T?trKlapp((g=>`Übungen${g.n?` <small class="mute">${g.n} von ${g.g} erledigt</small>`:""}`)(gymStand(d,pd.desc)),gymCheck(d,pd.desc)):d===T?trInhalt(d,pd):trKlapp("Details",trInhalt(d,pd))}
    ${acts.length||other.length?`<div class="s mute" style="margin-top:6px">${[...acts,...other].map(a=>`<span${acts.includes(a)?"":' style="opacity:.55" title="zählt nicht als Einheit"'}>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min</span>`).join(" · ")}</div>`:""}</div>`}
  return o+`<p class="foot">Der Plan selbst (data/plan.json) wird nie automatisch geändert – Anpassungen liegen als eigene Ebene darüber. Größere Änderungen besprechen wir im Chat.</p>`}
 
@@ -3122,7 +3096,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="5689e13";
+const APPV="078a342";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

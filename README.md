@@ -77,8 +77,8 @@ und lädt sich bei einer neuen Version selbst neu. Nie von Hand ins öffentliche
 - **Ziehen zum Aktualisieren** (Tagebuch, Mein Tag): oben nach unten ziehen → Repo-Stand prüfen, Warteschlange hochladen, bei Garmin-Werten älter als 30 Min. Cloud-Sync starten.
 - **Offline-Start** (`sw.js`): Die App-Dateien werden zwischengespeichert, die App startet auch ohne Netz mit dem letzten Stand. Netz zuerst (max. 3 s), sonst Zwischenspeicher; GitHub-Anfragen und `version.txt` nie aus dem Speicher.
 - **Streak-Erinnerung**: Teil der Mitteilungen (Profil → Mitteilungen → „Streak in Gefahr“, Uhrzeit wählbar).
-- **Gym-Checkliste**: An Gym-Tagen zeigt „Training“ (und der Trainingsplan) die Übungen aus der Plan-Beschreibung als Checkliste – antippen = abhaken, nochmal = zurück. Sortiert nach Geräte-Reihenfolge im Studio (`GYM_ORDER` in `index.html`: Beinpresse → Rückenstrecker → weitere Beine → Bizeps → Trizeps → Schultern → Butterfly/Brust → Reverse Butterfly/Rudern/Latzug → Finisher → Rad). Gespeichert in `data/ernaehrung/gym.json`.
-- **Trainingsplan-Haken**: Lauf zählt nur mit einer Laufaktivität, Gym nur mit Krafttraining (wie im Dashboard). Kurze Radfahrten (Schulweg) zählen nie.
+- **Gym-Checkliste**: An Gym-Tagen zeigt „Training“ (und der Trainingsplan) die Übungen aus der Plan-Beschreibung als Checkliste – antippen = abhaken, nochmal = zurück. Sortiert nach Geräte-Reihenfolge im Studio (`GYM_ORDER` in `training.js`; „zu Beginn, frisch“ kommt zuerst: Beinpresse → Rückenstrecker → weitere Beine → Bizeps → Trizeps → Schultern → Butterfly/Brust → Reverse Butterfly/Rudern/Latzug → Finisher → Rad). Gespeichert in `data/ernaehrung/gym.json`.
+- **Trainingsplan-Haken**: Lauf zählt nur mit einer Laufaktivität, Gym nur mit Krafttraining (wie im Dashboard). Samstag ist flexibel: Dort zählt jede Sporteinheit ab 20 Min, z. B. Padel oder Bouldern. Kurze Radfahrten (Schulweg) zählen nie.
 
 ## Daten
 - `data/ernaehrung/profil.json` – Profil und Ziele
@@ -107,3 +107,8 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Fenster:** Abdunkelung ist eine eigene Fläche (`#shb`), untere Knöpfe (`.mgo`) stehen als `sticky` direkt im Fenster hinter `main`, nie `fixed`. `--kb` = Tastaturhöhe.
 - **Offener Ausgleich (`potCard`):** ersetzt den Balken „Hinter dem Plan“. „Eingeplant“ = heute und die nächsten 31 Tage, „im Topf“ = alles danach.
 - **„Wie gestern“** steht nur noch im Fenster „Hinzufügen“.
+
+## Stand 23.12.2026: Training
+- **`training.js`** sortiert die langen Texte aus Plan und Anpassungen: Nur echte Übungen sind abhakbar, Zusammengehöriges (Klimmzüge + Negative, Rumpf, Superset) ist ein Eintrag, Hinweise stehen aufklappbar an der Übung oder unter „Hinweise“. Gestrichenes wird nie zur Aufgabe. Test: `node tools/training_test.js`.
+- **Anpassungen**: Kasten mit Ampel, vorher geplanter Einheit und Nachtwerten gegen den eigenen 28-Tage-Schnitt; Gründe unter „Warum?“.
+- **Prognose**: Läufe an flexiblen Tagen zählen in die Trainingsquote; der Renntag rechnet höchstens mit dem Umfang, der sich vom heutigen Stand aufbauen lässt.

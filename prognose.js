@@ -12,14 +12,18 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
  const tn=!S||S.p4==null?null:S.p4>=.6?"g":S.p4>=.3?"y":"r",wd=!tn?"":tn==="g"?"Sub-4 wahrscheinlich":tn==="y"?"Sub-4 offen":"Sub-4 unwahrscheinlich";
  let o=`<div class="card"><h2>Marathon-Prognose<small>${D?"noch "+D.weeks+" Wochen":""}</small></h2><div class="gzks" style="grid-template-columns:1fr 1.3fr">`;
  o+=gzK("Heute",hm(n.t),"h","wenn heute Rennen wäre");
- if(D)o+=gzK("Renntag "+dd(D.race),hm(S.t),"h",D.cur?`bei deiner Trainingsquote (${pr(R.q)})`:"bei vollem Plan",tn,wd);
+ if(D)o+=gzK("Renntag "+dd(D.race),hm(S.t),"h",D.cur?"wenn du so weitermachst":"bei vollem Plan",tn,wd);
  o+=`</div>`;
- if(D)o+=row("Chance Sub-4 · unter 4:15",`${pr(S.p4)} · ${pr(S.p415)}`);
+ if(D){
+  /* zwei Wege nebeneinander: wie zuletzt oder voller Plan */
+  const weg=(l,sub,x)=>`<tr><th>${l}<small>${sub}</small></th><td><b>${hm(x.t)}</b></td><td>${pr(x.p415)}</td><td>${pr(x.p4)}</td></tr>`;
+  o+=`<table class="mpt"><thead><tr><th></th><td>Zeit</td><td>unter 4:15</td><td>unter 4:00</td></tr></thead><tbody>${D.cur?weg("Weiter wie zuletzt",`${pr(R.q)} der geplanten km`,D.cur):""}${weg("Voller Plan ab jetzt","jede Laufeinheit",D.full)}</tbody></table>`;
+  /* nächster Schritt: der erste geplante Lauf der nächsten 14 Tage, der länger ist als zuletzt, mit Anpassungen */
+  let nl=null;for(let k=0;k<=14;k++){const d=EK.add(TODAY(),k),p=planDay(d);if(p&&p.type!=="rest"&&+p.km>0&&planArt(p)!=="gym"&&+p.km>R.ld.L){nl={d,km:+p.km};break}}
+  if(R.ld.L<28)o+=`<p class="s" style="margin:12px 0"><b>Was am meisten bringt: länger laufen.</b> Dein längster Lauf der letzten 6 Wochen war ${km(R.ld.L)}, im Schnitt waren es ${km(R.ld.V)} pro Woche.${nl?` Nächster Schritt: ${tdLong(nl.d)}, ${km(nl.km)}.`:""}</p>`}
  /* alles Weitere eingeklappt */
  o+=`<details class="more"><summary>Details${ic("chev")}</summary>`;
- if(D){o+=row("Plan voll: Sub-4 · 4:15",`${pr(D.full.p4)} · ${pr(D.full.p415)}`);
-  o+=row("Spanne Renntag",`${hm(D.full.t)} <small class="mute">voll</small> … ${hm(D.half.t)} <small class="mute">halb</small>`);
-  const nx=R.lr.next[0];o+=row("Ankommen",D.finish);if(nx)o+=row("Nächste Hürde",`langer Lauf ${nx.km} km bis ${dd(nx.date)}`);
+ if(D){o+=row("Bei halbem Plan",hm(D.half.t));o+=row("Ankommen",D.finish);
   if(D.need10)o+=row("Sub-4 braucht im Februar-Test",`10 km in ${T(D.need10)}`)}
  /* was gerade reinspielt */
  const pause=n.G.filter(x=>x.rest>.001);
@@ -44,7 +48,7 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
   `<b>Ausdauer:</b> Zeit × (42,195 km / Distanz)<sup>e</sup>. e hängt am längsten Lauf (6 Wochen, jetzt ${km(R.ld.L)}) und am Wochenumfang (4 Wochen, jetzt ${km(R.ld.V)}): 1,06 bei ≥ 32 km und ~55 km/Woche, bis 1,15. Jetzt ${ex(R.eNow)}${R.P.off?`, davon ${R.P.off>0?"+":""}${ex(R.P.off)} aus deinem Marathon am ${dd(R.P.m.date)} (${T(R.P.m.min*60)}): Der war langsamer, als deine kurzen Läufe davor erwarten ließen – halb gewichtet, weil ein Rennen stark von Wetter und Tagesform abhängt`:""}.`,
   `<b>Form seit der Basis</b> – der vorsichtigere Wert zählt: (a) Pausen nach Jack Daniels (2 Wochen ≈ 3 %, 3 Wochen ≈ 4,5 %, 4 Wochen ≈ 6,5 %; baut sich ab, je länger und mehr du wieder läufst)${pause.length?` – bei dir ${pause.map(x=>`${x.g} Tage ab ${dd(x.s)} noch +${pc(x.rest)} %`).join(", ")}`:""}, mal Gewicht (je 1 % mehr Körpergewicht ≈ 0,75 % mehr Zeit); oder (b) der Rückgang deiner VO₂max laut Uhr, die Gewicht und Form schon enthält.`,
   `<b>Erholung</b> (nur „heute“): je +1 % bei Schlaf unter 6,5 h im Schnitt, HRV unter deinem Normalbereich oder Ruhepuls 3 Schläge über deiner Basis.`];
- if(D)pts.push(`<b>Renntag:</b> gleiche Rechnung mit dem Plan-Peak (${km(D.pl.L)} langer Lauf, ca. ${km(D.pl.V)} pro Woche vor dem Taper): voll, halb und so, wie du in den letzten 4 Wochen tatsächlich trainiert hast (gelaufene km inkl. Laufband gegen die geplanten km inkl. Anpassungen). Pausen gelten bis dahin als aufgeholt, dein Gewicht von heute bleibt drin – jedes kg weniger bis April spart rund ${Math.round(S.t*.0075/((R.wNow||80)/100)/60)} Min. Die Chancen beruhen auf einer Streuung von ±${pc(D.sd)} (wird kleiner, je näher das Rennen).`);
+ if(D)pts.push(`<b>Renntag:</b> gleiche Rechnung mit dem Plan-Peak (${km(D.pl.L)} langer Lauf, ca. ${km(D.pl.V)} pro Woche vor dem Taper): voll, halb und so, wie du in den letzten 4 Wochen tatsächlich trainiert hast (gelaufene km inkl. Laufband gegen die geplanten km inkl. Anpassungen). Gerechnet wird höchstens mit dem, was sich von deinem heutigen Stand aus aufbauen lässt: +2,5 km beim langen Lauf und +3 km Wochenumfang je Aufbauwoche, jede 4. Woche ist Entlastung. Das sind Annahmen. Bei vollem Plan kommst du so auf ${km(D.full.L)} und ${km(D.full.V)} pro Woche. Pausen gelten bis dahin als aufgeholt, dein Gewicht von heute bleibt drin – jedes kg weniger bis April spart rund ${Math.round(S.t*.0075/((R.wNow||80)/100)/60)} Min. Die Chancen beruhen auf einer Streuung von ±${pc(D.sd)} (wird kleiner, je näher das Rennen).`);
  if(R.watch)pts.push(`<b>Zum Vergleich die Uhr:</b> Aus VO₂max ${n1(R.watch.v)} ergäbe eine Rechnung wie bei Garmin etwa ${hm(R.watch.t)}. Das setzt voraus, dass deine Ausdauer perfekt zum Marathon passt – dafür fehlen lange Läufe und Umfang. Darum nutzt die Kachel die VO₂max nur als Formverlauf.`);
  pts.push(`<b>Konstanz</b> (Wochen in Folge mit ≥ 70 % der geplanten Lauf-km) macht die Renntag-Spanne enger, ein zu schneller <b>Belastungsanstieg</b> (7 Tage mehr als 1,5× der Schnitt davor oder langer Lauf mehr als 30 % länger als bisher) macht sie breiter – das ist das Verletzungsrisiko für Wade und Sehnen.`,
   `<b>Ruhepuls und HRV</b>: Trend der letzten 2 Wochen gegen die 4 Wochen davor, zur Einordnung. Sinkender Ruhepuls und steigende HRV sprechen für bessere Grundform.`,
@@ -55,3 +59,4 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
   `Nicht drin: Wetter, Strecke, Verpflegung, Krankheit. Eine Schätzung, keine Garantie – der 10-km-Test im Februar macht sie deutlich genauer.`);
  o+=`<details class="more"><summary>Wie wird das berechnet?${ic("chev")}</summary><ul class="s" style="margin:6px 0 0;padding-left:18px">${pts.map(x=>`<li style="margin:4px 0">${x}</li>`).join("")}</ul></details></details></div>`;
  return o}
+(()=>{const s=document.createElement("style");s.textContent=`.mpt{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px;font-variant-numeric:tabular-nums}.mpt th{text-align:left;font-weight:500;padding:9px 0}.mpt th small{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}.mpt td{text-align:right;padding:9px 0 9px 8px}.mpt thead td,.mpt thead th{font-size:12.5px;color:var(--mute);padding:0 0 4px 8px}.mpt tbody tr{border-top:1px solid var(--line)}.mpt td b{font-size:16px}`;document.head.appendChild(s)})();

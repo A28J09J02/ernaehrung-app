@@ -10,7 +10,7 @@
       b) Rückgang der VO2max laut Uhr (enthält Gewicht und Form schon, darum nicht zusätzlich).
    4) Nur für „heute“: Pulsanstieg im letzten langen Lauf (≤ 60 Tage; > 5 % → e +0,02, > 10 % → +0,04, < 3 % → −0,01) und Erholung der letzten 7 Tage (Schlaf < 6,5 h, HRV unter Normalbereich, Ruhepuls ≥ 3 über Basis: je +1 %).
    5) Renntag: Plan-Peak (langer Lauf, Umfang vor dem Taper) – voll, halb und so, wie du in den letzten 4 Wochen
-      tatsächlich trainiert hast (Trainingsquote). Wahrscheinlichkeit über eine Streuung von 4 % + 0,2 % je Restwoche.
+      tatsächlich trainiert hast (Trainingsquote), aber höchstens so viel, wie sich vom heutigen Stand aus aufbauen lässt. Wahrscheinlichkeit über eine Streuung von 4 % + 0,2 % je Restwoche.
    Prüfen: node tools/prognose_test.js */
 const MP=(()=>{
 const M=42.195,DAY=864e5;
@@ -53,9 +53,13 @@ function planDayOf(plan,anp){const P=(plan&&plan.days)||{},A=(anp&&anp.items)||[
   ["title","dur","km"].forEach(f=>{if(j[f]!==undefined)n[f]=j[f]});if(j.type==="rest")n.type="rest"});return n}}
 /* geplante Lauf-km eines Tages: km-Vorgabe oder Minuten / 6,5; Laufband-Finisher am Gym-Tag („+ 20 Min Laufband“) zählt mit */
 function planKm(p){if(!p||p.type==="rest")return 0;if(p.type==="run"||p.type==="race")return+(p.km_max||p.km)||(p.dur?p.dur/6.5:0);
+ /* flexible Tage: Die Anpassung schlägt oft einen Lauf mit km vor – der zählt mit, sonst sieht die Quote zu gut aus (23.12.2026) */
+ if(p.type==="flex"&&+p.km>0&&/lauf|run\b/i.test(p.title||"")&&!/\bGym\b/i.test(p.title||""))return+p.km;
  const m=/\+\s*(\d+)\s*Min\s*Laufband/i.exec(p.title||"");return m?+m[1]/6.5:0}
 function planLoad(plan,race,taper){const P=(plan&&plan.days)||{},end=taper||add(race,-14),R=Object.entries(P).filter(([d,p])=>d<race&&(p.type==="run"||p.type==="race"));
  const L=Math.max(0,...R.filter(([d])=>d>add(race,-42)).map(([,p])=>planKm(p))),V=R.filter(([d])=>d<end&&d>=add(end,-28)).reduce((s,[,p])=>s+planKm(p),0)/4;return{L,V}}
+/* höchstens sinnvoller Zuwachs je Aufbauwoche (km): langer Lauf, Wochenumfang */
+const BAU_L=2.5,BAU_V=3;
 /* Laufökonomie: Meter pro Herzschlag (≥ 2 km, Ø-Puls 115–165, Tempo ≥ 6 km/h – reine Gehrunden fallen raus) */
 const econ=a=>{const m=a.mov||a.min;if(!(a.km>=2&&a.hr>=115&&a.hr<=165&&m>0&&a.km/m*60>=6))return null;return a.km*1000/m/a.hr};
 const near=(S,d,w)=>{let b=null;S.forEach(x=>{const k=Math.abs(di(x.d)-di(d));if(k<=w&&(!b||k<b.k))b={...x,k}});return b};
@@ -92,7 +96,10 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
  /* Renntag */
  let day=null;
  if(race&&race>today){const taper=((meta.phases||[]).find(p=>/taper/i.test(p.name))||{}).from,pl=planLoad(plan,race,taper),weeks=Math.ceil((di(race)-di(today))/7),sd=.04+.002*weeks;
-  const sc=qv=>{const L=pl.L*Math.min(1,.4+.6*qv),V=pl.V*qv,e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=x.t*Math.pow(M/x.d,e)*wF(x.date);if(!b||t<b.t)b={t,e:x}});
+  /* Aufbau-Grenze (23.12.2026): Der Peak muss vom heutigen Stand aus erreichbar sein – je Aufbauwoche höchstens +2,5 km beim langen Lauf
+     und +3 km im Wochenumfang, jede 4. Woche ist Entlastung. Sonst steigt die Prognose, nur weil der Plan gekürzt wurde. */
+  const bw=Math.max(0,(di(taper||add(race,-14))-di(today))/7*.75);
+  const sc=qv=>{const L=Math.min(pl.L*Math.min(1,.4+.6*qv),ld.L+BAU_L*bw*qv),V=Math.min(pl.V*qv,ld.V+BAU_V*bw*qv),e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=x.t*Math.pow(M/x.d,e)*wF(x.date);if(!b||t<b.t)b={t,e:x}});
    const pr=s=>Phi(Math.log(s/b.t)/sd);return{q:qv,L,V,e,t:b.t,ref:b.e,p4:goal?pr(goal):null,p415:pr(4.25*3600),p430:pr(4.5*3600)}};
   day={race,weeks,sd,goal,pl,full:sc(1),half:sc(.5),cur:q!=null?sc(Math.max(q,.05)):null};
   day.need10=goal?goal/Math.pow(M/10,day.full.e):null;
