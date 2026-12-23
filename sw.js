@@ -8,7 +8,7 @@
       GitHub-Anfragen (api.github.com), Open Food Facts und version.txt laufen nie über den Zwischenspeicher.
    2) Mitteilungen (Web-Push): zeigt die Meldungen an, die tools/mitteilungen.py über GitHub Actions schickt
       (Todos, Fristen, Training, Streak …). Antippen öffnet die App am passenden Ort (z. B. #todos). */
-const APP="kingstats-app-v38";
+const APP="kingstats-app-v39";
 const CORE=["./","index.html","kern.js","design.js","todos.js","gesund.js","einsichten.js","training.js","umplan.js","planen.js","gewichte.js","lauf.js","wetter.js","mpkern.js","prognose.js","mitteilungen.js","suche.js","gefuehl.js","erfolge.js","plus.js","nav.js","figur.js","manifest.webmanifest","icon-180.png","icon-512.png"];
 
 self.addEventListener("install",e=>{
