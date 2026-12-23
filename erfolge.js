@@ -2,7 +2,7 @@
    Je Thema fünf Stufen (Bronze, Silber, Gold, Platin, Diamant) statt vieler einzelner Marken. Gemerkt wird auf dem Gerät in ern_erf:
    {"<Thema>-<Stufe 0…4>": Datum, "pb-<Thema>": Bestwert, _v: 2}. Eine erreichte Stufe bleibt, auch wenn der Wert später sinkt.
    Lauf-Bestwerte kommen aus dem vollständigen Garmin-Bestand (400 Tage); trimStore() legt sie als C.store.best ab, weil die App
-   selbst nur 60 Tage behält. */
+   selbst nur 110 Tage behält. */
 const STF=["Bronze","Silber","Gold","Platin","Diamant"];
 
 /* ---------- Bestwerte aus dem vollen Bestand: {id:[Wert, Datum]} ---------- */

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=043f0f1"></script>
+<script src="design.js?v=ed3cb3d"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1283,20 +1283,20 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=043f0f1"></script>
-<script src="todos.js?v=043f0f1"></script>
-<script src="gesund.js?v=043f0f1"></script>
-<script src="einsichten.js?v=043f0f1"></script>
-<script src="training.js?v=043f0f1"></script>
-<script src="gewichte.js?v=043f0f1"></script>
-<script src="lauf.js?v=043f0f1"></script>
-<script src="mpkern.js?v=043f0f1"></script>
-<script src="prognose.js?v=043f0f1"></script>
-<script src="mitteilungen.js?v=043f0f1"></script>
-<script src="suche.js?v=043f0f1"></script>
-<script src="gefuehl.js?v=043f0f1"></script>
-<script src="erfolge.js?v=043f0f1"></script><script src="plus.js?v=043f0f1"></script>
-<script src="nav.js?v=043f0f1"></script>
+<script src="kern.js?v=ed3cb3d"></script>
+<script src="todos.js?v=ed3cb3d"></script>
+<script src="gesund.js?v=ed3cb3d"></script>
+<script src="einsichten.js?v=ed3cb3d"></script>
+<script src="training.js?v=ed3cb3d"></script>
+<script src="gewichte.js?v=ed3cb3d"></script>
+<script src="lauf.js?v=ed3cb3d"></script>
+<script src="mpkern.js?v=ed3cb3d"></script>
+<script src="prognose.js?v=ed3cb3d"></script>
+<script src="mitteilungen.js?v=ed3cb3d"></script>
+<script src="suche.js?v=ed3cb3d"></script>
+<script src="gefuehl.js?v=ed3cb3d"></script>
+<script src="erfolge.js?v=ed3cb3d"></script><script src="plus.js?v=ed3cb3d"></script>
+<script src="nav.js?v=ed3cb3d"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1393,7 +1393,8 @@ async function put(file,data,sha,msg){const r=await gh(`/contents/${file}`,{meth
 /* ===== Änderungen: lokal sofort, dann Warteschlange und hochladen ===== */
 const P_ZIEL="data/ernaehrung/ziele.json",P_PROF="data/ernaehrung/profil.json",P_LM="data/ernaehrung/lebensmittel.json",P_GYM="data/ernaehrung/gym.json",P_ZUS="data/ernaehrung/zusatz.json",pMonth=d=>`data/ernaehrung/${d.slice(0,7)}.json`;
 function apply(obj,op){
- if(op.t==="profil")return op.v;
+ /* nur die geänderten Felder schreiben (op.nur, 23.12.2026): sonst überschreibt ein älterer Stand auf dem iPhone, was inzwischen woanders geändert wurde */
+ if(op.t==="profil"){if(!op.nur||!obj)return op.v;const o={...obj};for(const k of op.nur)if(k in op.v)o[k]=op.v[k];else delete o[k];return o}
  if(/^td/.test(op.t))return tdApply(obj,op);
  if(op.t==="waage")return tdApplyW(obj,op);
  if(op.t==="zus"){const o={...(obj||{})},tg={...(o.tage||{})},rad=Math.max(0,Math.round(+op.rad||0)),kcal=Math.max(0,Math.round(+op.kcal||0));
@@ -1419,14 +1420,18 @@ function local(path,op){REV++;
  else{const m=path.slice(-12,-5);C.months[m]=apply(C.months[m]||{},op)}}
 function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else if(path===P_GEW)C.gewichte=v||{};else C.months[path.slice(-12,-5)]=v||{};
  for(const x of Q)if(x.path===path)local(path,x.op)}
+const lies=p=>p===P_PROF?C.profil:p===P_LM?C.lm:p===TD_P?C.todos:p===TD_W?C.waage:p===P_ZIEL?C.ziele:p===P_GYM?C.gym:p===P_ZUS?C.zus:p===P_WAS?C.wasser:p===P_GEW?C.gewichte:C.months[p.slice(-12,-5)];
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
  if("d" in op&&!/^\d{4}-\d\d-\d\d$/.test(op.d||"")){console.warn("Ungültiges Datum beim Speichern",op.d);const d=/^\d{4}-\d\d-\d\d$/.test(cur)?cur:TODAY();op={...op,d};path=pMonth(d)}
  /* Schutz: keine kaputten Zahlen ins Tagebuch (ein „NaN“ würde Tagessumme, Ausgleich und Streak mitreißen) */
  if(op.e&&op.e.n){const n={};for(const k in op.e.n){const v=op.e.n[k];n[k]=v==null?null:isFinite(+v)?Math.max(0,+v):null}if(n.kcal==null||n.kcal>20000)n.kcal=Math.min(20000,n.kcal||0);op={...op,e:{...op.e,n}}}
+ if(path===P_PROF&&op.t==="profil"&&op.v){const a=C.profil||{},v=op.v;op={...op,nur:[...new Set([...Object.keys(a),...Object.keys(v)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(v[k]))}}
  if(op.t==="add"&&op.d&&op.e&&op.e.n&&!noRender)FX={d:op.d,from:EK.sum(entries(op.d)).kcal,add:op.e.n.kcal||0,t:Date.now()};
  local(path,op);Q.push({path,op});saveC();saveQ();if(!noRender)render();flush();
  if(/\d{4}-\d\d\.json$/.test(path)){clearTimeout(syncZiele.t);syncZiele.t=setTimeout(syncZiele,4000)}}
+/* Zähler der Uploads je Datei: loadAll() erkennt daran, was während des Ladens hochgeladen wurde (23.12.2026) */
+const HOCH={};let HOCHN=0;
 async function flush(){
  if(busy||!Q.length||!CFG.token)return;busy=true;setStatus();
  /* Klemmt eine Datei, werden die anderen trotzdem hochgeladen (22.12.2026); der Fehler kommt erst am Ende */
@@ -1434,7 +1439,7 @@ async function flush(){
  try{for(const path of tried)try{const ops=Q.filter(x=>x.path===path);let ok=false;
    for(let i=0;i<4&&!ok;i++){const{data,sha}=await getJson(path);let v=data;for(const x of ops)v=apply(v,x.op);
     const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":path===P_GEW?"Training: Gym-Gewichte (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
-    ok=await put(path,v,sha,msg);if(ok){Q=Q.filter(x=>!ops.includes(x));saveQ();setFile(path,v)}}
+    ok=await put(path,v,sha,msg);if(ok){HOCH[path]=++HOCHN;Q=Q.filter(x=>!ops.includes(x));saveQ();setFile(path,v)}}
    if(!ok)throw new Error("Konflikt beim Speichern")}catch(e){if(e.auth||e.net)throw e;bad=e;errLog("Hochladen "+path+": "+e.message)}
   saveC();if(bad)throw bad;if(status==="offline")status=""}
  catch(e){if(e.auth){busy=false;return showSetup(e.message)}status="offline"}
@@ -1445,6 +1450,9 @@ const trimStore=(st,days)=>{const lim=EK.add(TODAY(),-days),d={},a=[];
  for(const k in st.days)if(k>=lim)d[k]=st.days[k];
  for(const k in st.acts){const x=st.acts[k];if(x.date>=lim)a.push({id:k,date:x.date,name:x.name,type:x.type,kcal:x.kcal,bmr:x.bmr,km:x.km,min:x.min,mov:x.mov,hr:x.hr,maxhr:x.maxhr,hrz:x.hrz,anaer:x.anaer,cad:x.cad,t0:x.t0,te:x.te,load:x.load,f5k:x.f5k,f10k:x.f10k})}
  return{days:d,acts:a,best:bestOf(st),synced:st.synced,fitness:st.fitness||null,hrz:st.hrz||null}};
+/* So viele Tage Garmin-Werte behält die App. Muss weiter reichen als der Ausgleich zurückrechnet (calcAus: 100 Tage), sonst fehlen alten Tagen die
+   Aktivkalorien, ihr Ziel fällt zu niedrig aus und der offene Ausgleich wächst von allein (23.12.2026, vorher 60). Gleich halten: tools/widget_daten.js */
+const STTAGE=110;
 /* −10…+21 Tage vollständig; dazu 120 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
    auch für ältere Wochen, sonst würde sich der Ausgleich über −100 Tage beim Weiterrücken verschieben */
 const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-120),hi=EK.add(TODAY(),21),d={};
@@ -1459,12 +1467,14 @@ async function refreshIfChanged(){if(navigator.onLine===false){status="offline";
 /* Laden (16.12.2026 schneller): Zwei Ordnerlisten liefern die Prüfsumme (sha) jeder Datei. Unveränderte Dateien werden gar nicht
    erst abgefragt (vorher ~30 Anfragen bei jedem Start, je Monatsdatei eine) – nur wenn keine Änderungen in der Warteschlange warten,
    weil der Zwischenstand diese schon enthält. Dateien, die es im Repo nicht gibt, werden nicht abgefragt. */
-const CV=3;/* 3: store.best (Bestwerte für Meilensteine) */
+const CV=4;/* 3: store.best (Bestwerte für Meilensteine) · 4: 110 statt 60 Tage Garmin-Werte */
 async function loadAll(){
  if(!CFG.token)return showSetup();
  if(navigator.onLine===false){status="offline";setStatus();return}
- status="lädt";setStatus();const slow=setTimeout(()=>{if(status==="lädt"){status="langsam";setStatus()}},4000);
+ status="lädt";setStatus();const h0=HOCHN,slow=setTimeout(()=>{if(status==="lädt"){status="langsam";setStatus()}},4000);
  try{const[hd,dir,dd]=await Promise.all([headSha().catch(e=>{if(e.auth||e.net)throw e;return null}),gh(`/contents/data/ernaehrung?ref=${CFG.branch}`),gh(`/contents/data?ref=${CFG.branch}`)]);
+  /* Ohne Ordnerliste gäbe es keine Monatsdateien und das Tagebuch sähe leer aus: lieber den letzten Stand behalten (23.12.2026) */
+  for(const r of [dir,dd])if(!r.ok&&r.status!==404)throw new Error("GitHub "+r.status);
   const L=dir.ok?await dir.json():null,LD=dd.ok?await dd.json():null,sha={};
   for(const x of L||[])sha["data/ernaehrung/"+x.name]=x.sha;for(const x of LD||[])sha["data/"+x.name]=x.sha;
   const ms=(L||[]).map(x=>x.name).filter(n=>/^\d{4}-\d{2}\.json$/.test(n)).map(n=>n.slice(0,7));
@@ -1475,16 +1485,20 @@ async function loadAll(){
    R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
   const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,gk,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),J(P_GEW,C.gewichte),
    ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
+  /* Was während des Ladens hochgeladen wurde, ist neuer als das eben Geholte und bleibt stehen. Sonst verschwände ein frischer Eintrag
+     aus der Anzeige, obwohl er gespeichert ist (23.12.2026). Ohne Prüfsumme und Kopfstand holt die nächste Prüfung diese Dateien neu. */
+  const neuer=Object.keys(HOCH).filter(p=>HOCH[p]>h0),alt={};for(const p of neuer){alt[p]=lies(p);delete sha[p]}
   const nm={};ms.forEach((m,i)=>nm[m]=mm[i].data||{});
   C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.gewichte=gk.data||{};C.months=nm;
   C.todos=td.data||{items:[],done:{},fertig:{}};C.waage=wg.data||{tage:{}};delete C.shop;
   /* erste Todos anlegen (nur wenn es noch gar keine Datei gibt) */
   const seed=!td.data&&!td.sha&&!td.kept;
-  if(st&&st.v){C.store=trimStore(st.v,60);KV.set("store_full",JSON.stringify(st.v))}else if(st===null)C.store=null;
+  if(st&&st.v){C.store=trimStore(st.v,STTAGE);KV.set("store_full",JSON.stringify(st.v))}else if(st===null)C.store=null;
   if(pl&&pl.v){C.plan=trimPlan(pl.v);KV.set("plan_full",JSON.stringify(pl.v))}else if(pl===null)C.plan=null;C.planT=TODAY();
   C.anp=an&&an.v!==undefined?an.v:an;
-  for(const x of Q)local(x.path,x.op);
-  C.shas=sha;C.cachev=CV;C.head=hd;C.ts=Date.now();saveC();status="";
+  for(const p of neuer)setFile(p,alt[p]);
+  for(const x of Q)if(!neuer.includes(x.path))local(x.path,x.op);
+  C.shas=sha;C.cachev=CV;C.head=neuer.length?null:hd;C.ts=Date.now();saveC();status="";
   if(seed&&!Q.some(x=>x.path===TD_P))change(TD_P,{t:"tdinit",v:{items:TD_SEED(),done:{},fertig:{}}},true)}
  catch(e){clearTimeout(slow);if(e.auth)return showSetup(e.message);status="offline"}
  clearTimeout(slow);setStatus();render();flush();loadBls();if(status!=="offline"){autoSync();setTimeout(syncZiele,1500);setTimeout(pnCheck,2500);setTimeout(()=>{try{zielStartSave();einKorrSave()}catch(e){}},3000)}}
@@ -3130,7 +3144,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="043f0f1";
+const APPV="ed3cb3d";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

@@ -109,7 +109,7 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Offener Ausgleich (`potCard`):** ersetzt den Balken „Hinter dem Plan“. „Eingeplant“ = heute und die nächsten 31 Tage, „im Topf“ = alles danach.
 - **„Wie gestern“** steht nur noch im Fenster „Hinzufügen“.
 - **Runterziehen im Fenster:** Gibt es eine vorherige Seite, liegt ihr Standbild (`nvUnder(true)`, Abdunkelung `#nvd`) schon darunter. Danach darf keine zweite Animation laufen, darum `style.animation="none"` bis `closeSheet()`.
-- **`erfolge.js`:** Meilensteine mit fünf Stufen je Thema (`ERF`), Fenster `openErf()`/`openErf1()`. Bestzeiten rechnet `bestOf()` aus dem vollen Garmin-Bestand (`C.store.best`), weil die App selbst nur 60 Tage behält.
+- **`erfolge.js`:** Meilensteine mit fünf Stufen je Thema (`ERF`), Fenster `openErf()`/`openErf1()`. Bestzeiten rechnet `bestOf()` aus dem vollen Garmin-Bestand (`C.store.best`), weil die App selbst nur 110 Tage behält.
 - **`openPot()`:** Fenster hinter „Offener Ausgleich“ (nächste Tage, Herkunft). Ohne Topf ist die Karte klein, ohne Ausgleich nur eine Zeile.
 
 ## Stand 23.12.2026: Training
@@ -122,3 +122,9 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **`einsichten.js`**, zwei Karten im Reiter Gesundheit, Rechnung in `EIN` (Test: `node tools/einsichten_test.js`).
 - **Echter Verbrauch**: Ø gegessen − Gewichtstrend × 7.700 kcal/kg über 28 Tage (mind. 23 volle Tage, 14 Gewichte), mit 90-%-Spanne; Vergleich mit Uhr + Zusatz-Verbrauch. Liegt die Uhr in der Spanne, gilt Garmin. Sonst schreibt `einKorrSave` höchstens wöchentlich `profil.korr` (`[{ab,k}]`, Schritte bis 100, Deckel ±250 kcal, gilt ab dem Folgetag); `EK.target` zählt es zur Basis. Abschaltbar im Fenster (`verbrauchAuto:false`).
 - **Was deinen Schlaf stört**: Nächte der letzten 90 Tage mit und ohne Alkohol, viel Essen am Abend, Sport bis nach 20:30, spätem Einschlafen (mind. 5 je Gruppe). Alkohol wird am Namen im Tagebuch erkannt (`istAlk`); Uhrzeiten von Mahlzeiten gibt es nicht, `ts` ist nur der Zeitpunkt des Eintragens.
+
+## Stand 23.12.2026: Prüfung der Daten
+- **110 Tage Garmin-Werte (`STTAGE`)**, vorher 60: Der Ausgleich rechnet 100 Tage zurück. Mit nur 60 Tagen fehlten älteren Tagen die Aktivkalorien, der offene Ausgleich wäre ab Januar von allein gewachsen. App und `tools/widget_daten.js` gleich halten, Test: `node tools/daten_test.js`.
+- **Laden:** Was während des Ladens hochgeladen wurde (`HOCH`), überschreibt der ältere geladene Stand nicht mehr. Antwortet GitHub auf eine Ordnerliste mit einem Fehler, bleibt der letzte Stand stehen, statt ein leeres Tagebuch zu zeigen.
+- **Profil:** Es werden nur geänderte Felder geschrieben (`op.nur`), damit parallele Änderungen erhalten bleiben.
+- **Garmin-Sync:** Bei kurzen Störungen (HTTP 5xx) zwei weitere Versuche. Fehlen die Tageswerte ganz, bleibt der alte „Garmin-Stand“ stehen.
