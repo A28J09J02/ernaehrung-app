@@ -111,7 +111,8 @@ function auto(x){const{plan,anp,tr,days,heute,stunde,ts}=x,acts=x.acts.filter(sp
  const reicht=(p,a)=>{if(!passt(p,a))return false;if(art(p)==="gym")return a.min>=30;if(+p.km>0)return a.km>=p.km*.7;return a.min>=Math.max(30,(p.dur||0)*.7)};
  /* 2. An einem anderen Tag gemacht */
  for(let a=mo;a<=so&&a<=heute;a=add(a,1)){if(!zu(a))continue;let u=U();const p=tag(u,a);if(!p||p.type==="flex"||p.type==="race"||(p.um&&p.um.art!=="krank"))continue;
-  const L=am(a),roh=plan.days[a];
+  /* Jede Aktivität erledigt nur eine Einheit: Was ein früherer Lauf schon verrechnet hat (auch wenn Jonas es zurückgenommen hat), zählt nicht noch einmal */
+  const L=am(a),roh=plan.days[a];for(const m of um.moves)if(m.nach===a&&(m.art==="vor"||m.art==="tausch")){const q=plan.days[m.von];let i=L.findIndex(y=>reicht(q,y));if(i<0)i=L.findIndex(y=>passt(q,y));if(i>=0)L.splice(i,1)}
   /* Gym trotz „heute lieber Pause“ ist die Einheit dieses Tages und ersetzt keine andere */
   if(p.type==="rest"&&roh.type!=="rest"&&!p.um&&L.some(y=>passt(roh,y)))continue;
   const eigen=L.some(y=>passt(p,y)),genutzt=p.type==="rest"?[]:eigen?L.filter(y=>passt(p,y)):wd(a)===5?L.slice(0,1):[];
