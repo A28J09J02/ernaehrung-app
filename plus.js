@@ -36,34 +36,5 @@ function waterCard(d){if((C.profil||{}).wasser!==true||d>TODAY())return"";const 
 function waterTap(k){const n=wasN(cur),v=k===n?n-1:k;change(P_WAS,{t:"wasser",d:cur,n:v});if(v>n){const b=document.querySelectorAll(".wgl button");for(let j=n;j<v;j++)if(b[j]){b[j].style.setProperty("--dl",(j-n)*50+"ms");b[j].classList.add("fil")}
   if(v>=WZIEL&&n<WZIEL)toast("Wasserziel geschafft",2200)}}
 
-/* ---------- Meilensteine ----------
-   Werden aus den Daten berechnet; was einmal erreicht ist, bleibt auf dem Gerät gemerkt (ern_erf {id: Datum}).
-   Beim allerersten Mal gilt alles bisher Erreichte als bekannt – gefeiert wird nur, was neu dazukommt. */
-const ERF=[...[7,14,30,50,100,200,365].map(n=>({id:"s"+n,g:"streak",v:n,ic:"flame",t:n+" Tage Streak",p:`${n} Tage am Stück eingetragen. Stark drangeblieben.`})),
- ...[50,100,250,500].map(n=>({id:"d"+n,g:"tage",v:n,ic:"book",t:n+" Tage erfasst",p:`Schon ${n} Tage in deinem Tagebuch.`})),
- ...[1,2,4,6,8].map(n=>({id:"k"+n,g:"kg",v:n,ic:"scale",t:`−${n} kg`,p:`Dein 7-Tage-Schnitt liegt ${n} kg unter dem Startgewicht.`})),{id:"kz",g:"ziel",v:1,ic:"target",t:"Zielgewicht",p:"Du hast dein Zielgewicht erreicht."},
- {id:"w1",g:"woche",v:1,ic:"check",t:"Grüne Woche",p:"Montag bis Sonntag komplett im Ziel."},
- ...[10,15,21.1,30].map(n=>({id:"l"+n,g:"lauf",v:n,ic:"run",t:n===21.1?"Halbmarathon":n+" km Lauf",p:n===21.1?"21,1 km am Stück gelaufen.":`${n} km am Stück gelaufen.`})),
- {id:"wz",g:"wasser",v:1,ic:"drop",t:"2 Liter Wasser",p:"Zum ersten Mal das Wasserziel geschafft."}];
-function erfWerte(){const T=TODAY(),sk=render.sk||streaks(),out={streak:sk.best,tage:sk.days||0,kg:0,ziel:0,woche:0,lauf:0,wasser:Object.values(C.wasser||{}).some(n=>n>=WZIEL)?1:0};
- try{const pts=wPoints(59),z=zielStart(pts),goal=C.profil&&C.profil.zielGewicht;
-  /* 7-Tage-Schnitt mit mindestens 4 Messungen, damit ein einzelner leichter Tag nicht zählt */
-  if(z&&z.w)for(const[d]of pts){if(d<z.d)continue;const L=pts.filter(([x])=>x<=d&&dDiff(x,d)<7);if(L.length<4)continue;const a=L.reduce((s,x)=>s+x[1],0)/L.length;out.kg=Math.max(out.kg,z.w-a);if(goal&&a<=goal)out.ziel=1}}catch(e){}
- try{for(let w=1;w<=8&&!out.woche;w++){const mo=EK.add(EK.monday(T),-7*w);let ok=true;for(let k=0;k<7&&ok;k++){const i=info(EK.add(mo,k));ok=i.full&&(i.grade==="g"||i.grade==="n")}if(ok)out.woche=1}}catch(e){}
- out.lauf=Math.max(0,...((C.store&&C.store.acts)||[]).filter(a=>isRunA(a)&&a.km).map(a=>a.km+.05));return out}
-function erfCheck(){clearTimeout(erfCheck.t);erfCheck.t=setTimeout(()=>{try{if(!C.store||!C.profil||!Object.keys(C.months).length||status==="lädt"||erfCheck.rev===REV)return;
-  if($("sheet").classList.contains("on")||$("drawer").classList.contains("on")||$("feier")||document.hidden)return void erfCheckLater();
-  erfCheck.rev=REV;const have=LS.get("erf",null),W=erfWerte(),neu=ERF.filter(x=>W[x.g]>=x.v&&!(have&&x.id in have));if(!neu.length&&have)return;
-  const o={...(have||{})};for(const x of neu)o[x.id]=have?TODAY():"";if(!LS.set("erf",o))return;
-  if(have&&neu.length<=3){const best=neu[neu.length-1];feiern(best,neu.length-1)}}catch(e){errLog("Meilensteine: "+e.message,e.stack)}},1500)}
-function erfCheckLater(){clearTimeout(erfCheck.t);erfCheck.t=setTimeout(erfCheck,4000)}
-function feiern(x,mehr){const f=document.createElement("div");f.id="feier";f.innerHTML=`<div class="fcd" role="dialog" aria-label="Meilenstein"><i>${ic(x.ic)}</i><small>Meilenstein</small><b>${h(x.t)}</b><p>${h(x.p)}${mehr?` Dazu ${mehr} weitere${mehr>1?"":"r"}.`:""}</p><button class="btn p w" data-feierx="1">Weiter so</button></div>`;
- document.body.appendChild(f);requestAnimationFrame(()=>f.classList.add("on"));setTimeout(confetti,180)}
-function erfCard(){const H=LS.get("erf",{})||{},W=erfWerte(),L=ERF.filter(x=>x.g!=="wasser"||(C.profil||{}).wasser===true||H[x.id]!==undefined),n=L.filter(x=>H[x.id]!==undefined).length;
- const nx=ERF.find(x=>x.g==="streak"&&H[x.id]===undefined);
- return`<div class="card"><h2>Meilensteine <small>${n} von ${L.length}</small></h2>${nx&&W.streak<nx.v?`<p class="s mute p6">Nächste Streak-Marke: ${nx.v} Tage. Dein Rekord steht bei ${W.streak}.</p>`:""}<div class="erg">${L.filter(x=>H[x.id]!==undefined||ERF.find(y=>y.g===x.g&&H[y.id]===undefined)===x).map(x=>{const o=H[x.id]!==undefined;
-  return`<div class="${o?"on":""}"><i>${ic(x.ic)}</i><b>${h(x.t)}</b><small>${o?H[x.id]?dm(H[x.id]):"geschafft":"offen"}</small></div>`}).join("")}</div></div>`}
-
 document.addEventListener("click",ev=>{const t=ev.target;let x;if(!t.closest)return;
- if(x=t.closest("[data-was]"))waterTap(+x.dataset.was);
- else if(t.closest("[data-feierx]")||t.id==="feier"){const f=$("feier");if(f){f.classList.remove("on");setTimeout(()=>f.remove(),260)}}});
+ if(x=t.closest("[data-was]"))waterTap(+x.dataset.was);});

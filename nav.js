@@ -30,10 +30,12 @@ new MutationObserver(nvCheck).observe(document.getElementById("sheet"),{childLis
 document.addEventListener("click",ev=>{const sh=$("sheet");if(!sh.classList.contains("on")||!sh.contains(ev.target)||!ev.target.closest("button,[role=button],[data-pick]"))return;
  const k=nvKey(sh);if(k)NV.cand={k,el:nvStill(sh),y:sh.scrollTop}},true);
 /* Zurückwischen: liegt die vorherige Seite bereit, kommt sie unter dem Finger zum Vorschein */
-function nvUnder(){const s=NV.st[NV.st.length-1],b=sheetBack($("sheet"));if(!s||!s.el||!b||b.hasAttribute("data-rclose"))return null;
- const kind=s.k[0],to=b.hasAttribute("data-back")&&b.dataset.back!=="close"?"c":MRET?"m":null;return NV.un=kind===to?nvPut(s,false):null}
-function nvMove(q,ms){if(!NV.un)return;NV.un.style.transition=ms?`transform ${ms}ms ${NVE}`:"none";NV.un.style.transform=`translate3d(${-28*(1-q)}%,0,0)`}
-function nvDrop(ms){const u=NV.un;NV.un=null;if(u)setTimeout(()=>u.remove(),ms||0)}
+function nvUnder(ver){const s=NV.st[NV.st.length-1],b=sheetBack($("sheet"));if(!s||!s.el||!b||b.hasAttribute("data-rclose"))return null;
+ const kind=s.k[0],to=b.hasAttribute("data-back")&&b.dataset.back!=="close"?"c":MRET?"m":null;NV.ver=!!ver;NV.un=kind===to?nvPut(s,false):null;if(NV.un){const e=$("nvd");e.style.display="block";e.style.top=$("sheet").offsetTop+"px";nvMove(0)}return NV.un}
+function nvMove(q,ms){if(!NV.un)return;const e=$("nvd");e.style.transition=ms?`opacity ${ms}ms linear`:"none";e.style.opacity=String(.45*(1-q));
+ /* beim Runterziehen liegt sie schon an ihrem Platz, beim Wischen nach rechts zieht sie von links nach */
+ NV.un.style.transition=ms?`transform ${ms}ms ${NVE}`:"none";NV.un.style.transform=NV.ver?"translate3d(0,0,0)":`translate3d(${-28*(1-q)}%,0,0)`}
+function nvDrop(ms){const u=NV.un;NV.un=null;if(u)setTimeout(()=>{u.remove();if(!NV.un)$("nvd").style.display="none"},ms||0)}
 /* Abdunkelung hinter dem Fenster folgt beim Runterziehen dem Finger */
 function shbTo(q){const e=$("shb");e.style.transition=q==null?"":"none";e.style.opacity=q==null?"":String(q)}
 

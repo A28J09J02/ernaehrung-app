@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=2617208"></script>
+<script src="design.js?v=043f0f1"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1147,13 +1147,11 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 .wgl .fil .wf{animation:wfil .5s var(--dl,0ms) cubic-bezier(.2,.9,.3,1.1) backwards}@keyframes wfil{from{transform:scaleY(0);opacity:.4}}
 .wgl i{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);text-align:center;font-style:normal;font-size:17px;font-weight:600;color:var(--mute)}.wasb{margin-top:10px}.wasb i{background:#4aa8e8}
 /* Meilensteine */
-.erg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center}.erg div{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.42}.erg div.on{opacity:1}
-.erg i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--fill,var(--grid));border:1px solid var(--edge,var(--line));margin-bottom:4px}.erg .on i{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);color:var(--c)}
-.erg .ic{width:23px;height:23px}.erg b{font-size:13px;font-weight:650}.erg small{font-size:11.5px;color:var(--mute)}
+.erg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;text-align:center}.erg b{font-size:13px;font-weight:650}.erg small{font-size:12px;color:var(--mute)}
 .konf{position:fixed;inset:0;z-index:520;pointer-events:none;overflow:hidden}.konf i{position:absolute;display:block;will-change:transform}
 #feier{position:fixed;inset:0;z-index:510;display:grid;place-items:center;padding:28px;background:rgba(0,0,0,.62);opacity:0;transition:opacity .25s}#feier.on{opacity:1}
 .fcd{width:min(100%,330px);background:var(--card2,var(--card));color:var(--ink);border:1px solid var(--edge,var(--line));border-radius:30px;padding:28px 22px 20px;text-align:center;transform:translateY(24px) scale(.9);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}#feier.on .fcd{transform:none}
-.fcd>i{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border:2px solid color-mix(in srgb,var(--c) 60%,transparent)}.fcd>i .ic{width:44px;height:44px}
+
 .fcd small{color:var(--mute);font-size:13px}.fcd>b{display:block;font-size:27px;letter-spacing:-.02em;line-height:1.2}.fcd p{margin:6px 0 20px;color:var(--mute);font-size:15px}
 @media(prefers-reduced-motion:reduce){.wgl .fil .wf,.sgc.added i,.again.added,#bask{animation:none}#feier,.fcd{transition:none}}
 .more summary>.ic,.mdet2 summary>.ic{width:15px;height:15px;margin-left:4px;vertical-align:-2px;transition:transform .25s}details[open]>summary>.ic:last-child{transform:rotate(90deg)}
@@ -1247,7 +1245,7 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 /* Die Abdunkelung war ein riesiger Schatten am Fenster selbst und musste bei jeder Bewegung neu gezeichnet werden → eigene Fläche */
 #shb{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .26s}#sheet.on~#shb{opacity:1}
 :root .sheet{box-shadow:none}.sheet.dragg,.sheet.snapb,.sheet.still{will-change:transform}
-.sheet.still{z-index:19;pointer-events:none;overflow:hidden;animation:none!important}.sheet.still.over{z-index:21}
+#nvd{position:fixed;inset:0;z-index:20;display:none;background:#000;border-radius:28px 28px 0 0;pointer-events:none}.sheet.still{z-index:20;pointer-events:none;overflow:hidden;animation:none!important}.sheet.still.over{z-index:21}
 .sheet.on{display:flex;flex-direction:column}.sheet>*{flex-shrink:0}.sheet>main{flex:1 0 auto;width:100%}
 /* unterer Knopf klebt im Fenster (sticky statt fixed): springt beim Ziehen nicht und bleibt über der Tastatur */
 .sheet:has(>.mgo){padding-bottom:0}.sheet>.mgo{position:sticky;bottom:var(--kb,0px);width:100%;margin:0 auto;z-index:6}.sheet .mdet{padding-bottom:8px}#sheet:has(#bask) main{padding-bottom:8px}
@@ -1267,27 +1265,38 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 .potn{align-items:baseline;gap:6px;color:var(--mute);margin:8px 0 12px}.potn b{font-size:34px;line-height:1;font-weight:750;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
 .potb{gap:3px;height:14px}.potb i{background:var(--pc);border-radius:4px;min-width:6px}.potb i.t{background:var(--pt)}.potb i:first-child{border-radius:7px 4px 4px 7px}.potb i:last-child{border-radius:4px 7px 7px 4px}.potb i:only-child{border-radius:7px}
 .potl{gap:14px;margin-top:12px}.potl>span{flex:1;display:grid;grid-template-columns:10px 1fr;column-gap:8px;align-items:center}.potl i{width:10px;height:10px;border-radius:3px;background:var(--pc)}.potl i.t{background:var(--pt)}.potl b{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.potl small{grid-column:2;font-size:12.5px;color:var(--mute);line-height:1.3}
-.potw{align-items:flex-end;gap:5px;height:54px;margin-top:18px}.potw i{flex:1;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--pc) 45%,var(--card))}.potw i:first-child{background:var(--pc)}.potx{justify-content:space-between;margin-top:6px;gap:8px}.potx small{font-size:12px;color:var(--mute)}
+.potc.no .poth{font-size:15px;font-weight:500;color:var(--mute)}.potc.no .poth>span{display:flex;align-items:center;gap:8px}.potc.no .ic{width:18px;height:18px;color:var(--g)}.potc.sm .potn{margin-bottom:0}.potn em{margin-left:auto;font-style:normal;font-size:13.5px}.potc p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}.sheet .potc>.potn{margin-bottom:10px}
+.potl2>button,.potl2 details>button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;border-top:.5px solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left}.potl2>h2+button{border-top:0}.potl2 em{margin-left:auto;font-style:normal;font-size:14px;color:var(--mute)}.potl2 b{min-width:58px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums;color:var(--y)}.potl2.src b{color:var(--ink)}.potl2.src span{flex:0 0 84px}.potl2 u{flex:1;height:8px;border-radius:4px;background:var(--fill,var(--grid));overflow:hidden;text-decoration:none}.potl2 u i{display:block;height:100%;border-radius:4px;background:var(--y)}
+/* zuklappbare Erklärung */
+.kfaq>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;font-size:16px;font-weight:600}.kfaq>summary::-webkit-details-marker{display:none}.kfaq>summary .ic{width:16px;height:16px;flex:none;color:var(--mute);transition:transform .25s}.kfaq h3{margin:16px 0 4px;font-size:15px;font-weight:650}.kfaq p{margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--mute)}
+/* ===== Meilensteine mit Stufen (erfolge.js) ===== */
+.m0{--m:#c98a5b;--m2:#8f5a34}.m1{--m:#c3cad4;--m2:#7f8a99}.m2{--m:#f0c243;--m2:#b07d12}.m3{--m:#7fdcd6;--m2:#2f8f92}.m4{--m:#a9b8ff;--m2:#5a63d8}
+.md{position:relative;display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,var(--m),var(--m2));color:#14161a;font-style:normal}.md::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.38)}.md .ic{width:24px;height:24px}
+.md.m-1{background:var(--fill,var(--grid));color:var(--mute)}.md.m-1::after{border:1.5px dashed color-mix(in srgb,var(--mute) 45%,transparent)}.md.big{width:92px;height:92px;margin:0 auto 12px}.md.big .ic{width:42px;height:42px}.md.big::after{inset:6px;border-width:2px}
+:root .erg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;background:none;border:0;color:var(--ink);font:inherit}.erg .md{margin-bottom:5px}
+.erl>button,.erl>div{display:flex;align-items:center;gap:13px;width:100%;padding:10px 0;background:none;border:0;border-top:.5px solid var(--line);color:var(--ink);font:inherit;text-align:left}.erl>:first-child{border-top:0}.erl .md{width:44px;height:44px}.erl .md .ic{width:20px;height:20px}.erl .md::after{inset:3px}.erl span{flex:1;min-width:0}.erl b{display:block;font-size:16px;font-weight:600}.erl small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.erl em{font-style:normal;font-size:17px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}.erl em small{font-weight:400;font-size:12px}.erl .no b{color:var(--mute)}.erl em .ic{width:19px;height:19px;color:var(--g)}
+.erh{text-align:center;padding:14px 0 20px}.erh>b{display:block;font-size:32px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.erh p{margin:4px 0 16px;color:var(--mute)}.erh small{color:var(--mute);font-size:14px}.erb{max-width:260px;margin:0 auto 8px;height:8px}:root .erb i{background:var(--m)}
+.fcd .md.big{animation:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
-<div class="sheet" id="sheet"></div><div id="shb"></div>
+<div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=2617208"></script>
-<script src="todos.js?v=2617208"></script>
-<script src="gesund.js?v=2617208"></script>
-<script src="einsichten.js?v=2617208"></script>
-<script src="training.js?v=2617208"></script>
-<script src="gewichte.js?v=2617208"></script>
-<script src="lauf.js?v=2617208"></script>
-<script src="mpkern.js?v=2617208"></script>
-<script src="prognose.js?v=2617208"></script>
-<script src="mitteilungen.js?v=2617208"></script>
-<script src="suche.js?v=2617208"></script>
-<script src="gefuehl.js?v=2617208"></script>
-<script src="plus.js?v=2617208"></script>
-<script src="nav.js?v=2617208"></script>
+<script src="kern.js?v=043f0f1"></script>
+<script src="todos.js?v=043f0f1"></script>
+<script src="gesund.js?v=043f0f1"></script>
+<script src="einsichten.js?v=043f0f1"></script>
+<script src="training.js?v=043f0f1"></script>
+<script src="gewichte.js?v=043f0f1"></script>
+<script src="lauf.js?v=043f0f1"></script>
+<script src="mpkern.js?v=043f0f1"></script>
+<script src="prognose.js?v=043f0f1"></script>
+<script src="mitteilungen.js?v=043f0f1"></script>
+<script src="suche.js?v=043f0f1"></script>
+<script src="gefuehl.js?v=043f0f1"></script>
+<script src="erfolge.js?v=043f0f1"></script><script src="plus.js?v=043f0f1"></script>
+<script src="nav.js?v=043f0f1"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1435,7 +1444,7 @@ async function flush(){
 const trimStore=(st,days)=>{const lim=EK.add(TODAY(),-days),d={},a=[];
  for(const k in st.days)if(k>=lim)d[k]=st.days[k];
  for(const k in st.acts){const x=st.acts[k];if(x.date>=lim)a.push({id:k,date:x.date,name:x.name,type:x.type,kcal:x.kcal,bmr:x.bmr,km:x.km,min:x.min,mov:x.mov,hr:x.hr,maxhr:x.maxhr,hrz:x.hrz,anaer:x.anaer,cad:x.cad,t0:x.t0,te:x.te,load:x.load,f5k:x.f5k,f10k:x.f10k})}
- return{days:d,acts:a,synced:st.synced,fitness:st.fitness||null,hrz:st.hrz||null}};
+ return{days:d,acts:a,best:bestOf(st),synced:st.synced,fitness:st.fitness||null,hrz:st.hrz||null}};
 /* −10…+21 Tage vollständig; dazu 120 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
    auch für ältere Wochen, sonst würde sich der Ausgleich über −100 Tage beim Weiterrücken verschieben */
 const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-120),hi=EK.add(TODAY(),21),d={};
@@ -1450,7 +1459,7 @@ async function refreshIfChanged(){if(navigator.onLine===false){status="offline";
 /* Laden (16.12.2026 schneller): Zwei Ordnerlisten liefern die Prüfsumme (sha) jeder Datei. Unveränderte Dateien werden gar nicht
    erst abgefragt (vorher ~30 Anfragen bei jedem Start, je Monatsdatei eine) – nur wenn keine Änderungen in der Warteschlange warten,
    weil der Zwischenstand diese schon enthält. Dateien, die es im Repo nicht gibt, werden nicht abgefragt. */
-const CV=2;
+const CV=3;/* 3: store.best (Bestwerte für Meilensteine) */
 async function loadAll(){
  if(!CFG.token)return showSetup();
  if(navigator.onLine===false){status="offline";setStatus();return}
@@ -1744,17 +1753,17 @@ function waageTrend(){const d=(C.store&&C.store.days)||{},w=(C.waage&&C.waage.ta
  let sxy=0,sxx=0;for(const[x,y]of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx)}if(!sxx)return null;
  const sl=sxy/sxx;return{perWeek:sl*7,now:my+sl*(0-mx),n}}
 /* Offener Ausgleich auf einen Blick (23.12.2026, ersetzt den Balken „Hinter dem Plan“): Gesamtzahl wie im Kalender, geteilt in
-   „eingeplant“ (heute + Ausgleichs-Fenster EK.AUS.MAXDAYS) und „im Topf“ (alles danach + was noch keinen Tag hat). Säulen = Rest je Woche. */
+   „eingeplant“ (heute + Ausgleichs-Fenster EK.AUS.MAXDAYS) und „im Topf“ (alles danach + was noch keinen Tag hat). Antippen öffnet openPot(). */
 function potSum(T){const sh=AUSR.share||{},ds=Object.keys(sh).filter(d=>d>=T&&sh[d]>=1).sort(),end=EK.add(T,EK.AUS.MAXDAYS);let plan=0,topf=0;
  for(const d of ds)if(d<=end)plan+=sh[d];else topf+=sh[d];
  for(const x of AUSR.pot||[])topf+=x[1];return{plan,topf,sum:plan+topf,ds,end,last:ds[ds.length-1]}}
-function potCard(d){const T=TODAY();if(d!==T||!ausOn())return"";const P=potSum(T);if(P.sum<50)return"";const sh=AUSR.share,W=[],near=P.ds.filter(x=>x<=P.end).length;
- for(let k=0;k<12;k++){const a=EK.add(T,k*7);if(k&&a>P.last)break;W.push(P.sum-P.ds.filter(x=>x<a).reduce((q,x)=>q+sh[x],0))}
- return`<button class="card potc" data-cal="${T.slice(0,7)}"><span class="poth"><span>Offener Ausgleich</span><small>bis ${dm(P.last||T)} ${ic("chev")}</small></span>
+function potCard(d){const T=TODAY();if(d!==T||!ausOn())return"";const P=potSum(T);if(P.sum<50)return`<div class="card potc no"><span class="poth"><span>${ic("check")}Kein offener Ausgleich</span></span></div>`;const near=P.ds.filter(x=>x<=P.end).length;
+ /* passt alles in die nächsten Tage: kleine Karte ohne Aufteilung */
+ if(P.topf<1)return`<button class="card potc sm" data-pot="1"><span class="poth"><span>Offener Ausgleich</span><small>bis ${dm(P.last||T)} ${ic("chev")}</small></span><span class="potn"><b>${n0(P.sum)}</b> kcal<em>${near?`ca. ${n0(P.plan/near)} am Tag`:""}</em></span></button>`;
+ return`<button class="card potc" data-pot="1"><span class="poth"><span>Offener Ausgleich</span><small>bis ${dm(P.last||T)} ${ic("chev")}</small></span>
  <span class="potn"><b>${n0(P.sum)}</b> kcal</span>
  <span class="potb"><i style="flex:${Math.max(P.plan,1)}"></i>${P.topf>=1?`<i class="t" style="flex:${P.topf}"></i>`:""}</span>
- <span class="potl"><span><i></i><b>${n0(P.plan)}</b><small>eingeplant${near?`, ca. ${n0(P.plan/near)} am Tag`:""}</small></span><span><i class="t"></i><b>${n0(P.topf)}</b><small>${P.topf>=1?"im Topf, kommt danach":"im Topf"}</small></span></span>
- ${W.length>2?`<span class="potw" aria-hidden="true">${W.map(v=>`<i style="height:${Math.max(4,v/P.sum*100)}%"></i>`).join("")}</span><span class="potx"><small>heute</small><small>so baut er sich Woche für Woche ab</small><small>${dm(P.last)}</small></span>`:""}</button>`}
+ <span class="potl"><span><i></i><b>${n0(P.plan)}</b><small>eingeplant${near?`, ca. ${n0(P.plan/near)} am Tag`:""}</small></span><span><i class="t"></i><b>${n0(P.topf)}</b><small>im Topf, kommt danach</small></span></span></button>`}
 /* Echter Datenstand der Uhr: Garmin liefert für heute nur bis zur letzten Synchronisierung Uhr → Garmin Connect (days[d].wend).
    „Garmin-Stand“ (store.synced) ist nur der Abruf der App und sagt darüber nichts. Veraltet = Uhrdaten enden >90 Min vor dem Abruf. */
 function uhrStand(){const T=TODAY(),x=C.store&&C.store.days&&C.store.days[T],sy=C.store&&C.store.synced;
@@ -1884,10 +1893,20 @@ function delEntry(id){const e=entries(cur).find(x=>x.id===id);if(!e)return;const
 
 /* ===== Kalender ===== */
 /* Wie weit reicht der noch offene Ausgleich? Summe ab heute und letzter Tag mit gesenktem Ziel (antippen springt in den Monat) */
-function ausLeft(T){const sh=AUSR.share||{},ds=Object.keys(sh).filter(d=>d>=T&&sh[d]>=1).sort();if(!ds.length)return"";
- const sum=ds.reduce((a,d)=>a+sh[d],0),last=ds[ds.length-1],
-  pot=(AUSR.pot||[]).reduce((a,x)=>a+x[1],0),potEnd=(AUSR.pot||[]).map(x=>x[2]).sort()[0];
- return`<button class="hint acc" data-cal="${last.slice(0,7)}" style="width:100%;font:inherit;color:inherit;margin:10px 0 0">↺<span style="flex:1;text-align:left">Offener Ausgleich: <b>${n0(sum)} kcal</b> auf ${ds.length} ${ds.length===1?"Tag":"Tage"} verteilt – bis <b>${wd(last)} ${dm(last)}</b> (Ø ${n0(sum/ds.length)} kcal/Tag weniger)${pot>=50?`. Dazu ${n0(pot)} kcal im Rest-Topf (passen noch nicht hinein, max. ${EK.AUS.CAP} kcal/Tag) – verfällt ab ${dm(potEnd)}.`:""}</span></button>`}
+function ausLeft(T){const P=potSum(T);if(P.sum<1)return"";
+ return`<button class="hint acc" data-pot="1" style="width:100%;font:inherit;color:inherit;margin:10px 0 0">↺<span style="flex:1;text-align:left">Offener Ausgleich: <b>${n0(P.sum)} kcal</b>${P.last?` bis ${wd(P.last)} ${dm(P.last)}`:""}</span>${ic("chev")}</button>`}
+/* Fenster hinter „Offener Ausgleich“: was es heißt, was die nächsten Tage ansteht, woher es kommt */
+function openPot(){const T=TODAY(),P=potSum(T),sh=AUSR.share||{},near=P.ds.filter(x=>x<=P.end),src={},el=$("sheet");if(P.sum<1)return;
+ for(const d in AUSR.carry||{})if(d>=T)for(const[k,a]of AUSR.carry[d])src[k]=(src[k]||0)+a;for(const x of AUSR.pot||[])src[x[0]]=(src[x[0]]||0)+x[1];
+ const Q=Object.entries(src).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]),mx=Q.length?Q[0][1]:1,tag=d=>d===T?"Heute":`${wd(d)} ${dm(d)}`,
+  row=([d,a])=>`<button data-pday="${d}"><span>${tag(d)}</span><u><i style="width:${Math.max(4,a/mx*100)}%"></i></u><b>${n0(a)}</b></button>`,wait=(AUSR.pot||[]).reduce((a,x)=>a+x[1],0),
+  bis=(AUSR.pot||[]).map(x=>x[2]).filter(Boolean).sort()[0];
+ el.classList.add("on");el.innerHTML=`<div class="top"><button class="ib" data-close="1" aria-label="Schließen">${ic("x")}</button><h1>Offener Ausgleich</h1><span style="min-width:42px"></span></div><main>
+ <div class="card potc"><span class="potn" style="margin-top:0"><b>${n0(P.sum)}</b> kcal</span><p>So viel hast du mehr gegessen als geplant. Die App zieht es in kleinen Teilen von deinem Tagesziel ab${P.last?`, zurzeit bis zum ${dm(P.last)}`:"."}</p></div>
+ ${near.length?`<div class="card potl2"><h2>Nächste Tage</h2>${near.slice(0,7).map(d=>`<button data-pday="${d}"><span>${tag(d)}</span><em>Ziel ${n0(info(d).t.kcal)}</em><b>− ${n0(sh[d])}</b></button>`).join("")}</div>`:""}
+ ${Q.length?`<div class="card potl2 src"><h2>Daher kommt es</h2>${Q.slice(0,5).map(row).join("")}${Q.length>5?`<details class="more"><summary>${Q.length-5} weitere Tage${ic("chev")}</summary>${Q.slice(5).map(row).join("")}</details>`:""}</div>`:""}
+ <div class="card kfaq"><h2>Schneller loswerden</h2><p>Bleibst du unter deinem gesenkten Ziel, zählt das extra: bis zu ${EK.AUS.SAVE} kcal am Tag.</p>${wait>=50?`<p>${n0(wait)} kcal haben noch keinen festen Tag.${bis?` Sie rücken nach, sobald Platz ist, und verfallen ab dem ${dm(bis)}`:""}</p>`:""}</div>
+ <button class="btn w" data-pcal="1">Im Kalender ansehen</button></main>`}
 function vKal(){
  const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,nd=new Date(y,m,0).getDate(),T=TODAY(),sk=streaks();
  let cells=["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="h">${x}</div>`).join("")+Array(off).fill('<button class="x" tabindex="-1"></button>').join("");
@@ -1902,7 +1921,12 @@ function vKal(){
  <div class="cal">${cells}</div>${ausLeft(T)}
  <div class="leg"><span><i style="background:var(--g)"></i>Ziel ±10 % (${cnt.g})</span>${cnt.n?`<span><i style="background:color-mix(in srgb,var(--g) 55%,#000)"></i>normales Ziel, Ausgleich nicht ganz (${cnt.n})</span>`:""}<span><i style="background:var(--y)"></i>±20 % (${cnt.y})</span><span><i style="background:var(--r)"></i>deutlich daneben (${cnt.r})</span><span><i style="background:var(--acc-bg)"></i>heute/geplant</span><span><i class="lu"></i>zu wenig eingetragen${cnt.u?` (${cnt.u})`:""}</span><span><i style="background:var(--grid)"></i>nicht erfasst</span></div></div>
  ${erfCard()}
- <p class="foot">Farbe = Kalorienziel des Tages erreicht? Grün bei höchstens 10 % Abweichung, orange bis 20 %, rot bei mehr – egal ob zu viel oder zu wenig gegessen. Die kleine Zahl sind die gegessenen kcal. Tag antippen öffnet das Tagebuch – auch die nächsten 31 Tage, zum Vorausplanen.<br>↺ = Ausgleich: Liegst du an einem Tag drüber, verteilt die App den Überschuss automatisch auf die nächsten Tage (Lauf- und Gym-Tage tragen mehr, höchstens 20 % des Ziels bzw. 250 kcal pro Tag) und senkt dort dein Ziel. Hältst du diese Ziele, wird der Tag grün ↺. Schaffst du an einem Ausgleichstag nur dein normales Ziel, wird er dunkelgrün: kein Ausrutscher, der nicht geschaffte Teil rutscht nach hinten. Sind die nächsten 31 Tage schon voll (zusammen höchstens ca. 7.700 kcal Ausgleich), verfällt der Rest und der Tag bleibt rot. Liegst du an einem Ausgleichstag unter deinem gesenkten Ziel, sinkt der noch offene Ausgleich der Folgetage um diese Einsparung (bis 350 kcal pro Tag; dort darfst du mehr essen); was darüber hinausgeht, ist Bonus und wird nicht übertragen. Mehrere Cheat Days hintereinander zählen als Block – verteilt wird erst danach (Pizza-Symbol = als Cheat Day markiert). Ausschalten: Profil → „Überschuss ausgleichen“ oder am jeweiligen Tag.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p>`}
+ <details class="card kfaq"><summary>So funktionieren Farben und Ausgleich${ic("chev")}</summary>
+ <h3>Farben</h3><p>Grün: höchstens 10 % neben dem Kalorienziel. Orange: bis 20 %. Rot: mehr, egal ob zu viel oder zu wenig. Die kleine Zahl sind die gegessenen kcal.</p>
+ <h3>Ausgleich ↺</h3><p>Isst du mehr als geplant, senkt die App dafür dein Ziel an den nächsten Tagen um höchstens 20 % und nie mehr als ${EK.AUS.CAP} kcal. Hältst du das ein, wird der Tag grün.</p><p>Schaffst du nur dein normales Ziel, wird er dunkelgrün, und der Rest rutscht nach hinten. Isst du noch weniger, sinkt der offene Ausgleich zusätzlich um bis zu ${EK.AUS.SAVE} kcal am Tag.</p>
+ <h3>Topf</h3><p>Verplant werden immer die nächsten ${EK.AUS.MAXDAYS} Tage. Was nicht hineinpasst, wartet im Topf und rückt später nach. Nach ${EK.AUS.POT} Tagen verfällt es.</p>
+ <h3>Cheat Days</h3><p>Mehrere hintereinander zählen zusammen, verteilt wird erst danach. Das Pizza-Symbol zeigt geplante Cheat Days.</p>
+ <h3>Bedienung</h3><p>Tag antippen öffnet das Tagebuch, auch für die nächsten 31 Tage. Den Ausgleich schaltest du im Profil unter „Überschuss ausgleichen“ aus.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p></details>`}
 
 /* ===== Verlauf ===== */
 function vVerlauf(){
@@ -2753,7 +2777,7 @@ function sheetGhost(sh){if(!sh.classList.contains("on")||sh.classList.contains("
  try{const g=sh.cloneNode(true);g.removeAttribute("id");g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));g.className="sheet on ghost";g.style.cssText="";g.setAttribute("aria-hidden","true");
   document.body.appendChild(g);g.scrollTop=sh.scrollTop;
   queueMicrotask(()=>{if(sh.classList.contains("on"))g.remove()});setTimeout(()=>g.remove(),320)}catch(e){}}
-function closeSheet(){sheetGhost($("sheet"));stopScan();DISL=false;const bk=BASKET;const sh=$("sheet");sh.classList.remove("on","quiet","backin","dragg","snapb");sh.style.transform="";sh.innerHTML="";A=null;W=null;DSH=null;
+function closeSheet(){sheetGhost($("sheet"));stopScan();DISL=false;const bk=BASKET;const sh=$("sheet");sh.classList.remove("on","quiet","backin","dragg","snapb");sh.style.transform=sh.style.animation="";sh.innerHTML="";A=null;W=null;DSH=null;
  /* kam das Fenster aus einer geöffneten Mahlzeit (Eintragen, Ändern), dorthin zurück (ohne erneutes Einblenden) */
  if(MRET&&view==="tag"){sh.classList.add("quiet");setTimeout(()=>{if(MRET&&!sh.classList.contains("on"))renderMeal();else if(!sh.classList.contains("on"))sh.classList.remove("quiet")},0)}else MRET=null;
  if(bk)basketDone()}
@@ -2853,13 +2877,13 @@ const sgMove=ev=>{if(!SG)return;if(ev.touches.length>1){sgEnd(false);return}
   {const a=document.activeElement;if(SG.k==="sheet"&&a&&a.id==="q"&&ver)a.blur()}
   if(SG.lock==="no"){SG=null;return}
   SG.x=t.clientX;SG.y=t.clientY;SG.dx=SG.dy=0;
-  if(SG.k==="sheet"){SW=null;$("sheet").classList.remove("snapb","backin");$("sheet").classList.add("dragg");if(SG.lock==="x"&&!SG.dirty)nvUnder()}
+  if(SG.k==="sheet"){SW=null;$("sheet").classList.remove("snapb","backin");$("sheet").classList.add("dragg");if(!SG.dirty)nvUnder(SG.lock==="y")}
   else if(SG.k==="vb")vpStart();
   else{if(SG.k==="edge"){SD=null;PT=null;openDrawer()}$("drawer").classList.add("dragg")}}
  if(!SG.lock)return;if(SG.k==="vb"){if(VP)vpPos(Math.max(0,dx));return}if(SG.k!=="edge"&&ev.cancelable)ev.preventDefault();
  if(SG.k==="sheet"){const sh=$("sheet"),f=SG.dirty?.12:1;
   sh.style.transform=SG.lock==="x"?`translateX(${Math.max(0,dx)*f}px)`:`translateY(${Math.max(0,dy)*f}px)`;const w=innerWidth;
-  if(SG.lock==="x")nvMove(Math.min(1,Math.max(0,dx)*f/w));if(!NV.un)shbTo(1-Math.min(1,SG.lock==="x"?Math.max(0,dx)*f/w:Math.max(0,dy)*f/innerHeight))}
+  nvMove(Math.min(1,SG.lock==="x"?Math.max(0,dx)*f/w:Math.max(0,dy)*f/innerHeight));if(!NV.un)shbTo(1-Math.min(1,SG.lock==="x"?Math.max(0,dx)*f/w:Math.max(0,dy)*f/innerHeight))}
  else{const dr=$("drawer"),w=dr.offsetWidth;dr.style.transform=`translateX(${SG.k==="edge"?Math.min(0,-w+Math.max(0,dx)*1.2):Math.min(0,dx)}px)`;
   $("scrim").style.opacity=String(Math.max(0,Math.min(1,SG.k==="edge"?dx*1.2/w:1+dx/w)))}};
 /* nur Fenster und Seitenmenü dürfen das Rollen anhalten, die Seite selbst rollt ohne Umweg über das Skript */
@@ -2868,10 +2892,13 @@ function sgEnd(done){const g=SG;SG=null;if(!g||!g.lock)return;if(g.k==="vb")retu
  if(g.k==="sheet"){const sh=$("sheet"),x=g.lock==="x",go=done&&!g.dirty&&(x?(g.dx>SGX||(fast&&g.dx>16)):(g.dy>SGY||(fast&&g.dy>16)));
   sh.classList.remove("dragg");sh.classList.add("snapb");
   if(!go){sh.style.transform="";shbTo(null);nvMove(0,220);nvDrop(240);setTimeout(()=>sh.classList.remove("snapb"),240);if(done&&g.dirty&&(x?g.dx>SGX:g.dy>SGY))toast("Erst speichern oder mit ✕ verwerfen");return}
-  sh.style.transform=x?"translateX(100%)":"translateY(100%)";const un=!!NV.un;if(un){nvMove(1,220);NV.swiped=true}else shbTo(0);
+  sh.style.transform=x?"translateX(100%)":"translateY(100%)";const un=!!NV.un;if(un)nvMove(1,220);else shbTo(0);/* der Finger war schon die Animation */NV.swiped=un||!x;
   setTimeout(()=>{sh.classList.remove("snapb");sh.classList.add("quiet");sh.style.transform="";const b=sheetBack(sh);if(b)b.click();else closeSheet();shbTo(null);nvDrop(60);
    /* Zurück innerhalb des Fensters (z. B. Menge → Suche): neuen Inhalt kurz von links einblenden */
-   setTimeout(()=>{if(sh.classList.contains("on")&&un)sh.classList.remove("quiet");else if(sh.classList.contains("on")){sh.classList.add("backin");setTimeout(()=>sh.classList.remove("backin","quiet"),220)}else sh.classList.remove("quiet")},20)},220);return}
+   setTimeout(()=>{/* ohne „quiet“ liefe die Einblendung (28 px von unten) noch einmal los – das war ein Teil des Sprungs */
+    if(sh.classList.contains("on"))sh.style.animation="none";
+    if(sh.classList.contains("on")&&un)sh.classList.remove("quiet");else if(sh.classList.contains("on")&&!x){sh.classList.remove("quiet");sh.animate([{opacity:0},{opacity:1}],180)}
+    else if(sh.classList.contains("on")){sh.style.animation="";sh.classList.add("backin");setTimeout(()=>{sh.style.animation="none";sh.classList.remove("backin","quiet")},220)}else sh.classList.remove("quiet")},20)},220);return}
  const dr=$("drawer"),w=dr.offsetWidth;dr.classList.remove("dragg");dr.style.transform="";$("scrim").style.opacity="";
  if(g.k==="edge"){if(!(done&&(g.dx*1.2>w*.4||(fast&&g.dx>16))))closeDrawer()}
  else if(done&&(g.dx<-w*.3||(fast&&g.dx<-16)))closeDrawer()}
@@ -2938,6 +2965,9 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-gym]")){const[d,k]=x.dataset.gym.split("|");const v=!gymDone(d).has(k);gwHaken(d,k,v);change(P_GYM,{t:"gym",d,k,v})}
  else if(x=b("[data-day]")){const v=+x.dataset.day;shiftDay(v===0?null:v)}
  else if(x=b("[data-open]")){cur=x.dataset.open;go("tag")}
+ else if(b("[data-pot]"))openPot();
+ else if(x=b("[data-pday]")){closeSheet();cur=x.dataset.pday;go("tag")}
+ else if(b("[data-pcal]")){closeSheet();calM=TODAY().slice(0,7);go("kal")}
  else if(x=b("[data-cal]")){calM=x.dataset.cal;render()}
  else if(x=b("[data-range]")){range=+x.dataset.range;render()}
  else if(x=b("[data-lmtab]")){lmTab=x.dataset.lmtab;render()}
@@ -2996,7 +3026,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(x=b("[data-rn]")){R.portions=Math.max(1,Math.min(14,R.portions+(+x.dataset.rn)));renderRecipe()}
  else if(x=b("[data-rmeal]")){R.meal=x.dataset.rmeal;renderRecipe()}
  else if(b("[data-rsave]"))saveRecipe();
- else if(x=b("[data-back]")){stopScan();if(x.dataset.back==="close")closeSheet();else sheetAdd()}
+ else if(x=b("[data-back]")){stopScan();if(x.dataset.back==="close")closeSheet();else if(x.dataset.back==="erf")openErf();else sheetAdd()}
  else if(x=b("[data-again]"))logAgain(AGAIN[+x.dataset.again],x);
  else if(b("[data-rmore]")){S.rmore=true;results()}
  else if(b("[data-bmore]")){S.bmore=true;results()}
@@ -3100,7 +3130,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="2617208";
+const APPV="043f0f1";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

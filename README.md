@@ -108,6 +108,9 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Fenster:** Abdunkelung ist eine eigene Fläche (`#shb`), untere Knöpfe (`.mgo`) stehen als `sticky` direkt im Fenster hinter `main`, nie `fixed`. `--kb` = Tastaturhöhe.
 - **Offener Ausgleich (`potCard`):** ersetzt den Balken „Hinter dem Plan“. „Eingeplant“ = heute und die nächsten 31 Tage, „im Topf“ = alles danach.
 - **„Wie gestern“** steht nur noch im Fenster „Hinzufügen“.
+- **Runterziehen im Fenster:** Gibt es eine vorherige Seite, liegt ihr Standbild (`nvUnder(true)`, Abdunkelung `#nvd`) schon darunter. Danach darf keine zweite Animation laufen, darum `style.animation="none"` bis `closeSheet()`.
+- **`erfolge.js`:** Meilensteine mit fünf Stufen je Thema (`ERF`), Fenster `openErf()`/`openErf1()`. Bestzeiten rechnet `bestOf()` aus dem vollen Garmin-Bestand (`C.store.best`), weil die App selbst nur 60 Tage behält.
+- **`openPot()`:** Fenster hinter „Offener Ausgleich“ (nächste Tage, Herkunft). Ohne Topf ist die Karte klein, ohne Ausgleich nur eine Zeile.
 
 ## Stand 23.12.2026: Training
 - **`training.js`** sortiert die langen Texte aus Plan und Anpassungen: Nur echte Übungen sind abhakbar, Zusammengehöriges (Klimmzüge + Negative, Rumpf, Superset) ist ein Eintrag, Hinweise stehen aufklappbar an der Übung oder unter „Hinweise“. Gestrichenes wird nie zur Aufgabe. Test: `node tools/training_test.js`.
