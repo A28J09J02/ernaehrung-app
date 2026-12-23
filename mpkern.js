@@ -73,7 +73,7 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
  const W=Object.entries(days).filter(([,v])=>v&&v.weight>0).map(([d,v])=>({d,v:v.weight}));
  const wAt=d=>{const v=W.filter(x=>Math.abs(di(x.d)-di(d))<=7).map(x=>x.v);if(v.length)return avg(v);const n=near(W,d,30);return n?n.v:null};
  const wNow=(()=>{const v=W.filter(x=>x.d<=today&&x.d>add(today,-7)).map(x=>x.v);return v.length?avg(v):(near(W,today,30)||{}).v||null})();
- const wF=d=>{const r=wAt(d);return wNow&&r?1+clamp(.75*(wNow/r-1),-.08,.08):1};
+ const wF=(d,w=wNow)=>{const r=wAt(d);return w&&r?1+clamp(.75*(w/r-1),-.08,.08):1};
  /* VO2max laut Uhr (aus Läufen, sonst Tageswerte) */
  const V2=[...runs.filter(a=>a.vo2>0).map(a=>({d:a.date,v:a.vo2})),...Object.entries(days).filter(([,x])=>x&&x.vo2max>0).map(([d,x])=>({d,v:x.vo2max}))].sort((a,b)=>a.d<b.d?-1:1);
  const v2Now=(()=>{const L=V2.filter(x=>x.d<=today&&x.d>add(today,-45));return L.length?L[L.length-1]:null})();
@@ -99,9 +99,14 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
   /* Aufbau-Grenze (23.12.2026): Der Peak muss vom heutigen Stand aus erreichbar sein – je Aufbauwoche höchstens +2,5 km beim langen Lauf
      und +3 km im Wochenumfang, jede 4. Woche ist Entlastung. Sonst steigt die Prognose, nur weil der Plan gekürzt wurde. */
   const bw=Math.max(0,(di(taper||add(race,-14))-di(today))/7*.75);
-  const sc=qv=>{const L=Math.min(pl.L*Math.min(1,.4+.6*qv),ld.L+BAU_L*bw*qv),V=Math.min(pl.V*qv,ld.V+BAU_V*bw*qv),e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=x.t*Math.pow(M/x.d,e)*wF(x.date);if(!b||t<b.t)b={t,e:x}});
+  const sc=(qv,w=wNow)=>{const L=Math.min(pl.L*Math.min(1,.4+.6*qv),ld.L+BAU_L*bw*qv),V=Math.min(pl.V*qv,ld.V+BAU_V*bw*qv),e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=x.t*Math.pow(M/x.d,e)*wF(x.date,w);if(!b||t<b.t)b={t,e:x}});
    const pr=s=>Phi(Math.log(s/b.t)/sd);return{q:qv,L,V,e,t:b.t,ref:b.e,p4:goal?pr(goal):null,p415:pr(4.25*3600),p430:pr(4.5*3600)}};
   day={race,weeks,sd,goal,pl,full:sc(1),half:sc(.5),cur:q!=null?sc(Math.max(q,.05)):null};
+  /* Was einfließt (23.12.2026): Renntag-Zeit in Schritte zerlegt; die Summe ergibt genau die Prognose */
+  { const S=day.cur||day.full,x=S.ref,p=ex=>x.t*Math.pow(M/x.d,ex),a=p(1.06),b=p(expo(S.L,1e3)),c=p(expo(S.L,S.V)),d=p(S.e);
+   day.teile={tempo:a,lang:b-a,umfang:c-b,eigen:d-c,gewicht:S.t-d,wRef:wAt(x.date)};
+   /* Hebel: je eine Sache ändern, Rest bleibt; Minuten gegenüber der jetzigen Prognose */
+   const q2=Math.min(1,S.q+.25),kg=wNow?3:0;day.hebel={q:S.q,q2,mehr:S.t-sc(q2).t,kg,leichter:kg?S.t-sc(S.q,wNow-kg).t:0,beides:kg?S.t-sc(q2,wNow-kg).t:0}}
   day.need10=goal?goal/Math.pow(M/10,day.full.e):null;
   day.finish=weeks>=12?(ld.L>=10||q>=.3?"realistisch":"machbar mit Aufbau"):weeks>=6?(ld.L>=18?"realistisch":"knapp – langer Lauf fehlt"):(ld.L>=25?"realistisch":"gefährdet")}
  /* Laufökonomie: draußen jetzt gegen vor der letzten Pause ≥ 14 Tage; Laufband nur mit sich selbst verglichen */

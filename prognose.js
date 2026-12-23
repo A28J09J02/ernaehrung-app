@@ -21,8 +21,20 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
   /* nächster Schritt: der erste geplante Lauf der nächsten 14 Tage, der länger ist als zuletzt, mit Anpassungen */
   let nl=null;for(let k=0;k<=14;k++){const d=EK.add(TODAY(),k),p=planDay(d);if(p&&p.type!=="rest"&&+p.km>0&&planArt(p)!=="gym"&&+p.km>R.ld.L){nl={d,km:+p.km};break}}
   if(R.ld.L<28)o+=`<p class="s" style="margin:12px 0"><b>Was am meisten bringt: länger laufen.</b> Dein längster Lauf der letzten 6 Wochen war ${km(R.ld.L)}, im Schnitt waren es ${km(R.ld.V)} pro Woche.${nl?` Nächster Schritt: ${tdLong(nl.d)}, ${km(nl.km)}.`:""}</p>`}
- /* alles Weitere eingeklappt */
- o+=`<details class="more"><summary>Details${ic("chev")}</summary>`;
+ /* alles Weitere eingeklappt: was einfließt, Hebel, Verlauf, alle Werte */
+ const mi=x=>{const m=Math.round(x/60);return m===0?"0 Min":(m<0?"−":"+")+Math.abs(m)+" Min"},klapp=(t,inner,k="")=>`<details class="more"${k}><summary>${t}${ic("chev")}</summary>${inner}</details>`;
+ if(D){const Z=D.teile,H=D.hebel,z=(l,sub,v)=>`<div class="cmp"><span>${l}<small class="mute" style="display:block">${sub}</small></span><b style="white-space:nowrap">${v}</b></div>`;
+  o+=klapp("Was alles einfließt",`<p class="s mute" style="margin:0 0 4px">So entsteht die ${hm(S.t)} für den Renntag:</p>`
+   +z("Dein Tempo",`${km(S.ref.d)} in ${T(S.ref.t)} am ${dd(S.ref.date)}, mit perfekter Ausdauer`,hm(Z.tempo))
+   +z("Lange Läufe",`bis April erreichbar: ${km(S.L)}, ideal sind 32 km`,mi(Z.lang))
+   +z("Wochenumfang",`bis April erreichbar: ${km(S.V)}, ideal sind 55 km`,mi(Z.umfang))
+   +(R.P.off?z("Dein letzter Marathon",`${T(R.P.m.min*60)} am ${dd(R.P.m.date)}, ${R.P.off>0?"langsamer":"schneller"} als dein Tempo erwarten ließ`,mi(Z.eigen)):"")
+   +(R.wNow?z("Gewicht",`${kg(R.wNow)} jetzt${Z.wRef?`, ${kg(Z.wRef)} am ${dd(S.ref.date)}`:""}`,mi(Z.gewicht)):"")
+   +`<p class="s mute" style="margin:10px 0">Für „heute“ kommen Trainingspausen, VO₂max der Uhr, Schlaf, HRV, Ruhepuls und der Pulsanstieg im langen Lauf dazu. Regelmäßigkeit und zu schnelle Steigerung ändern nur die Chancen, nicht die Zeit. Das Wetter in Hamburg ist Ende April meist kühl (um 9 °C) und passt gut zum Laufen. Ein heißer Tag würde Zeit kosten.</p>`);
+  const heb=[[H.q2>H.q+.01?`Mehr vom Plan laufen`:"",`${pr(H.q2)} statt ${pr(H.q)} der geplanten km`,H.mehr],[H.kg?`${H.kg} kg leichter`:"",R.wNow?`${n1(R.wNow-H.kg)} statt ${n1(R.wNow)} kg, langsam und ohne Einbußen im Training`:"",H.leichter],[H.q2>H.q+.01&&H.kg?"Beides zusammen":"","",H.beides]].filter(x=>x[0]&&x[2]>=30);
+  if(heb.length)o+=klapp("Was dich schneller macht",heb.map(x=>z(x[0],x[1],mi(-x[2]))).join("")+`<p class="s mute" style="margin:10px 0">Gerechnet gegen die ${hm(S.t)}, jeweils bis zum Renntag durchgehalten.</p>`);
+  o+=klapp("Verlauf",`<div class="mpv">${mpCard.v&&mpCard.vk===key?mpCard.v:""}</div>`,` data-mpv="1"`)}
+ o+=`<details class="more"><summary>Alle Werte und Rechenweg${ic("chev")}</summary>`;
  if(D){o+=row("Bei halbem Plan",hm(D.half.t));o+=row("Ankommen",D.finish);
   if(D.need10)o+=row("Sub-4 braucht im Februar-Test",`10 km in ${T(D.need10)}`)}
  /* was gerade reinspielt */
@@ -59,4 +71,13 @@ function mpCard(){const st=GZ.full||C.store,plan=GZ.plan||C.plan;if(!st||!st.act
   `Nicht drin: Wetter, Strecke, Verpflegung, Krankheit. Eine Schätzung, keine Garantie – der 10-km-Test im Februar macht sie deutlich genauer.`);
  o+=`<details class="more"><summary>Wie wird das berechnet?${ic("chev")}</summary><ul class="s" style="margin:6px 0 0;padding-left:18px">${pts.map(x=>`<li style="margin:4px 0">${x}</li>`).join("")}</ul></details></details></div>`;
  return o}
+/* Verlauf: dieselbe Rechnung für die letzten 9 Wochen, erst beim Aufklappen (jede Rechnung kostet Zeit) */
+function mpVerlauf(){const st=GZ.full||C.store,plan=GZ.plan||C.plan,L=[],hm=s=>{const m=Math.round(s/60);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+ for(let k=8;k>=0;k--){const d=EK.add(TODAY(),-7*k);let t=null;try{const R=MP.calc({acts:st.acts,days:st.days||{},plan,anp:C.anp,today:d});if(R&&R.day&&R.day.cur)t=R.day.cur.t}catch(e){}L.push({d,t})}
+ const V=L.filter(x=>x.t);if(V.length<3)return`<p class="s mute">Noch zu wenige Wochen für einen Verlauf.</p>`;
+ const N=V[V.length-1],W=V.reduce((a,x)=>x.t>a.t?x:a),B=V.reduce((a,x)=>x.t<a.t?x:a),df=Math.round(W.t/60)-Math.round(N.t/60);
+ return`${df>=3?`<p class="s" style="margin:0 0 8px"><b>${df} Minuten besser</b> als am ${dm(W.d)}</p>`:""}${gzLine(L.map(x=>x.t?x.t/60:null),{h:90})}${gzAxis(L.map(x=>x.d))}
+ <div class="cmp"><span>Langsamste Prognose</span><b>${hm(W.t)} <small class="mute">${dm(W.d)}</small></b></div><div class="cmp"><span>Schnellste Prognose</span><b>${hm(B.t)} <small class="mute">${dm(B.d)}</small></b></div><div class="cmp"><span>Heute</span><b>${hm(N.t)}</b></div>
+ <p class="s mute" style="margin:10px 0">Renntag-Zeit, wenn du so weitermachst. Tiefer ist schneller. Alle Wochen sind mit der heutigen Rechnung nachgerechnet.</p>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("[data-mpv]")||!d.open)return;const b=d.querySelector(".mpv");if(b&&!b.innerHTML)b.innerHTML=mpCard.v=mpVerlauf(),mpCard.vk=mpCard.k},true);
 (()=>{const s=document.createElement("style");s.textContent=`.mpt{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px;font-variant-numeric:tabular-nums}.mpt th{text-align:left;font-weight:500;padding:9px 0}.mpt th small{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}.mpt td{text-align:right;padding:9px 0 9px 8px}.mpt thead td,.mpt thead th{font-size:12.5px;color:var(--mute);padding:0 0 4px 8px}.mpt tbody tr{border-top:1px solid var(--line)}.mpt td b{font-size:16px}`;document.head.appendChild(s)})();

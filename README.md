@@ -112,3 +112,4 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **`training.js`** sortiert die langen Texte aus Plan und Anpassungen: Nur echte Übungen sind abhakbar, Zusammengehöriges (Klimmzüge + Negative, Rumpf, Superset) ist ein Eintrag, Hinweise stehen aufklappbar an der Übung oder unter „Hinweise“. Gestrichenes wird nie zur Aufgabe. Test: `node tools/training_test.js`.
 - **Anpassungen**: Kasten mit Ampel, vorher geplanter Einheit und Nachtwerten gegen den eigenen 28-Tage-Schnitt; Gründe unter „Warum?“.
 - **Prognose**: Läufe an flexiblen Tagen zählen in die Trainingsquote; der Renntag rechnet höchstens mit dem Umfang, der sich vom heutigen Stand aufbauen lässt.
+- **Prognose, Aufklapper**: „Was alles einfließt“ zerlegt die Renntag-Zeit in Schritte (`day.teile`, Summe = Prognose), „Was dich schneller macht“ ändert je eine Größe (`day.hebel`), „Verlauf“ rechnet 9 Wochen erst beim Aufklappen nach (`mpVerlauf`).
