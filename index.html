@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=9ce97db"></script>
+<script src="design.js?v=9b6eeb3"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1274,18 +1274,19 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=9ce97db"></script>
-<script src="todos.js?v=9ce97db"></script>
-<script src="gesund.js?v=9ce97db"></script>
-<script src="training.js?v=9ce97db"></script>
-<script src="lauf.js?v=9ce97db"></script>
-<script src="mpkern.js?v=9ce97db"></script>
-<script src="prognose.js?v=9ce97db"></script>
-<script src="mitteilungen.js?v=9ce97db"></script>
-<script src="suche.js?v=9ce97db"></script>
-<script src="gefuehl.js?v=9ce97db"></script>
-<script src="plus.js?v=9ce97db"></script>
-<script src="nav.js?v=9ce97db"></script>
+<script src="kern.js?v=9b6eeb3"></script>
+<script src="todos.js?v=9b6eeb3"></script>
+<script src="gesund.js?v=9b6eeb3"></script>
+<script src="training.js?v=9b6eeb3"></script>
+<script src="gewichte.js?v=9b6eeb3"></script>
+<script src="lauf.js?v=9b6eeb3"></script>
+<script src="mpkern.js?v=9b6eeb3"></script>
+<script src="prognose.js?v=9b6eeb3"></script>
+<script src="mitteilungen.js?v=9b6eeb3"></script>
+<script src="suche.js?v=9b6eeb3"></script>
+<script src="gefuehl.js?v=9b6eeb3"></script>
+<script src="plus.js?v=9b6eeb3"></script>
+<script src="nav.js?v=9b6eeb3"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1388,6 +1389,7 @@ function apply(obj,op){
  if(op.t==="zus"){const o={...(obj||{})},tg={...(o.tage||{})},rad=Math.max(0,Math.round(+op.rad||0)),kcal=Math.max(0,Math.round(+op.kcal||0));
   if(rad||kcal)tg[op.d]={rad,kcal};else delete tg[op.d];o.tage=tg;if(!o.info)o.info="Zusatz-Verbrauch je Tag (KingStats): rad = Fahrten „Rad zur Arbeit“, kcal = von Hand";return o}
  if(op.t==="wasser"){const o={...(obj||{})},n=Math.max(0,Math.min(40,Math.round(+op.n||0)));if(n)o[op.d]=n;else delete o[op.d];return o}
+ if(op.t==="kg")return gwApply(obj,op);
  if(op.t==="gym"){const o={...(obj||{})},L=new Set(o[op.d]||[]);op.v?L.add(op.k):L.delete(op.k);if(L.size)o[op.d]=[...L];else delete o[op.d];return o}
  if(op.t==="food"||op.t==="fooddel"){const o=obj||{items:[]},it=(o.items||[]).filter(x=>x.id!==(op.t==="food"?op.item.id:op.id));
   if(op.t==="food")it.push(op.item);return{...o,items:it}}
@@ -1403,8 +1405,9 @@ function local(path,op){REV++;
  else if(path===P_GYM)C.gym=apply(C.gym,op);
  else if(path===P_ZUS)C.zus=apply(C.zus,op);
  else if(path===P_WAS)C.wasser=apply(C.wasser,op);
+ else if(path===P_GEW)C.gewichte=apply(C.gewichte,op);
  else{const m=path.slice(-12,-5);C.months[m]=apply(C.months[m]||{},op)}}
-function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else C.months[path.slice(-12,-5)]=v||{};
+function setFile(path,v){REV++;if(path===P_PROF)C.profil=v;else if(path===P_LM)C.lm=v||{items:[]};else if(path===TD_P)C.todos=v||{items:[],done:{},fertig:{}};else if(path===TD_W)C.waage=v||{tage:{}};else if(path===P_ZIEL)C.ziele=v||{tage:{}};else if(path===P_GYM)C.gym=v||{};else if(path===P_ZUS)C.zus=v||{tage:{}};else if(path===P_WAS)C.wasser=v||{};else if(path===P_GEW)C.gewichte=v||{};else C.months[path.slice(-12,-5)]=v||{};
  for(const x of Q)if(x.path===path)local(path,x.op)}
 function change(path,op,noRender){
  /* Schutz: nie unter ungültigem Datum speichern (sonst landet der Eintrag in data/ernaehrung/.json und ist unsichtbar) */
@@ -1420,7 +1423,7 @@ async function flush(){
  let bad=null;const tried=new Set(Q.map(x=>x.path));
  try{for(const path of tried)try{const ops=Q.filter(x=>x.path===path);let ok=false;
    for(let i=0;i<4&&!ok;i++){const{data,sha}=await getJson(path);let v=data;for(const x of ops)v=apply(v,x.op);
-    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
+    const n=ops.length,msg=path===P_PROF?"Ernährung: Profil (iPhone)":path===P_LM?"Ernährung: Lebensmittel (iPhone)":path===TD_P?"Todos (iPhone)":path===TD_W?"Gewicht (iPhone)":path===P_ZIEL?"Ernährung: Tagesziele (iPhone)":path===P_GYM?"Training: Gym-Checkliste (iPhone)":path===P_ZUS?"Ernährung: Zusatz-Verbrauch (iPhone)":path===P_WAS?"Wasser (iPhone)":path===P_GEW?"Training: Gym-Gewichte (iPhone)":`Ernährung: ${n} Änderung${n>1?"en":""} (iPhone)`;
     ok=await put(path,v,sha,msg);if(ok){Q=Q.filter(x=>!ops.includes(x));saveQ();setFile(path,v)}}
    if(!ok)throw new Error("Konflikt beim Speichern")}catch(e){if(e.auth||e.net)throw e;bad=e;errLog("Hochladen "+path+": "+e.message)}
   saveC();if(bad)throw bad;if(status==="offline")status=""}
@@ -1460,10 +1463,10 @@ async function loadAll(){
    /* geänderte Dateien roh holen (16.12.2026): die Prüfsumme steht schon in der Ordnerliste – spart die Base64-Verpackung (≈ halbe Datenmenge) */
    J=(f,have)=>keep(f,have)?Promise.resolve({data:have,sha:sha[f],kept:1}):miss(f)?Promise.resolve({data:null,sha:null}):sha[f]?getRaw(f).then(v=>({data:v,sha:v==null?null:sha[f]})):getJson(f),
    R=(f,have)=>keep(f,have)?Promise.resolve(have):miss(f)?Promise.resolve(null):getRaw(f).then(v=>({v}));
-  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),
+  const[pr,lm,st,pl,an,zi,gy,td,wg,zu,wa,gk,...mm]=await Promise.all([J(P_PROF,C.profil),J(P_LM,C.lm),R("data/store.json",C.store),R("data/plan.json",C.planT===TODAY()?C.plan:null),R("data/anpassungen.json",C.anp),J(P_ZIEL,C.ziele),J(P_GYM,C.gym),J(TD_P,C.todos),J(TD_W,C.waage),J(P_ZUS,C.zus),J(P_WAS,C.wasser),J(P_GEW,C.gewichte),
    ...ms.map(m=>J(`data/ernaehrung/${m}.json`,C.months[m]))]);
   const nm={};ms.forEach((m,i)=>nm[m]=mm[i].data||{});
-  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.months=nm;
+  C.profil=pr.data;C.lm=lm.data||{items:[]};C.ziele=zi.data||{tage:{}};C.gym=gy.data||{};C.zus=zu.data||{tage:{}};C.wasser=wa.data||{};C.gewichte=gk.data||{};C.months=nm;
   C.todos=td.data||{items:[],done:{},fertig:{}};C.waage=wg.data||{tage:{}};delete C.shop;
   /* erste Todos anlegen (nur wenn es noch gar keine Datei gibt) */
   const seed=!td.data&&!td.sha&&!td.kept;
@@ -2931,7 +2934,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if((x=b(".tabs [data-go]"))&&x.dataset.go===view&&!$("sheet").classList.contains("on")){scrollTo({top:0,behavior:"smooth"})}
  else if(x=b("[data-go]")){if(x.dataset.go==="ideen"&&view!=="ideen"){IMEAL=cur===TODAY()?mealNow():null;IMORE=false}go(x.dataset.go)}
  else if(x=b("[data-zrad]")){const z=zusDay(cur),r=Math.max(0,z.rad+(+x.dataset.zrad));zusSet(cur,r,z.kcal);toast(r?`${r}× Rad zur Arbeit · +${n0(r*RADK)} kcal`:"Radfahrten entfernt")}
- else if(x=b("[data-gym]")){const[d,k]=x.dataset.gym.split("|");const v=!gymDone(d).has(k);change(P_GYM,{t:"gym",d,k,v})}
+ else if(x=b("[data-gym]")){const[d,k]=x.dataset.gym.split("|");const v=!gymDone(d).has(k);gwHaken(d,k,v);change(P_GYM,{t:"gym",d,k,v})}
  else if(x=b("[data-day]")){const v=+x.dataset.day;shiftDay(v===0?null:v)}
  else if(x=b("[data-open]")){cur=x.dataset.open;go("tag")}
  else if(x=b("[data-cal]")){calM=x.dataset.cal;render()}
@@ -3096,7 +3099,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="9ce97db";
+const APPV="9b6eeb3";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
