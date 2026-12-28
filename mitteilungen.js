@@ -13,7 +13,7 @@ const PN_KINDS=[["todos",["todo","Offene Todos"],"Mo–Fr um 20:00, Sa/So um 21:
  ["aktivitaet",["check","Training erkannt"],"Nach dem Sync mit Soll/Ist zum Plan"],["rekorde",["trophy","Rekorde"],"Längster Lauf, schnellste 5/10 km, Wochen-km"],
  ["plan",["sync","Plan angepasst"],"Wenn die Mittags-Anpassung etwas ändert"],["essen",["apple","Essen eintragen"],"Ab 14 Uhr, wenn noch nichts drinsteht"],
  ["protein",["bolt","Protein"],"Am Abend, wenn noch viel Protein fehlt"],["streak",["flame","Streak in Gefahr"],"Abends, wenn der Tag noch nicht voll ist"],
- ["meilenstein",["flame","Streak-Meilensteine"],"7, 14, 30, 100 Tage …"],["woche",["stat","Wochenrückblick"],"Sonntagabend"]];
+ ["meilenstein",["flame","Streak-Meilensteine"],"7, 14, 30, 100 Tage …"]];
 const PN={busy:false};
 const pnOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const pnStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

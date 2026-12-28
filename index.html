@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=f2b9da1"></script>
+<script src="design.js?v=5f4bfe3"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -190,7 +190,6 @@ video{width:100%;border-radius:var(--rad);background:#000;aspect-ratio:3/4;objec
 .ringnote{margin:6px 0 0;text-align:center}.centernote{margin:8px 0 0;text-align:center}.block{display:block}
 .row.mb{margin:0 0 12px}.mt10{margin-top:10px}.p6{margin:0 0 6px}
 .wch{display:block;width:100%;height:auto;margin-top:4px}.wleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:2px}.wleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.wleg i.d{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);opacity:.55}
-.wkt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wkt div{background:var(--fill,var(--grid));border-radius:14px;padding:10px;min-width:0}.wkt span{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute)}.wkt span .ic{width:13px;height:13px}.wkt b{display:block;font-size:19px;margin:4px 0 2px;white-space:nowrap}.wkt small{display:block;font-size:11px;color:var(--mute);line-height:1.3}.wkl{display:flex;gap:8px;align-items:flex-start;margin-top:7px;text-align:left}.wkl>span{flex:1;text-align:left!important;display:block}.wkl>.ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--acc)}.wkr2{cursor:pointer}.wkr2 h2 small{margin-left:auto}.wkn{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.wkn b{font-size:15px}
 .btn.sm{padding:4px 10px;font-size:13px}.west{margin-top:10px;display:grid;gap:4px}
 .burn .na b{color:var(--mute)}
 main.slide-l{animation:sl .34s cubic-bezier(.2,.85,.25,1)}main.slide-r{animation:sr .34s cubic-bezier(.2,.85,.25,1)}main.pgout{transition:transform .11s ease-in,opacity .11s ease-in}
@@ -1174,7 +1173,7 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 :root[data-neu] :is(.card,.tile,.hint,.dnav,.res,.mact button,.btn.idee,.btn.dis,.mcard,.mtile,.mhero,.mgrid,.sgc,.agn,.tdhero,.hint.acc,.gzsum){background:var(--card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-neu] :is(.card,.mtile,.tile)::before,:root[data-neu] .card::after{display:none!important}
 :root[data-neu] :is(.card,.mcard,.hint,.mhero,.mgrid,.res){border-radius:var(--rad)}
-:root[data-neu] :is(.sumg div,.wkt div,.nut div,.gzadj,.lblhint,.cpy){background:var(--fill);border:0}
+:root[data-neu] :is(.sumg div,.nut div,.gzadj,.lblhint,.cpy){background:var(--fill);border:0}
 :root[data-neu] .sheet :is(.nut div){background:var(--card)}
 /* Schrift: Zahlen ruhig und bündig, Überschriften wie in iOS */
 :root[data-neu] .card h2{font-size:17px;font-weight:650;letter-spacing:-.015em}:root[data-neu] .sec{font-size:15px;font-weight:650;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:24px 2px 10px}
@@ -1283,24 +1282,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=f2b9da1"></script>
-<script src="todos.js?v=f2b9da1"></script>
-<script src="gesund.js?v=f2b9da1"></script>
-<script src="einsichten.js?v=f2b9da1"></script>
-<script src="training.js?v=f2b9da1"></script>
-<script src="umplan.js?v=f2b9da1"></script>
-<script src="planen.js?v=f2b9da1"></script>
-<script src="gewichte.js?v=f2b9da1"></script>
-<script src="lauf.js?v=f2b9da1"></script>
-<script src="wetter.js?v=f2b9da1"></script>
-<script src="mpkern.js?v=f2b9da1"></script>
-<script src="prognose.js?v=f2b9da1"></script>
-<script src="mitteilungen.js?v=f2b9da1"></script>
-<script src="suche.js?v=f2b9da1"></script>
-<script src="gefuehl.js?v=f2b9da1"></script>
-<script src="erfolge.js?v=f2b9da1"></script><script src="plus.js?v=f2b9da1"></script>
-<script src="nav.js?v=f2b9da1"></script>
-<script src="figur.js?v=f2b9da1"></script>
+<script src="kern.js?v=5f4bfe3"></script>
+<script src="todos.js?v=5f4bfe3"></script>
+<script src="gesund.js?v=5f4bfe3"></script>
+<script src="einsichten.js?v=5f4bfe3"></script>
+<script src="training.js?v=5f4bfe3"></script>
+<script src="umplan.js?v=5f4bfe3"></script>
+<script src="planen.js?v=5f4bfe3"></script>
+<script src="gewichte.js?v=5f4bfe3"></script>
+<script src="lauf.js?v=5f4bfe3"></script>
+<script src="wetter.js?v=5f4bfe3"></script>
+<script src="mpkern.js?v=5f4bfe3"></script>
+<script src="prognose.js?v=5f4bfe3"></script>
+<script src="mitteilungen.js?v=5f4bfe3"></script>
+<script src="suche.js?v=5f4bfe3"></script>
+<script src="gefuehl.js?v=5f4bfe3"></script>
+<script src="erfolge.js?v=5f4bfe3"></script><script src="plus.js?v=5f4bfe3"></script>
+<script src="nav.js?v=5f4bfe3"></script>
+<script src="figur.js?v=5f4bfe3"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1348,7 +1347,7 @@ const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),31); /* bis zu 31 Tag
 let cur=TODAY(),view=LS.get("view","tag"),range=7,calM=TODAY().slice(0,7),lmTab="eigen",status="",busy=false;
 if(view==="dash")view="stat";if(!["tag","kal","verlauf","rezepte","ideen","lm","profil","meintag","plan","todos","gesund","stat"].includes(view))view="tag";
 /* Einsprung über die Adresse (z. B. aus einer Mitteilung: …/#todos) */
-const HASHV={woche:"woche",todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
+const HASHV={todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
 if(HASHV[location.hash.slice(1)])view=HASHV[location.hash.slice(1)];
 /* Zahlen: ein Formatierer statt bei jedem Aufruf neu (gleiches Ergebnis wie toLocaleString("de-DE")) */
 const NFDE=new Intl.NumberFormat("de-DE");
@@ -1577,10 +1576,10 @@ function streaks(){const T=TODAY(),p=prof(),g=G(),memo={},has=d=>{if(!(d in memo
  return{n,best:Math.max(best,n),today:has(T),days:all.length}}
 
 /* ===== Gerüst ===== */
-const NAV=[["Alltag",[["todos","todo","Todos"],["woche","stat","Wochenrückblick"]]],
+const NAV=[["Alltag",[["todos","todo","Todos"]]],
  ["Ernährung",[["tag","book","Tagebuch"],["kal","cal","Kalender"],["verlauf","chart","Verlauf"],["ideen","spark","Ideen – worauf hast du Bock?"],["rezepte","pot","Gerichte"],["lm","apple","Meine Lebensmittel"],["profil","user","Profil, Ziele & Mitteilungen"]]],
  ["Training & Gesundheit",[["meintag","run","Training"],["plan","cal","Trainingsplan"],["gesund","pulse","Gesundheit"],["stat","stat","Statistik"]]]];
-const TITLE={woche:"Wochenrückblick",tag:"",kal:"Kalender",verlauf:"Verlauf",rezepte:"Gerichte",ideen:"Ideen",plan:"Trainingsplan",lm:"Meine Lebensmittel",profil:"Profil & Ziele",meintag:"Training",todos:"Todos",gesund:"Gesundheit",stat:"Statistik"};
+const TITLE={tag:"",kal:"Kalender",verlauf:"Verlauf",rezepte:"Gerichte",ideen:"Ideen",plan:"Trainingsplan",lm:"Meine Lebensmittel",profil:"Profil & Ziele",meintag:"Training",todos:"Todos",gesund:"Gesundheit",stat:"Statistik"};
 /* Bereiche mit großem Titel im Inhalt (Kopfzeile bleibt dann schlicht) */
 const BIGT=["todos","meintag","gesund","stat"];
 const goHash=g=>{const v=HASHV[String(g).replace(/^#/,"")];if(v){if(v==="tag")cur=TODAY();go(v)}};
@@ -1617,7 +1616,7 @@ function render(){
  const open=tdOpen(),on=tabOf(view);
  const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"&&!render.noflow?flowSnap():null;
  a.innerHTML=`<div class="top">${TABORD.includes(view)?`<button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>`:`<button class="ib" data-vback="1" aria-label="Zurück">‹</button>`}${head}${right}</div>
- <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view&&!render.noflow?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,woche:vWoche,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
+ <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view&&!render.noflow?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
  <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
@@ -1673,7 +1672,7 @@ function vTag(sk=streaks()){
   return`<div class="mrw m-${k}" data-mopen="${k}"><span class="mic">${ringSvg(q,q<=0?"transparent":q>1.15?COL.r:"var(--acc)","","")}<i>${MEMO[k]}</i></span>
   <span class="mtx"><b>${l}</b><small>${n0(s.kcal)} / ${n0(mt)} kcal${e.length?` · ${e.length} Eintr${e.length>1?"äge":"ag"}`:""}</small>${e.length?`<small class="mpv">${e.slice(0,3).map(x=>h(String(x.name||"").split(/[,(]/)[0].trim())).join(", ")}${e.length>3?" …":""}</small>`:""}</span>
   ${clip?`<button class="mpb" data-mpaste="${k}" aria-label="In ${l} einfügen">${ic("clip")}</button>`:""}<button class="mpl" data-add="${k}" aria-label="${l} hinzufügen">+</button></div>`}).join("")}</div>`;
-  o+=syncAlt()+waterCard(cur)+carrierNote(i)+weekCardSun()+potCard(cur)+weightCard()+actsRow(cur)+zusCard(cur);
+  o+=syncAlt()+waterCard(cur)+carrierNote(i)+potCard(cur)+weightCard()+actsRow(cur)+zusCard(cur);
  if(TIPS<5)o+=`<p class="foot">Tipp: Nach links/rechts wischen wechselt den Tag, Tippen aufs Datum springt zu heute. Einträge nach links wischen zum Löschen, antippen zum Ändern.</p>`;
  
  return o}
@@ -1849,52 +1848,6 @@ function wPlanLine(P){const a=Math.abs(P.diff),dd=Math.abs(P.behindDays);
  return a<.15?`<b style="color:var(--g)">Genau im Zieltempo</b> – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
   P.diff<0?`<b style="color:var(--g)">${n1(a)} kg vor dem Zieltempo</b> (≈ ${dd} Tage) – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
   `<b style="color:${P.diff<=.6?"var(--y)":"var(--r)"}">${n1(a)} kg hinter dem Zieltempo</b> (≈ ${dd} Tage) – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`}
-/* ===== Wochenrückblick (16.12.2026) =====
-   Woche Mo–So: Gewicht (Ø gegen Vorwoche und Zieltempo), Kalorienbilanz (gegessen − Garmin-Verbrauch), Laufumfang, Training –
-   und was nächste Woche zählt. Karte im Tagebuch am Sonntag (laufende Woche) und Montag (letzte Woche), sonst über Mehr → Wochenrückblick. */
-let WKO=null;
-function weekData(mo){const T=TODAY(),D=[...Array(7)].map((_,k)=>EK.add(mo,k)),past=D.filter(d=>d<=T),pts=wPoints(59);
- const avgW=L=>{const v=pts.filter(([d])=>L.includes(d)).map(x=>x[1]);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null};
- const prevD=D.map(d=>EK.add(d,-7)),w=avgW(D),wp=avgW(prevD);let P=null;try{P=wPlan()}catch(e){}
- let bal=0,nb=0,full=0,good=0,red=0,redWE=0;
- for(const d of past){if(d===T)continue;const i=info(d);if(!i.full)continue;full++;if(i.kg==="g"||i.kg==="n")good++;if(i.kg==="r"){red++;const g=new Date(d+"T12:00:00").getDay();if(g===0||g===6)redWE++}
-  if(i.gk!=null&&i.gk>1200){bal+=i.s.kcal-i.gk;nb++}}
- const acts=(C.store&&C.store.acts)||[],runs=acts.filter(a=>D.includes(a.date)&&isRunA(a)),km=runs.reduce((a,x)=>a+(x.km||0),0),longest=runs.reduce((a,x)=>Math.max(a,x.km||0),0);
- let planKm=0,sess=0,done=0;for(const d of D){const pd=planDay(d);if(!pd)continue;if((pd.type==="run"||pd.type==="race")&&pd.km)planKm+=+pd.km;
-  if(pd.type!=="rest"&&d<=T&&d<T){sess++;if(planActs(d,pd).length)done++}}
- const prevKm=acts.filter(a=>prevD.includes(a.date)&&isRunA(a)).reduce((a,x)=>a+(x.km||0),0);
- return{mo,D,T,w,wp,P,sollEnd:P?P.soll(D[6]):null,bal,nb,full,good,red,redWE,km,prevKm,runs:runs.length,longest,planKm,sess,done,open:D.filter(d=>d<T).length}}
-function nextWeek(mo){const N=[...Array(7)].map((_,k)=>EK.add(mo,7+k)),T=TODAY(),L=[];let km=0,long=null,sess=0;
- for(const d of N){const pd=planDay(d);if(!pd)continue;if(pd.type!=="rest")sess++;if((pd.type==="run"||pd.type==="race")&&pd.km){km+=+pd.km;if(!long||+pd.km>+long.pd.km)long={d,pd}}}
- if(long)L.push([ic("run"),`<b>${pd2(long)}</b>${EK.runExtra(long.pd)&&!(C.profil&&C.profil.laufExtra===false)?` – an dem Tag +${n0(EK.runExtra(long.pd))} kcal (Lauf-Extra)`:""}`]);
- if(km||sess)L.push([ic("cal"),`${sess} Einheiten geplant${km?`, davon ${n0(km)} km Laufen`:""}`]);
- const sh=AUSR.share||{},aus=N.reduce((a,d)=>a+(sh[d]||0),0),ausN=N.filter(d=>(sh[d]||0)>=1).length;
- if(aus>=50)L.push(["↺",`Ausgleich: <b>${n0(aus)} kcal</b> auf ${ausN} Tage (Ø ${n0(aus/ausN)} kcal/Tag weniger)`]);
- let P=null;try{P=wPlan()}catch(e){}
- if(P)L.push([ic("scale"),`Zieltempo: am So ${dm(N[6])} <b>${n1(P.soll(N[6]))} kg</b> (Trend jetzt ${n1(P.now)} kg)`]);
- const race=C.plan&&C.plan.meta&&C.plan.meta.race;if(race&&race.date>=N[0]){const n=dDiff(T,race.date);L.push([ic("trophy"),`Noch ${n} Tage bis ${h(race.name||"zum Rennen")}`])}
- return L}
-const pd2=x=>`${ddm(x.d)}: ${h(String(x.pd.title||"Lauf").replace(/^[^A-Za-zÄÖÜ0-9]+/,""))}`;
-const fkg=v=>(v<0?"−":"+")+n1(Math.abs(v)).replace(/^0$/,"0,0")+" kg";
-function weekTiles(W){const g=v=>Math.round(-v/7.7),ga=Math.abs(g(W.bal));
- const wv=W.w!=null?`${n1(W.w)} kg`:"–",wd=W.w!=null&&W.wp!=null?W.w-W.wp:null;
- return`<div class="wkt"><div><span>${ic("scale")} Gewicht Ø</span><b>${wv}</b><small style="color:${wd==null?"var(--mute)":wd<=-.05?"var(--g)":wd<.2?"var(--y)":"var(--r)"}">${wd==null?"keine Vorwoche":fkg(wd)+" zur Vorwoche"}</small></div>
- <div><span>${ic("flame")} Bilanz</span><b style="color:${!W.nb?"var(--ink)":W.bal<0?"var(--g)":"var(--r)"}">${W.nb?(W.bal<0?"−":"+")+n0(Math.abs(W.bal)):"–"}</b><small>${W.nb?`kcal · ≈ ${W.bal<0?"−":"+"}${ga>=1000?n1(ga/1000)+" kg":n0(ga)+" g"} (${W.nb} Tage)`:"noch keine vollen Tage"}</small></div>
- <div><span>${ic("run")} Laufen</span><b>${n1(W.km)} km</b><small>${W.runs} ${W.runs===1?"Lauf":"Läufe"}${W.planKm?` · Plan ${n0(W.planKm)} km`:""}</small></div></div>`}
-function weekCardSun(){const T=TODAY(),wd=new Date(T+"T12:00:00").getDay();if(cur!==T||(wd!==0&&wd!==1))return"";
- const mo=EK.monday(wd===1?EK.add(T,-1):T),W=weekData(mo),L=nextWeek(mo);
- return`<div class="card wkr2" data-go="woche"><h2 style="margin-bottom:8px">${ic("stat")} Wochenrückblick<small>${dm(mo)}–${dm(EK.add(mo,6))}${wd===0?" · bisher":""}</small></h2>${weekTiles(W)}
- ${L.length?`<div class="s" style="margin-top:10px"><b>Nächste Woche zählt</b>${L.slice(0,2).map(([i,t])=>`<div class="wkl">${i}<span>${t}</span></div>`).join("")}</div>`:""}<p class="s" style="margin:8px 0 0;color:var(--acc)">Ganzer Rückblick ›</p></div>`}
-function vWoche(){const T=TODAY(),base=EK.monday(T),wd=new Date(T+"T12:00:00").getDay(),def=wd===1?-1:0,mo=EK.add(base,7*(WKO??def)),W=weekData(mo),L=nextWeek(mo),cw=mo===base;
- const kw=(()=>{const d=new Date(mo+"T12:00:00");d.setDate(d.getDate()+3);const y=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-y)/864e5-3+(y.getDay()+6)%7)/7)})();
- const verdict=[];
- if(W.P&&W.w!=null){const s=W.sollEnd,dv=W.w-s;verdict.push(`${ic("target")}<span>Ø ${n1(W.w)} kg gegen Soll ${n1(s)} kg am Sonntag (Zieltempo): <b style="color:${dv<=.15?"var(--g)":dv<=.6?"var(--y)":"var(--r)"}">${dv<=.15&&dv>=-.15?"im Plan":dv<0?n1(-dv)+" kg voraus":n1(dv)+" kg dahinter"}</b>.</span>`)}
- if(W.full)verdict.push(`${ic("check")}<span><b>${W.good} von ${W.full}</b> eingetragenen Tagen im Ziel${W.red?`, ${W.red} rot${W.redWE?` (davon ${W.redWE} am Wochenende)`:""}`:""}.</span>`);
- if(W.sess)verdict.push(`${ic("gym")}<span><b>${W.done} von ${W.sess}</b> geplanten Einheiten erledigt${W.longest?` · längster Lauf ${n1(W.longest)} km`:""}${W.prevKm||W.km?` · Vorwoche ${n1(W.prevKm)} km`:""}.</span>`);
- return`<div class="seg wkn"><button class="ib" data-wk="-1" aria-label="Woche davor">‹</button><b>KW ${kw} · ${dm(mo)}–${dm(EK.add(mo,6))}${cw?" (läuft)":""}</b><button class="ib" data-wk="1" aria-label="Woche danach" ${mo>=base?"disabled":""}>›</button></div>
- <div class="card">${weekTiles(W)}${verdict.length?`<div class="s" style="margin-top:12px">${verdict.map(x=>`<div class="wkl">${x}</div>`).join("")}</div>`:""}
- <div class="mute" style="margin:10px 0 0;font-size:12px;line-height:1.35">Bilanz = gegessen minus Garmin-Gesamtverbrauch an vollständig eingetragenen Tagen${cw?" (heute zählt noch nicht)":""}; 7.700 kcal ≈ 1 kg.</div></div>
- ${L.length?`<div class="card"><h2>Was nächste Woche zählt</h2>${L.map(([i,t])=>`<div class="wkl">${i}<span>${t}</span></div>`).join("")}</div>`:""}`}
 /* Gewicht: Wochen bis zum Ziel – nach Plan-Tempo und nach deinem echten Schnitt der letzten 14 Tage */
 function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;if(!w&&!goal)return"";
  let est="";if(goal&&w&&Math.abs(w-goal)>=0.2){const need=w-goal,dir=need>0?-1:1,fmtW=x=>x>52?"über ein Jahr":`ca. ${Math.ceil(x)} Woche${Math.ceil(x)>1?"n":""} (bis ${new Date(Date.now()+x*7*864e5).toLocaleDateString("de-DE",{day:"numeric",month:"short"})})`;
@@ -3045,7 +2998,6 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(b("[data-ideeoff]")){const id=IDX.c.id,nm=IDX.c.name;closeSheet();setProf({ideeAus:[...hiddenIdeas().filter(i=>i!==id),id]});toast(`„${nm}“ ausgeblendet`,4500,"Rückgängig",()=>setProf({ideeAus:hiddenIdeas().filter(i=>i!==id)}))}
  else if(x=b("[data-ausday]")){const[d,v]=x.dataset.ausday.split("|");setAusDay(d,v==="1")}
  else if(x=b("[data-cheat]")){const[d,v]=x.dataset.cheat.split("|");setCheat(d,v==="1")}
- else if(x=b("[data-wk]")){WKO=Math.min(0,(WKO??(new Date(TODAY()+"T12:00:00").getDay()===1?-1:0))+(+x.dataset.wk));render()}
  else if(b("[data-micro]"))openMicro(cur);
  else if(b("[data-wizard]"))openWizard();
  else if(x=b("[data-wrate]")){W.ziel=($("wziel")||{}).value??W.ziel;W.rate=+x.dataset.wrate;renderWizard()}
@@ -3162,7 +3114,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="f2b9da1";
+const APPV="5f4bfe3";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
