@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=5f4bfe3"></script>
+<script src="design.js?v=6b8a768"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1282,24 +1282,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=5f4bfe3"></script>
-<script src="todos.js?v=5f4bfe3"></script>
-<script src="gesund.js?v=5f4bfe3"></script>
-<script src="einsichten.js?v=5f4bfe3"></script>
-<script src="training.js?v=5f4bfe3"></script>
-<script src="umplan.js?v=5f4bfe3"></script>
-<script src="planen.js?v=5f4bfe3"></script>
-<script src="gewichte.js?v=5f4bfe3"></script>
-<script src="lauf.js?v=5f4bfe3"></script>
-<script src="wetter.js?v=5f4bfe3"></script>
-<script src="mpkern.js?v=5f4bfe3"></script>
-<script src="prognose.js?v=5f4bfe3"></script>
-<script src="mitteilungen.js?v=5f4bfe3"></script>
-<script src="suche.js?v=5f4bfe3"></script>
-<script src="gefuehl.js?v=5f4bfe3"></script>
-<script src="erfolge.js?v=5f4bfe3"></script><script src="plus.js?v=5f4bfe3"></script>
-<script src="nav.js?v=5f4bfe3"></script>
-<script src="figur.js?v=5f4bfe3"></script>
+<script src="kern.js?v=6b8a768"></script>
+<script src="todos.js?v=6b8a768"></script>
+<script src="gesund.js?v=6b8a768"></script>
+<script src="einsichten.js?v=6b8a768"></script>
+<script src="training.js?v=6b8a768"></script>
+<script src="umplan.js?v=6b8a768"></script>
+<script src="planen.js?v=6b8a768"></script>
+<script src="gewichte.js?v=6b8a768"></script>
+<script src="lauf.js?v=6b8a768"></script>
+<script src="wetter.js?v=6b8a768"></script>
+<script src="mpkern.js?v=6b8a768"></script>
+<script src="prognose.js?v=6b8a768"></script>
+<script src="mitteilungen.js?v=6b8a768"></script>
+<script src="suche.js?v=6b8a768"></script>
+<script src="gefuehl.js?v=6b8a768"></script>
+<script src="erfolge.js?v=6b8a768"></script><script src="plus.js?v=6b8a768"></script>
+<script src="nav.js?v=6b8a768"></script>
+<script src="figur.js?v=6b8a768"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1346,6 +1346,9 @@ const $=id=>document.getElementById(id),h=s=>String(s??"").replace(/[&<>"]/g,c=>
 const TODAY=()=>EK.day(new Date()),MAXD=()=>EK.add(TODAY(),31); /* bis zu 31 Tage im Voraus (Kalender: sehen, wie weit der Ausgleich reicht; eintragen zum Vorausplanen) */
 let cur=TODAY(),view=LS.get("view","tag"),range=7,calM=TODAY().slice(0,7),lmTab="eigen",status="",busy=false;
 if(view==="dash")view="stat";if(!["tag","kal","verlauf","rezepte","ideen","lm","profil","meintag","plan","todos","gesund","stat"].includes(view))view="tag";
+/* Todos ab Werk aus (28.12.2026, Schalter Mehr → App → Todos): dann kein Reiter unten, kein Zähler, keine Erinnerungen – die Liste bleibt über das Menü erreichbar */
+const tdAn=()=>(C.profil||{}).todos===true;
+if(view==="todos"&&!tdAn())view="tag";
 /* Einsprung über die Adresse (z. B. aus einer Mitteilung: …/#todos) */
 const HASHV={todos:"todos",meintag:"meintag",training:"meintag",gesund:"gesund",tag:"tag",heute:"tag",stat:"stat",plan:"plan",profil:"profil"};
 if(HASHV[location.hash.slice(1)])view=HASHV[location.hash.slice(1)];
@@ -1587,13 +1590,14 @@ let BACKV="tag";
 const TABORD=["tag","meintag","todos","gesund"],SCRM={};
 function go(v){const pv=view;if(v==="kal"&&view!=="kal")BACKV=view;SCRM[view]={y:scrollY,t:Date.now()};vsGo(v,pv);if(v!=="tag")MRET=null;if($("sheet").classList.contains("on"))closeSheet();view=v;LS.set("view",v);closeDrawer();render.nav=true;render();{const m=SCRM[v];if(v===pv)scrollTo({top:0,behavior:"smooth"});else scrollTo(0,m&&Date.now()-m.t<300000&&TABORD.includes(v)?m.y:0)}
  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-function openDrawer(){const d=$("drawer");d.innerHTML=`<div class="ttl">${ic("crown")}KingStats</div>`+NAV.map(([g,L])=>`<div class="hd">${g}</div>`+L.map(([k,i,l])=>`<button class="it ${view===k?"on":""}" data-go="${k}">${svg(i)}${l}${k==="todos"&&tdOpen()?` <i class="dbdg">${tdOpen()}</i>`:""}</button>`).join("")).join("")+
- `<div class="hd">App</div><button class="it" role="switch" aria-checked="${(C.profil||{}).wasser===true}" data-waston="1">${ic("drop")}Wasser-Tracker<i class="mtg"></i></button><button class="it" data-kfmenu="1">${ic("smile")}Figur</button><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
+function openDrawer(){const d=$("drawer");d.innerHTML=`<div class="ttl">${ic("crown")}KingStats</div>`+NAV.map(([g,L])=>`<div class="hd">${g}</div>`+L.map(([k,i,l])=>`<button class="it ${view===k?"on":""}" data-go="${k}">${svg(i)}${l}${k==="todos"&&tdAn()&&tdOpen()?` <i class="dbdg">${tdOpen()}</i>`:""}</button>`).join("")).join("")+
+ `<div class="hd">App</div><button class="it" role="switch" aria-checked="${tdAn()}" data-tdan="1">${svg("todo")}<span>Todos<small class="mute block">Leiste &amp; Erinnerungen</small></span><i class="mtg"></i></button><button class="it" role="switch" aria-checked="${(C.profil||{}).wasser===true}" data-waston="1">${ic("drop")}Wasser-Tracker<i class="mtg"></i></button><button class="it" data-kfmenu="1">${ic("smile")}Figur</button><button class="it" data-design="1">${svg("palette")}Design & Farben</button><div class="hd">Garmin</div>${syncSince()?`<button class="it" disabled>${svg("sync")}Sync läuft … seit ${hhmm(syncSince())}</button>`:`<button class="it" data-sync="1">${svg("sync")}Jetzt synchronisieren</button>`}<p class="foot" style="margin:6px 10px">${C.store&&C.store.synced?"Letzter Stand: "+new Date(C.store.synced*1000).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</p>`;
  d.classList.add("on");$("scrim").classList.add("on")}
 function closeDrawer(){$("drawer").classList.remove("on");$("scrim").classList.remove("on")}
 /* Untere Leiste – auf allen Seiten gleich. „Mehr“ öffnet das Seitenmenü mit allen übrigen Bereichen. */
 const TABS=[["tag","book","Heute"],["meintag","run","Training"],["todos","todo","Todos"],["gesund","pulse","Gesundheit"],["mehr","grid","Mehr"]];
-const tabOf=v=>v==="plan"?"meintag":TABS.some(t=>t[0]===v)?v:"mehr";
+const tabs=()=>tdAn()?TABS:TABS.filter(t=>t[0]!=="todos");
+const tabOf=v=>v==="plan"?"meintag":tabs().some(t=>t[0]===v)?v:"mehr";
 function tabDir(a,b){const i=TABORD.indexOf(a),j=TABORD.indexOf(b);return i<0||j<0||i===j?"":j>i?" tnl":" tnr"}
 /* Absturzschutz (07.12.2026): Fehler in einer Ansicht zeigen eine Karte statt einer leeren/abgestürzten App; Fehler werden
    lokal protokolliert (Profil → „Fehlerprotokoll“), damit man sie nachvollziehen kann. */
@@ -1617,7 +1621,7 @@ function render(){
  const oldNav=a.querySelector(".tabs"),flow=view==="tag"&&render.lv==="tag"&&!render.noflow?flowSnap():null;
  a.innerHTML=`<div class="top">${TABORD.includes(view)?`<button class="ib" data-menu="1" aria-label="Menü">${svg("menu")}<span class="avt" aria-hidden="true">JK</span></button>`:`<button class="ib" data-vback="1" aria-label="Zurück">‹</button>`}${head}${right}</div>
  <div class="stat" id="st"></div><main class="v-${view}${render.lv!==view&&!render.noflow?" anim"+tabDir(render.lv,view):""}">${safeView(()=>({tag:()=>vTag(sk),kal:vKal,verlauf:vVerlauf,rezepte:vRezepte,ideen:vIdeen,lm:vLm,profil:vProfil,meintag:vTraining,plan:vPlan,todos:vTodos,gesund:vGesund,stat:vStat})[view]())}</main>
- <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${TABS.map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
+ <nav class="tabs"><i class="lamp" aria-hidden="true"></i>${tabs().map(([k,i,l])=>`<button ${k==="mehr"?'data-menu="1"':`data-go="${k}"`} class="${on===k?"on":""}" aria-label="${l}">${svg(i)}<span>${l}</span>${k==="todos"&&open?`<i class="bdg">${open}</i>`:""}</button>`).join("")}</nav>`;
  /* Die untere Leiste bleibt dasselbe Element (nur Markierung/Zähler werden angepasst) – so flackert sie nicht und die Lampe gleitet wirklich von Reiter zu Reiter */
  if(oldNav){const nn=a.querySelector(".tabs");if(nn){const ob=oldNav.querySelectorAll("button"),nb=nn.querySelectorAll("button");
   if(ob.length===nb.length&&nb.length){nb.forEach((b,i)=>{ob[i].classList.toggle("on",b.classList.contains("on"));const H=b.innerHTML;if(ob[i].__h!==H){ob[i].__h=H;ob[i].innerHTML=H}});nn.replaceWith(oldNav)}}}
@@ -2940,6 +2944,7 @@ document.addEventListener("click",ev=>{const t=ev.target,b=s=>t.closest(s);let x
  else if(b("[data-vback]"))goBack();
  else if(t===$("scrim"))closeDrawer();
  else if(x=b("[data-waston]")){const on=(C.profil||{}).wasser!==true,p={...(C.profil||{})};if(on)p.wasser=true;else delete p.wasser;x.setAttribute("aria-checked",on);change(P_PROF,{t:"profil",v:p})}
+ else if(x=b("[data-tdan]")){const on=!tdAn(),p={...(C.profil||{})};if(on)p.todos=true;else delete p.todos;x.setAttribute("aria-checked",on);change(P_PROF,{t:"profil",v:p})}
  else if((x=b(".tabs [data-go]"))&&x.dataset.go===view&&!$("sheet").classList.contains("on")){scrollTo({top:0,behavior:"smooth"})}
  else if(x=b("[data-go]")){if(x.dataset.go==="ideen"&&view!=="ideen"){IMEAL=cur===TODAY()?mealNow():null;IMORE=false}go(x.dataset.go)}
  else if(x=b("[data-zrad]")){const z=zusDay(cur),r=Math.max(0,z.rad+(+x.dataset.zrad));zusSet(cur,r,z.kcal);toast(r?`${r}× Rad zur Arbeit · +${n0(r*RADK)} kcal`:"Radfahrten entfernt")}
@@ -3114,7 +3119,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="5f4bfe3";
+const APPV="6b8a768";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

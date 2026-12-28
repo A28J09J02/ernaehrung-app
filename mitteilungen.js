@@ -14,6 +14,8 @@ const PN_KINDS=[["todos",["todo","Offene Todos"],"Mo–Fr um 20:00, Sa/So um 21:
  ["plan",["sync","Plan angepasst"],"Wenn die Mittags-Anpassung etwas ändert"],["essen",["apple","Essen eintragen"],"Ab 14 Uhr, wenn noch nichts drinsteht"],
  ["protein",["bolt","Protein"],"Am Abend, wenn noch viel Protein fehlt"],["streak",["flame","Streak in Gefahr"],"Abends, wenn der Tag noch nicht voll ist"],
  ["meilenstein",["flame","Streak-Meilensteine"],"7, 14, 30, 100 Tage …"]];
+/* Todos aus (Mehr → App): ihre Meldungen verschickt tools/mitteilungen.py dann nicht, also hier auch nicht anbieten */
+const pnKinds=()=>tdAn()?PN_KINDS:PN_KINDS.filter(k=>k[0]!=="todos"&&k[0]!=="fristen").map(k=>k[0]==="morgen"?[k[0],k[1],"Training, Schlaf und HRV"]:k);
 const PN={busy:false};
 const pnOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const pnStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -66,11 +68,11 @@ function pnInner(){const P=pnPrefs(),on=pnOn();
  const blocked=Notification.permission==="denied";
  return head+`<label class="frow"><span>Auf diesem iPhone</span><input type="checkbox" switch class="tgl" data-pnmain="1" ${on?"checked":""} ${PN.busy||blocked?"disabled":""}></label>
  ${blocked?`<p class="s warn" style="margin:6px 0 0">Mitteilungen sind für KingStats gesperrt – iPhone-Einstellungen → Mitteilungen → KingStats → Erlauben.</p>`:""}
- ${on?`<div class="pnk">${PN_KINDS.map(([k,l,s])=>`<label class="frow"><span><span class="ct">${ic(l[0])}${l[1]}</span><small class="mute block">${s}</small></span><input type="checkbox" switch class="tgl" data-pnk="${k}" ${P[k]?"checked":""}></label>`).join("")}</div>
+ ${on?`<div class="pnk">${pnKinds().map(([k,l,s])=>`<label class="frow"><span><span class="ct">${ic(l[0])}${l[1]}</span><small class="mute block">${s}</small></span><input type="checkbox" switch class="tgl" data-pnk="${k}" ${P[k]?"checked":""}></label>`).join("")}</div>
  ${P.streak?`<label class="frow"><span>Streak-Erinnerung ab</span><select class="inp sm2" data-pushuhr="1">${[18,19,20,21,22].map(u=>`<option value="${u}" ${u===+(((C.profil||{}).erinnerung||{}).uhr||20)?"selected":""}>${u}:00 Uhr</option>`).join("")}</select></label>`:""}
  <button class="btn w mt10" data-pntest="1">Testmitteilung senden</button>
  <p class="s mute" style="margin:8px 0 0">Gesendet wird von GitHub – geplante Läufe starten manchmal ein paar Minuten später.</p>`:
- `<p class="s mute" style="margin:6px 0 0">Todos um 20 Uhr, Fristen, Training, Streak und mehr – direkt von KingStats, ohne Zusatz-App.</p>`}`}
+ `<p class="s mute" style="margin:6px 0 0">${tdAn()?"Todos um 20 Uhr, Fristen, ":""}Training, Streak und mehr – direkt von KingStats, ohne Zusatz-App.</p>`}`}
 document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset)return;
  if(t.dataset.pnmain){t.checked?pnEnable():pnDisable()}
  else if(t.dataset.pnk){const m={...pnPrefs(),[t.dataset.pnk]:t.checked};setProf({mitteilungen:m});pnDraw()}});
