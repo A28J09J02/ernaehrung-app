@@ -121,6 +121,7 @@ Offline: Änderungen landen in einer Warteschlange auf dem iPhone und werden bei
 - **Laufwetter** (`wetter.js`): eine schmale Zeile ohne eigenen Kasten an Lauftagen von heute bis in 3 Tagen (Jonas: „nicht too much“) mit der besten Startzeit; Stundenverlauf, Hinweise und Ort erst nach dem Aufklappen. Grenzwerte wie im Trainingsassistenten des Laptop-Dashboards. Werktags höchstens 3 Stunden vor der geplanten Zeit, Gruppenläufe nur zur festen Zeit, bei fast gleichem Wetter bleibt die geplante Zeit. Vorhersage von Open-Meteo, Ort in `profil.json` → `laufOrt`. Test: `node tools/wetter_test.js`.
 
 - **Verschieben** (`planen.js`, Rechnung `umplan.js` = Kopie von `src/js/29-umplan-kern.js`): „Verschieben“ unter offenen Einheiten (anderer Tag, fällt aus, krank), dazu eine Zeile mit Grund und „Rückgängig“ bei allem, was von allein verschoben wurde. Regeln in der Haupt-README. Überall sonst `umPlan()`/`planDay()` nutzen, nie `C.plan`/`C.anp` direkt (Ausnahme: Prognose, sie rechnet mit dem ursprünglichen Plan). Test: `node tools/umplan_test.js`.
+- **Eingeklappt (28.12.2026)**: Übungsliste und „Letzte Aktivitäten“ (bis auf die neueste) starten zugeklappt, der Stand („3 von 14 erledigt“) steht in der Zeile. Aufgeklapptes bleibt offen, bis die App neu startet (`trListKlapp`).
 
 ## Stand 23.12.2026: Einsichten
 - **`einsichten.js`**, zwei Karten im Reiter Gesundheit, Rechnung in `EIN` (Test: `node tools/einsichten_test.js`).

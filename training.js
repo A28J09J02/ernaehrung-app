@@ -89,13 +89,15 @@ const trBlock=(t,L)=>L.length?`<p class="trt">${t}</p>${trListe(L)}`:"";
 const trKlapp=(t,inner,open)=>inner?`<details class="more"${open?" open":""}><summary>${t}${ic("chev")}</summary><div class="trb">${inner}</div></details>`:"";
 const gymDone=d=>new Set((C.gym||{})[d]||[]);
 const TR_AUF=new Set();
+/* Lange Listen starten zugeklappt (Wunsch von Jonas, 28.12.2026). Aufgeklapptes bleibt offen, auch wenn die Seite nach dem Abhaken neu gezeichnet wird. */
+const TR_OFFEN=new Set();
+const trListKlapp=(k,t,inner)=>inner?`<details class="more" data-trl="${h(k)}"${TR_OFFEN.has(k)?" open":""}><summary><span>${t}</span>${ic("chev")}</summary><div class="trb">${inner}</div></details>`:"";
 /* Anzahl erledigter Übungen, nur echte Übungen */
 function gymStand(d,desc){const D=gymDone(d),L=trTeile(desc,true).items;return{n:L.filter(x=>D.has(x.key)).length,g:L.length}}
 function gymCheck(d,desc){const T=trTeile(desc,true),{items}=T;if(!items.length)return"";const D=gymDone(d),{n}=gymStand(d,desc);
- return`<div class="gprog"><span>${n===items.length?`${ic("check")} Alles erledigt`:`${n} von ${items.length} erledigt`}</span><i style="width:${Math.round(n/items.length*100)}%"></i></div>
+ return trListKlapp("ueb|"+d,`Übungen <small class="mute">${!n&&d!==TODAY()?items.length:(n===items.length?"alle":n+" von "+items.length)+" erledigt"}</small>`,`<div class="gprog" aria-hidden="true"><i style="width:${Math.round(n/items.length*100)}%"></i></div>
  <div class="gl">${items.map(x=>{const on=D.has(x.key),k=d+"|"+x.key,auf=TR_AUF.has(k),info=gwKeys(x.name).length?gwOhneKg(x.info):x.info,sub=x.teile?x.teile.join(" · "):x.sets;
-  return`<div class="gxr"><button class="gx${on?" on":""}" data-gym="${h(k)}"><i>${on?ic("check"):""}</i><span><b>${h(x.name)}</b>${sub?`<small>${h(sub)}</small>`:""}</span></button>${gwChip(d,x,desc)}${info?`<button class="gxi${auf?" on":""}" data-gxi="${h(k)}" aria-expanded="${auf}" aria-label="Hinweis zu ${h(x.name)}">${ic("chev")}</button><p class="gxt"${auf?"":" hidden"}>${h(trGross(info))}</p>`:""}${gwFeld(d,x,desc)}</div>`}).join("")}</div>
- ${trHinweise(T)}`}
+  return`<div class="gxr"><button class="gx${on?" on":""}" data-gym="${h(k)}"><i>${on?ic("check"):""}</i><span><b>${h(x.name)}</b>${sub?`<small>${h(sub)}</small>`:""}</span></button>${gwChip(d,x,desc)}${info?`<button class="gxi${auf?" on":""}" data-gxi="${h(k)}" aria-expanded="${auf}" aria-label="Hinweis zu ${h(x.name)}">${ic("chev")}</button><p class="gxt"${auf?"":" hidden"}>${h(trGross(info))}</p>`:""}${gwFeld(d,x,desc)}</div>`}).join("")}</div>`)+trHinweise(T)}
 function trHinweise(T){const a=trBlock("So geht’s",T.text)+trBlock("Danach",T.danach)+trBlock("Abbrechen, wenn",T.stopp)+trBlock("Heute weggelassen",T.weg);
  const kopf=T.haus.find(x=>x&&x.kopf),min=kopf&&(kopf.kopf.match(/\d+\s*Min/)||[])[0];return trKlapp("Hinweise",a)+trKlapp("Zu Hause"+(min?` <small class="mute">${min}</small>`:""),T.haus.length?trListe(T.haus):"")}
 /* Inhalt einer Einheit: Gym als Checkliste, alles andere kurz mit aufklappbaren Hinweisen */
@@ -140,6 +142,7 @@ function trFazit(){const A=C.anp||{};if(!A.fazit)return"";const G=trGrund(A.fazi
  return`<div class="card"><h2>Einschätzung<small>${m?`${d===TODAY()?"heute":dm(d)}${m[4]?", "+m[4]+" Uhr":""}`:h(A.stand||"")}</small></h2>${G.ampel?tone(G.ampel,TR_AMPEL[G.ampel]):""}${trNacht(d)}${trPaare(G.paare)}
  ${trKlapp("Mehr dazu",(G.werte.length?`<p class="trt">Werte aus der Prüfung</p>${trListe(G.werte)}`:"")+`<p class="s mute" style="margin:8px 0 0">Der Plan wird jeden Mittag (Mo–Fr 12:00, Sa/So 11:00) an Schlaf, HRV, Ruhepuls und Body Battery angepasst. Die Art der Einheit bleibt gleich, Freitag bleibt Ruhetag, Samstag ist flexibel.</p>`)}</div>`}
 
+document.addEventListener("toggle",ev=>{const x=ev.target,k=x.dataset&&x.dataset.trl;if(k){if(x.open)TR_OFFEN.add(k);else TR_OFFEN.delete(k)}},true);
 /* Hinweis auf- und zuklappen, ohne die Seite neu zu zeichnen */
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-gxi]");if(!b)return;const k=b.dataset.gxi,auf=!TR_AUF.has(k),t=b.parentElement.querySelector(".gxt");
  if(auf)TR_AUF.add(k);else TR_AUF.delete(k);b.classList.toggle("on",auf);b.setAttribute("aria-expanded",auf);if(t)t.hidden=!auf});
@@ -147,7 +150,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 (()=>{const s=document.createElement("style");s.textContent=`
 .gxr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.gxr .gx{grid-column:1/-1;grid-row:1}.gxr .gxi{grid-column:3;grid-row:1;z-index:1;width:44px;height:44px;margin-right:4px;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0}
 .gxr:has(.gxi) .gx{padding-right:52px}.gxr:has(.gwc) .gx{padding-right:92px}.gxr:has(.gwc):has(.gxi) .gx{padding-right:132px}.gxr .gwc{grid-column:2}.gxr:not(:has(.gxi)) .gwc{grid-column:2/4}.gxi .ic{width:16px;height:16px;transition:transform .2s}.gxi.on .ic{transform:rotate(90deg)}.gxt{grid-column:1/-1;margin:2px 12px 8px 50px;font-size:13.5px;line-height:1.45;color:var(--mute)}
-.trb{padding-bottom:10px}.trt{margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}.trb>.trt:first-child{margin-top:0}
+.trb{padding-bottom:10px}.trb .gprog{height:6px;margin:0 0 8px}summary small{font-weight:400;font-size:13px;margin-left:4px}.trt{margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}.trb>.trt:first-child{margin-top:0}
 .trl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;line-height:1.45}.trl .k{list-style:none;margin-left:-18px;color:var(--mute)}.tre{margin:10px 0;font-size:15px;line-height:1.45}
 .tra{margin-top:12px;padding:12px 14px 0;border-radius:14px;background:var(--fill,var(--grid))}.trk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.trk b{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600}.trk .ic{width:16px;height:16px}.trv{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
 .tra>:last-child:not(details){padding-bottom:12px}.tra details.more{margin-top:10px!important}

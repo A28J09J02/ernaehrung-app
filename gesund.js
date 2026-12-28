@@ -84,7 +84,7 @@ function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></
  /* Die Einschätzung steht im Trainingsplan (vPlan). Hier nur, wenn die heutige Einheit selbst keine Begründung hat. */
  if(!(planDay(T)||{}).hasAdj)o+=trFazit();
  const last=A.slice().sort((a,b)=>(a.date+(a.t0||""))<(b.date+(b.t0||""))?1:-1).slice(0,6);
- if(last.length)o+=`<div class="card"><h2>Letzte Aktivitäten<button class="btn sm" data-go="stat">Statistik ›</button></h2>${last.map(a=>{const f=`<div class="act"><span>${EMO[a.type]||ic("bolt")} ${tdLong(a.date)} · ${h(a.name||a.type)}</span><span>${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km):""}</span></div>`;return typeof lbRow==='function'?lbRow(a,f):f}).join("")}</div>`;
+ if(last.length){const akt=last.map(a=>{const f=`<div class="act"><span>${EMO[a.type]||ic("bolt")} ${tdLong(a.date)} · ${h(a.name||a.type)}</span><span>${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km):""}</span></div>`;return typeof lbRow==='function'?lbRow(a,f):f});o+=`<div class="card"><h2>Letzte Aktivitäten<button class="btn sm" data-go="stat">Statistik ›</button></h2>${akt.shift()}${trListKlapp("akt",`Weitere <small class="mute">${akt.length}</small>`,akt.join(""))}</div>`}
  return o+`<div class="row mb"><button class="btn" data-sync="1">↻ Garmin-Sync</button><button class="btn" data-go="plan">Trainingsplan</button></div><p class="foot">${gzStand()}.</p>`}
 
 /* ===================== Gesundheit ===================== */
