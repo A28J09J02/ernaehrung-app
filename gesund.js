@@ -58,7 +58,7 @@ function gzPlanCard(d,big){const p=planDay(d),acts=planActs(d,p),done=acts.lengt
  ${wtSlot(d)}${umHinweis(d,p)}${p.hasAdj?trAnpassung(d,{nacht:big}):""}
  ${p.orig?`<div class="gzadj">Ursprünglicher Plan gewählt</div>`:""}
  ${big?trInhalt(d,p):""}
- ${acts.length?`<div class="gzacts">${acts.map(a=>`<span>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${a.km&&/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km)+"/km":""}</span>`).join("")}</div>`:d<T&&p.type!=="rest"?`<div style="margin-top:8px">${tone("r","nicht erledigt")}</div>`:""}
+ ${acts.length?`<div class="gzacts">${acts.map(a=>`<span>${EMO[a.type]||ic("bolt")} ${a.km?n1(a.km)+" km · ":""}${Math.round(a.min)} min${a.km&&/running/.test(a.type)&&gzPace(a.mov||a.min,a.km)?" · "+gzPace(a.mov||a.min,a.km)+"/km":""}</span>`).join("")}</div>`:d<T&&p.type!=="rest"&&!p.fest?`<div style="margin-top:8px">${tone("r","nicht erledigt")}</div>`:""}
  ${p.adj&&d>=T?`<button class="btn w mt10 gzswitch" data-planorig="${d}|1">${ic("repeat")}Alten Plan machen</button>`:""}${p.orig?`<button class="btn w mt10 gzswitch" data-planorig="${d}|0">${ic("repeat")}Zurück zur Anpassung</button>`:""}${umKnopf(d,p,done)}`}
 function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></div></div><div class="card">Noch keine Garmin-Daten geladen.</div>`;
  const T=TODAY(),{ph,race,rest}=gzPhase(),mon=EK.monday(T),A=C.store.acts||[];
@@ -70,9 +70,9 @@ function vTraining(){if(!C.store)return`<div class="lt"><div><h2>Training</h2></
  /* Woche: Plan gegen Ist */
  let soll=0,ist=0,kmS=0,kmI=0,minI=0;
  const wk=[0,1,2,3,4,5,6].map(k=>{const d=EK.add(mon,k),pp=planDay(d),done=planActs(d,pp).length>0||!!(pp&&pp.um&&pp.um.art==="vor");
-  if(pp&&(pp.type!=="rest"||(pp.um&&pp.um.art==="vor"))&&d<=T){soll++;if(done)ist++}if(pp&&(pp.type==="run"||pp.type==="race"||pp.type==="flex")&&pp.km)kmS+=+pp.km;
+  if(pp&&(pp.type!=="rest"||(pp.um&&pp.um.art==="vor"))&&d<=T&&(done||!pp.fest)){soll++;if(done)ist++}if(pp&&(pp.type==="run"||pp.type==="race"||pp.type==="flex")&&pp.km)kmS+=+pp.km;
   for(const a of A)if(a.date===d){if(/running/.test(a.type))kmI+=a.km||0;minI+=a.min||0}
-  return`<div class="${d===T?"t":""}">${TD_WD[k]}<b>${pp?EMOP[planArt(pp)]||"•":"·"}</b>${d<=T?(done?`<span class="mk g">${ic("check")}</span>`:pp&&pp.type!=="rest"&&d<T?`<span class="mk r">${ic("x")}</span>`:"&nbsp;"):"&nbsp;"}</div>`}).join("");
+  return`<div class="${d===T?"t":""}">${TD_WD[k]}<b>${pp?EMOP[planArt(pp)]||"•":"·"}</b>${d<=T?(done?`<span class="mk g">${ic("check")}</span>`:pp&&pp.type!=="rest"&&!pp.fest&&d<T?`<span class="mk r">${ic("x")}</span>`:"&nbsp;"):"&nbsp;"}</div>`}).join("");
  const bar=(l,v,g,u)=>`<div class="mrow"><div class="t"><span>${l}</span><span><b>${u==="km"?n1(v):n0(v)}</b>${g?" / "+(u==="km"?n0(g):n0(g)):""} ${u}</span></div><div class="bar"><i style="width:${g?Math.min(100,v/g*100):v?100:0}%;background:${g&&v>=g?"var(--g)":"var(--acc)"}"></i></div></div>`;
  o+=`<div class="card"><h2>Diese Woche<button class="btn sm" data-go="plan">Plan ›</button></h2><div class="wkp">${wk}</div>
   ${bar("Einheiten erledigt",ist,soll,"")}${bar("Laufen",kmI,kmS,"km")}<div class="cmp"><span>Trainingszeit</span><b>${gzHm(minI*60)} h</b></div></div>`;
@@ -336,7 +336,7 @@ function vStat(){const all=GZ.full||C.store;if(!all)return`<div class="lt"><div>
 const cmpTxt=(a,b,dir,f)=>`<span class="${a>=b?"up":"dn"} ${(a-b)*dir>=0?"good":"bad"}">${ic(a>=b?"up":"down")} ${f(Math.abs(a-b))}</span>`;
 const gzActsAll=()=>{const a=(GZ.full||C.store||{}).acts||[];return Array.isArray(a)?a:Object.values(a)};
 const gzKw=d=>{const t=new Date(d+"T12:00:00");t.setDate(t.getDate()+3-(t.getDay()+6)%7);const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+(w1.getDay()+6)%7)/7)};
-function gzTreue(a,b){let s=0,i=0;for(let d=a;d<=b&&d<TODAY();d=EK.add(d,1)){const p=gzPlanDay(d);if(!p||p.type==="rest")continue;s++;if(gzActsAll().some(x=>x.date===d&&planHit(p,x)))i++}
+function gzTreue(a,b){let s=0,i=0;for(let d=a;d<=b&&d<TODAY();d=EK.add(d,1)){const p=gzPlanDay(d);if(!p||p.type==="rest")continue;const ok=gzActsAll().some(x=>x.date===d&&planHit(p,x));if(p.fest&&!ok)continue;s++;if(ok)i++}
  if(!s)return"";return`<div class="mrow"><div class="t"><span>Plan-Treue</span><span><b>${i}</b> / ${s} Einheiten (${Math.round(i/s*100)} %)</span></div><div class="bar"><i style="width:${i/s*100}%;background:${i/s>=.8?"var(--g)":i/s>=.6?"var(--y)":"var(--r)"}"></i></div></div>`}
 
 document.addEventListener("click",ev=>{const t=ev.target;let x;

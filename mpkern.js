@@ -49,7 +49,7 @@ function personal(runs,today){const m=runs.filter(a=>outdoor(a)&&a.km>=41&&a.km<
  const ld=load(runs,add(m.date,-1)),eg=expo(ld.L,ld.V);return{m,ePers:best.x,eGen:eg,ref:best.e,off:clamp((best.x-eg)/2,-.03,.06)}}
 /* Plan-Tag inkl. Anpassungen (gleiche Regeln wie in der App, ohne „Alten Plan machen“) */
 function planDayOf(plan,anp){const P=(plan&&plan.days)||{},A=(anp&&anp.items)||[];
- return d=>{const p=P[d];if(!p)return null;const n={...p};A.filter(x=>x.date===d).forEach(x=>{const j=x.jetzt||{};if(j.type&&j.type!==p.type&&j.type!=="rest")return;
+ return d=>{const p=P[d];if(!p)return null;const n={...p};if(p.fest)return n;A.filter(x=>x.date===d).forEach(x=>{const j=x.jetzt||{};if(j.type&&j.type!==p.type&&j.type!=="rest")return;
   ["title","dur","km"].forEach(f=>{if(j[f]!==undefined)n[f]=j[f]});if(j.type==="rest")n.type="rest"});return n}}
 /* geplante Lauf-km eines Tages: km-Vorgabe oder Minuten / 6,5; Laufband-Finisher am Gym-Tag („+ 20 Min Laufband“) zählt mit */
 function planKm(p){if(!p||p.type==="rest")return 0;if(p.type==="run"||p.type==="race")return+(p.km_max||p.km)||(p.dur?p.dur/6.5:0);

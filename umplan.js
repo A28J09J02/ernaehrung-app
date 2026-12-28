@@ -40,7 +40,12 @@ function krank(um,tr){const E=(um&&um.ende)||{},H=((tr&&tr.krank)||[]).map(k=>({
  const A=((um&&um.krank)||[]).filter(k=>!H.some(h=>h.ab<=k.ab&&(!h.bis||h.bis>=k.ab))).map(k=>{const f=fit.filter(d=>d>=k.ab&&(!k.bis||d<=k.bis)).sort()[0];return{...k,auto:true,bis:f?add(f,-1):k.bis||null}});
  return[...H,...A].filter(k=>k.ab&&(!k.bis||k.bis>=k.ab)).sort((a,b)=>a.ab<b.ab?-1:1)}
 
-function apply(plan,anp,um,tr,heute){
+/* Feste Tage (plan.json: "fest":true, z. B. Urlaub, 28.12.2026): Die tägliche Anpassung und „Schonen“ ändern sie nicht,
+   ohne Aktivität gelten sie nicht als verpasst. Nur Jonas selbst kann sie verschieben oder sich krank melden. */
+function festeTage(plan,anp){const P=plan&&plan.days,I=anp&&anp.items;if(!P||!I||!I.some(x=>x&&P[x.date]&&P[x.date].fest))return anp;
+ return{...anp,items:I.filter(x=>!(x&&P[x.date]&&P[x.date].fest))}}
+
+function apply(plan,anp,um,tr,heute){anp=festeTage(plan,anp);
  const M=moves(um,tr),K=krank(um,tr);if(!plan||!plan.days||(!M.length&&!K.length))return{plan,anp};
  const D={...plan.days},s=stand(anp);let I=((anp&&anp.items)||[]).filter(x=>x&&x.date).map(x=>({...x}));
  const U={plan:{...plan,days:D},anp:{...(anp||{}),items:I}};
@@ -69,10 +74,10 @@ function apply(plan,anp,um,tr,heute){
    if(D[n.date].type==="rest"&&D[n.date].um)continue;I=I.filter(y=>y.date!==n.date).concat(n)}
   U.anp.items=I}
  for(const k of K){const bis=k.bis||add(heute,1);
-  for(let d=k.ab;d<=bis;d=add(d,1)){const p=D[d];if(!p||p.type==="race")continue;const t=tag(U,d);if(t.type==="rest"&&!k.auto&&!p.um&&d>heute)continue;
+  for(let d=k.ab;d<=bis;d=add(d,1)){const p=D[d];if(!p||p.type==="race"||(p.fest&&k.auto))continue;const t=tag(U,d);if(t.type==="rest"&&!k.auto&&!p.um&&d>heute)continue;
    D[d]=frei(k.auto?"😴 Schonen":"🤒 Krank, kein Training",{art:"krank",k,statt:t.type==="rest"?null:t.title});U.anp.items=I=I.filter(x=>x.date!==d)}
   /* Die ersten Tage danach leicht, solange die tägliche Prüfung noch nichts Neueres sagt */
-  if(k.bis)for(let i=1;i<=3;i++){const d=add(k.bis,i),p=D[d],t=p&&tag(U,d);if(!p||p.type==="race"||t.type==="rest"||I.some(x=>x.date===d&&zeitVon(x,s)>k.bis+"T23:59"))continue;
+  if(k.bis)for(let i=1;i<=3;i++){const d=add(k.bis,i),p=D[d],t=p&&tag(U,d);if(!p||p.type==="race"||p.fest||t.type==="rest"||I.some(x=>x.date===d&&zeitVon(x,s)>k.bis+"T23:59"))continue;
    const g=art(t)==="gym",n={...t,um:{...(p.um||{}),leicht:true}};delete n.coach;
    if(!g){n.dur=Math.min(t.dur||30,30);n.km=null;n.title=`🏃 Locker wieder rein (${n.dur} Min)`;n.desc="Ganz locker, Puls bis ca. 140, Gehpausen sind ok. Abbruch: Du fühlst dich schlapp oder der Puls ist ungewohnt hoch → nach Hause."}
    D[d]=n;U.anp.items=I=I.filter(x=>x.date!==d)}}

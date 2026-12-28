@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=d5ba0d8"></script>
+<script src="design.js?v=3f0e34f"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1282,24 +1282,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=d5ba0d8"></script>
-<script src="todos.js?v=d5ba0d8"></script>
-<script src="gesund.js?v=d5ba0d8"></script>
-<script src="einsichten.js?v=d5ba0d8"></script>
-<script src="training.js?v=d5ba0d8"></script>
-<script src="umplan.js?v=d5ba0d8"></script>
-<script src="planen.js?v=d5ba0d8"></script>
-<script src="gewichte.js?v=d5ba0d8"></script>
-<script src="lauf.js?v=d5ba0d8"></script>
-<script src="wetter.js?v=d5ba0d8"></script>
-<script src="mpkern.js?v=d5ba0d8"></script>
-<script src="prognose.js?v=d5ba0d8"></script>
-<script src="mitteilungen.js?v=d5ba0d8"></script>
-<script src="suche.js?v=d5ba0d8"></script>
-<script src="gefuehl.js?v=d5ba0d8"></script>
-<script src="erfolge.js?v=d5ba0d8"></script><script src="plus.js?v=d5ba0d8"></script>
-<script src="nav.js?v=d5ba0d8"></script>
-<script src="figur.js?v=d5ba0d8"></script>
+<script src="kern.js?v=3f0e34f"></script>
+<script src="todos.js?v=3f0e34f"></script>
+<script src="gesund.js?v=3f0e34f"></script>
+<script src="einsichten.js?v=3f0e34f"></script>
+<script src="training.js?v=3f0e34f"></script>
+<script src="umplan.js?v=3f0e34f"></script>
+<script src="planen.js?v=3f0e34f"></script>
+<script src="gewichte.js?v=3f0e34f"></script>
+<script src="lauf.js?v=3f0e34f"></script>
+<script src="wetter.js?v=3f0e34f"></script>
+<script src="mpkern.js?v=3f0e34f"></script>
+<script src="prognose.js?v=3f0e34f"></script>
+<script src="mitteilungen.js?v=3f0e34f"></script>
+<script src="suche.js?v=3f0e34f"></script>
+<script src="gefuehl.js?v=3f0e34f"></script>
+<script src="erfolge.js?v=3f0e34f"></script><script src="plus.js?v=3f0e34f"></script>
+<script src="nav.js?v=3f0e34f"></script>
+<script src="figur.js?v=3f0e34f"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1464,7 +1464,7 @@ const STTAGE=110;
 /* −10…+21 Tage vollständig; dazu 120 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
    auch für ältere Wochen, sonst würde sich der Ausgleich über −100 Tage beim Weiterrücken verschieben */
 const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-120),hi=EK.add(TODAY(),21),d={};
- for(const k in p.days)if(k>=lo&&k<=hi)d[k]=p.days[k];else if(k>=lo2&&k<lo){const x=p.days[k];d[k]={type:x.type,km:x.km,dur:x.dur,title:x.title}}return{meta:p.meta,days:d}};
+ for(const k in p.days)if(k>=lo&&k<=hi)d[k]=p.days[k];else if(k>=lo2&&k<lo){const x=p.days[k];d[k]={type:x.type,km:x.km,dur:x.dur,title:x.title,...(x.fest?{fest:true}:{})}}return{meta:p.meta,days:d}};
 /* Neuester Commit auf dem Branch (1 kleine Anfrage) */
 async function headSha(){const r=await gh(`/branches/${CFG.branch}`);if(!r.ok)return null;const j=await r.json();return j.commit&&j.commit.sha||null}
 /* Rückkehr in die App: nur neu laden, wenn sich im Repo etwas geändert hat */
@@ -2065,7 +2065,7 @@ function vPlan(){
  for(let k=0;k<14;k++){const d=EK.add(mon,k),pd=planDay(d),acts=planActs(d,pd),other=(C.store&&C.store.acts||[]).filter(a=>a.date===d&&!acts.includes(a)&&a.min>=5);
   if(k===7)o+=`<div class="sec">Nächste Woche</div>`;else if(k===0)o+=`<div class="sec">Diese Woche</div>`;
   if(!pd){o+=`<div class="card" style="padding:10px 14px;opacity:.7"><b>${ddm(d)}</b> <span class="mute s">– kein Eintrag</span></div>`;continue}
-  const done=acts.length>0,past=d<T,st=pd.type==="rest"?(done?"Aktivität am Ruhetag":""):past?(done?"erledigt":"verpasst"):d===T?(done?"erledigt":"heute"):"",
+  const done=acts.length>0,past=d<T,st=pd.type==="rest"?(done?"Aktivität am Ruhetag":""):past?(done?"erledigt":pd.fest?"":"verpasst"):d===T?(done?"erledigt":"heute"):"",
    sc=st==="erledigt"?"var(--g)":st==="verpasst"?"var(--r)":"var(--acc)";
   const title=trTitel(pd),meta=[pd.start&&pd.start+" Uhr",pd.dur&&pd.dur+" Min",pd.km&&pd.km+" km"].filter(Boolean).join(" · ");
   o+=`<div class="card" style="padding:12px 14px;${d===T?"border:2px solid var(--acc)":""}${past?";opacity:.75":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
@@ -3119,7 +3119,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="d5ba0d8";
+const APPV="3f0e34f";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;
