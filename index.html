@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: mediastream:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<script src="design.js?v=3f0e34f"></script>
+<script src="design.js?v=4f5275c"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">
 <style>
 :root{--bg:#eef2f4;--card:#fff;--ink:#122028;--mute:#5b6c75;--line:#dbe3e7;--grid:#e6ecef;--acc:#0b6e8e;--acc-bg:#dcecf2;
@@ -1282,24 +1282,24 @@ label.hlb{position:absolute!important;inset:0;z-index:1;margin:0;padding:0;curso
 <div class="scrim" id="scrim"></div><nav class="drawer" id="drawer"></nav>
 <div id="nvd"></div><div class="sheet" id="sheet"></div><div id="shb"></div>
 <div class="toast" id="toast"><span></span><button hidden></button></div>
-<script src="kern.js?v=3f0e34f"></script>
-<script src="todos.js?v=3f0e34f"></script>
-<script src="gesund.js?v=3f0e34f"></script>
-<script src="einsichten.js?v=3f0e34f"></script>
-<script src="training.js?v=3f0e34f"></script>
-<script src="umplan.js?v=3f0e34f"></script>
-<script src="planen.js?v=3f0e34f"></script>
-<script src="gewichte.js?v=3f0e34f"></script>
-<script src="lauf.js?v=3f0e34f"></script>
-<script src="wetter.js?v=3f0e34f"></script>
-<script src="mpkern.js?v=3f0e34f"></script>
-<script src="prognose.js?v=3f0e34f"></script>
-<script src="mitteilungen.js?v=3f0e34f"></script>
-<script src="suche.js?v=3f0e34f"></script>
-<script src="gefuehl.js?v=3f0e34f"></script>
-<script src="erfolge.js?v=3f0e34f"></script><script src="plus.js?v=3f0e34f"></script>
-<script src="nav.js?v=3f0e34f"></script>
-<script src="figur.js?v=3f0e34f"></script>
+<script src="kern.js?v=4f5275c"></script>
+<script src="todos.js?v=4f5275c"></script>
+<script src="gesund.js?v=4f5275c"></script>
+<script src="einsichten.js?v=4f5275c"></script>
+<script src="training.js?v=4f5275c"></script>
+<script src="umplan.js?v=4f5275c"></script>
+<script src="planen.js?v=4f5275c"></script>
+<script src="gewichte.js?v=4f5275c"></script>
+<script src="lauf.js?v=4f5275c"></script>
+<script src="wetter.js?v=4f5275c"></script>
+<script src="mpkern.js?v=4f5275c"></script>
+<script src="prognose.js?v=4f5275c"></script>
+<script src="mitteilungen.js?v=4f5275c"></script>
+<script src="suche.js?v=4f5275c"></script>
+<script src="gefuehl.js?v=4f5275c"></script>
+<script src="erfolge.js?v=4f5275c"></script><script src="plus.js?v=4f5275c"></script>
+<script src="nav.js?v=4f5275c"></script>
+<script src="figur.js?v=4f5275c"></script>
 <script>
 "use strict";
 /* ===== Speicher ===== */
@@ -1458,12 +1458,12 @@ const trimStore=(st,days)=>{const lim=EK.add(TODAY(),-days),d={},a=[];
  for(const k in st.days)if(k>=lim)d[k]=st.days[k];
  for(const k in st.acts){const x=st.acts[k];if(x.date>=lim)a.push({id:k,date:x.date,name:x.name,type:x.type,kcal:x.kcal,bmr:x.bmr,km:x.km,min:x.min,mov:x.mov,hr:x.hr,maxhr:x.maxhr,hrz:x.hrz,anaer:x.anaer,cad:x.cad,t0:x.t0,te:x.te,load:x.load,f5k:x.f5k,f10k:x.f10k})}
  return{days:d,acts:a,best:bestOf(st),synced:st.synced,fitness:st.fitness||null,hrz:st.hrz||null}};
-/* So viele Tage Garmin-Werte behält die App. Muss weiter reichen als der Ausgleich zurückrechnet (calcAus: 100 Tage), sonst fehlen alten Tagen die
+/* So viele Tage Garmin-Werte behält die App. Muss weiter reichen als der Ausgleich zurückrechnet (EK.ausVon: 100 Tage, im Phasenplan bis 160), sonst fehlen alten Tagen die
    Aktivkalorien, ihr Ziel fällt zu niedrig aus und der offene Ausgleich wächst von allein (23.12.2026, vorher 60). Gleich halten: tools/widget_daten.js */
-const STTAGE=110;
-/* −10…+21 Tage vollständig; dazu 120 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
+const STTAGE=170;
+/* −10…+21 Tage vollständig; dazu 170 Tage zurück nur Art/km/Dauer (16.12.2026): das Lauf-Extra im Tagesziel braucht den Plan
    auch für ältere Wochen, sonst würde sich der Ausgleich über −100 Tage beim Weiterrücken verschieben */
-const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-120),hi=EK.add(TODAY(),21),d={};
+const trimPlan=p=>{if(!p||!p.days)return null;const lo=EK.add(TODAY(),-10),lo2=EK.add(TODAY(),-170),hi=EK.add(TODAY(),21),d={};
  for(const k in p.days)if(k>=lo&&k<=hi)d[k]=p.days[k];else if(k>=lo2&&k<lo){const x=p.days[k];d[k]={type:x.type,km:x.km,dur:x.dur,title:x.title,...(x.fest?{fest:true}:{})}}return{meta:p.meta,days:d}};
 /* Neuester Commit auf dem Branch (1 kleine Anfrage) */
 async function headSha(){const r=await gh(`/branches/${CFG.branch}`);if(!r.ok)return null;const j=await r.json();return j.commit&&j.commit.sha||null}
@@ -1475,7 +1475,7 @@ async function refreshIfChanged(){if(navigator.onLine===false){status="offline";
 /* Laden (16.12.2026 schneller): Zwei Ordnerlisten liefern die Prüfsumme (sha) jeder Datei. Unveränderte Dateien werden gar nicht
    erst abgefragt (vorher ~30 Anfragen bei jedem Start, je Monatsdatei eine) – nur wenn keine Änderungen in der Warteschlange warten,
    weil der Zwischenstand diese schon enthält. Dateien, die es im Repo nicht gibt, werden nicht abgefragt. */
-const CV=4;/* 3: store.best (Bestwerte für Meilensteine) · 4: 110 statt 60 Tage Garmin-Werte */
+const CV=5;/* 5: 170 Tage · 3: store.best (Bestwerte für Meilensteine) · 4: 110 statt 60 Tage Garmin-Werte */
 async function loadAll(){
  if(!CFG.token)return showSetup();
  if(navigator.onLine===false){status="offline";setStatus();return}
@@ -1548,7 +1548,7 @@ const entries=d=>(C.months[d.slice(0,7)]||{})[d]||[];
 let AUSR={share:{},cheats:{},carry:{},shifts:{}};
 function calcAus(){const p=prof(),g=G(),L=[];
  /* −100…+100 Tage (10.12.2026, vorher −45…+40): der Rest-Topf reicht bis 90 Tage nach einem Überschuss */
- for(let k=-100;k<=100;k++){const d=EK.add(TODAY(),k),e=entries(d),eaten=EK.sum(e).kcal,target=EK.target(p,g,d).kcal;L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(planDay(d))})}
+ for(let d=EK.ausVon(p,TODAY()),z=EK.add(TODAY(),100);d<=z;d=EK.add(d,1)){const e=entries(d),eaten=EK.sum(e).kcal,t=EK.target(p,g,d),target=t.kcal,pd=planDay(d);L.push({d,has:e.length>0&&EK.voll(eaten,target),eaten,target,w:EK.weight(pd),cap:EK.ausCap(p,d,pd,t)})}
  /* live: der heutige Tag zählt schon jetzt als Einsparung („Stand jetzt“), wenn er unter dem Ziel liegt – das senkt den offenen Ausgleich der Folgetage */
  AUSR=EK.ausgleich(L,TODAY(),EK.ausSet(C.profil),{live:true})}
 function info(d){const e=entries(d),s=EK.sum(e),p=prof(),t0=EK.target(p,G(),d),gd=C.store&&C.store.days[d],done=d<TODAY();
@@ -1828,13 +1828,18 @@ function zielStart(pts){const pr=C.profil||{},z=pr.zielStart;if(z&&z.d&&z.w)retu
 /* einmalig speichern, sobald die Daten da sind – später ist der Starttag aus den 60 geladenen Tagen gerutscht */
 function zielStartSave(){const pr=C.profil;if(!pr||!pr.zielGewicht||!(pr.rate<0)||(pr.zielStart&&pr.zielStart.w))return;const z=zielStart(wPoints(59));
  if(z&&(z.d!==ZSTART0||wAvgAt(wPoints(59),ZSTART0)))change(P_PROF,{t:"profil",v:{...pr,zielStart:z}},true)}
-function wPlan(){const p=prof(),goal=C.profil&&C.profil.zielGewicht,rate=+p.rate;if(!goal||!(rate<0))return null;
- const pts=wPoints(59),z=zielStart(pts);if(!z)return null;const T=TODAY(),wt=waageTrend();
- const soll=d=>Math.max(goal,z.w+rate*dDiff(z.d,d)/7),last=pts.length?pts[pts.length-1]:null;
+/* Phasenplan (profil.phasen, phasenStart {d,w}, siehe Rechenkern): Soll-Linie mit dem Tempo der jeweiligen Phase, danach p.rate */
+const phOn=p=>Array.isArray(p.phasen)&&p.phasen.length>0&&p.phasenAus!==true&&!(p.adj!=null&&p.adj!=="")&&TODAY()<=p.phasen[p.phasen.length-1].bis;
+const rateAt=(p,d)=>{const f=EK.phaseAt(p,d);return f?+f.rate||0:+p.rate};
+function wPlan(){const p=prof(),goal=C.profil&&C.profil.zielGewicht;if(!goal||!(+p.rate<0))return null;
+ const ph=phOn(p)&&p.phasenStart&&p.phasenStart.d&&p.phasenStart.w?p.phasenStart:null,pts=wPoints(59),z=ph||zielStart(pts);if(!z)return null;const T=TODAY(),wt=waageTrend();
+ const memo={},soll=d=>{if(!ph)return Math.max(goal,z.w+ +p.rate*dDiff(z.d,d)/7);if(d<=z.d)return z.w;if(memo[d]!=null)return memo[d];
+  let w=z.w;for(let x=z.d;x<d;){w+=rateAt(p,x)/7;x=EK.add(x,1);memo[x]=Math.max(goal,w)}return memo[d]};
+ const rate=ph?rateAt(p,T<z.d?z.d:T)||+p.rate:+p.rate,last=pts.length?pts[pts.length-1]:null;
  const roll=d=>{const v=pts.filter(([x])=>x<=d&&dDiff(x,d)<7).map(x=>x[1]);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null};
  const now=wt?wt.now:roll(T);if(now==null)return null;
- const diff=now-soll(T),perDay=-rate/7,goalDay=EK.add(z.d,Math.ceil((z.w-goal)/perDay));
- return{z,goal,rate,soll,roll,now,diff,behindDays:Math.round(diff/perDay),goalDay,pts,last,T}}
+ const diff=now-soll(T),perDay=-rate/7,goalDay=ph?(()=>{let d=z.d;for(let k=0;k<900&&soll(d)>goal;k++)d=EK.add(d,1);return d})():EK.add(z.d,Math.ceil((z.w-goal)/perDay));
+ return{ph:ph?p.phasen:null,z,goal,rate,soll,roll,now,diff,behindDays:Math.round(diff/perDay),goalDay,pts,last,T}}
 function wChart(P){const T=P.T,x0=EK.add(T,-55),x1=EK.add(T,14),span=dDiff(x0,x1),W=340,H=130,pl=4,pr=34,pt=8,pb=18;
  const pts=P.pts.filter(([d])=>d>=x0),roll=pts.map(([d])=>[d,P.roll(d)]),sd=P.z.d>x0?P.z.d:x0;
  const ys=[...pts.map(x=>x[1]),P.soll(sd),P.soll(x1),P.now];let lo=Math.floor(Math.min(...ys)-.3),hi=Math.ceil(Math.max(...ys)+.3);if(hi-lo<3)lo=hi-3;
@@ -1843,11 +1848,12 @@ function wChart(P){const T=P.T,x0=EK.add(T,-55),x1=EK.add(T,14),span=dDiff(x0,x1
  let o=`<svg class="wch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf gegen Zieltempo">`;
  for(let v=lo;v<=hi;v++)o+=`<line x1="${pl}" x2="${W-pr}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--grid)"/><text x="${W-pr+4}" y="${f(Y(v)+3.5)}" font-size="9.5" fill="var(--mute)">${v}</text>`;
  o+=`<line x1="${f(X(T))}" x2="${f(X(T))}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
- o+=`<line x1="${f(X(sd))}" y1="${f(Y(P.soll(sd)))}" x2="${f(X(x1))}" y2="${f(Y(P.soll(x1)))}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ const sl=P.ph?Array.from({length:dDiff(sd,x1)+1},(_,k)=>EK.add(sd,k)):[sd,x1];
+ o+=`<polyline fill="none" points="${sl.map(d=>f(X(d))+","+f(Y(P.soll(d)))).join(" ")}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/>`;
  o+=pts.map(([d,v])=>`<circle cx="${f(X(d))}" cy="${f(Y(v))}" r="2.2" fill="var(--mute)" fill-opacity=".7"/>`).join("");
  if(roll.length>1)o+=`<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${roll.map(([d,v])=>f(X(d))+","+f(Y(v))).join(" ")}"/>`;
  o+=`<text x="${pl}" y="${H-4}" font-size="9.5" fill="var(--mute)">${dm(x0)}</text><text x="${f(X(T))}" y="${H-4}" font-size="9.5" fill="var(--mute)" text-anchor="middle">heute</text></svg>`;
- return o+`<div class="wleg"><span><i style="background:${col}"></i>dein Trend (7 Tage)</span><span><i class="d"></i>Zieltempo ${String(-P.rate).replace(".",",")} kg/Woche</span></div>`}
+ return o+`<div class="wleg"><span><i style="background:${col}"></i>dein Trend (7 Tage)</span><span><i class="d"></i>${P.ph?"Phasenplan":`Zieltempo ${String(-P.rate).replace(".",",")} kg/Woche`}</span></div>`}
 function wPlanLine(P){const a=Math.abs(P.diff),dd=Math.abs(P.behindDays);
  return a<.15?`<b style="color:var(--g)">Genau im Zieltempo</b> – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
   P.diff<0?`<b style="color:var(--g)">${n1(a)} kg vor dem Zieltempo</b> (≈ ${dd} Tage) – Soll heute ${n1(P.soll(P.T))} kg, dein Trend ${n1(P.now)} kg.`:
@@ -1855,7 +1861,9 @@ function wPlanLine(P){const a=Math.abs(P.diff),dd=Math.abs(P.behindDays);
 /* Gewicht: Wochen bis zum Ziel – nach Plan-Tempo und nach deinem echten Schnitt der letzten 14 Tage */
 function weightCard(){const p=prof(),w=GW(),goal=C.profil&&C.profil.zielGewicht;if(!w&&!goal)return"";
  let est="";if(goal&&w&&Math.abs(w-goal)>=0.2){const need=w-goal,dir=need>0?-1:1,fmtW=x=>x>52?"über ein Jahr":`ca. ${Math.ceil(x)} Woche${Math.ceil(x)>1?"n":""} (bis ${new Date(Date.now()+x*7*864e5).toLocaleDateString("de-DE",{day:"numeric",month:"short"})})`;
-  const lines=[];if(p.rate&&Math.sign(p.rate)===dir)lines.push(`Nach Plan (${String(Math.abs(p.rate)).replace(".",",")} kg/Woche): <b>${fmtW(Math.abs(need/p.rate))}</b>`);
+  const lines=[],pp=phOn(p)&&dir<0?wPlan():null;
+  if(pp&&pp.ph){const e=pp.ph[pp.ph.length-1].bis;lines.push(`Nach Phasenplan: <b>${n1(pp.soll(e))} kg am ${dm(e)}</b>, ${n1(goal)} kg am ${dm(pp.goalDay)}`)}
+  else if(p.rate&&Math.sign(p.rate)===dir)lines.push(`Nach Plan (${String(Math.abs(p.rate)).replace(".",",")} kg/Woche): <b>${fmtW(Math.abs(need/p.rate))}</b>`);
   let b=0,n=0;for(let k=1;k<=14;k++){const i=info(EK.add(TODAY(),-k));if(i.full&&i.gk!=null){b+=i.s.kcal-i.gk;n++}}
   if(n>=5){const kgw=b/n*7/7700;lines.push(Math.sign(kgw)===dir&&Math.abs(kgw)>0.02?`Nach deinem echten Schnitt (${b/n>0?"+":"−"}${n0(Math.abs(b/n))} kcal/Tag, ${n} Tage): <b>${fmtW(Math.abs(need/kgw))}</b>`:`Nach deinem echten Schnitt der letzten ${n} Tage geht es gerade nicht Richtung Ziel.`)}
   else lines.push(`Echter Schnitt: ab 5 erfassten Tagen mit Garmin-Werten.`);
@@ -1907,7 +1915,7 @@ function vKal(){
  ${erfCard()}
  <details class="card kfaq"><summary>So funktionieren Farben und Ausgleich${ic("chev")}</summary>
  <h3>Farben</h3><p>Grün: höchstens 10 % neben dem Kalorienziel. Orange: bis 20 %. Rot: mehr, egal ob zu viel oder zu wenig. Die kleine Zahl sind die gegessenen kcal.</p>
- <h3>Ausgleich ↺</h3><p>Isst du mehr als geplant, senkt die App dafür dein Ziel an den nächsten Tagen um höchstens 20 % und nie mehr als ${EK.AUS.CAP} kcal. Hältst du das ein, wird der Tag grün.</p><p>Schaffst du nur dein normales Ziel, wird er dunkelgrün, und der Rest rutscht nach hinten. Isst du noch weniger, sinkt der offene Ausgleich zusätzlich um bis zu ${EK.AUS.SAVE} kcal am Tag.</p>
+ <h3>Ausgleich ↺</h3><p>Isst du mehr als geplant, senkt die App dafür dein Ziel an den nächsten Tagen um höchstens 20 % und nie mehr als ${EK.AUS.CAP} kcal. Hältst du das ein, wird der Tag grün.</p>${phOn(prof())?`<p>Im Phasenplan bestimmt die Phase, wie viel insgesamt abgezogen wird. Der Ausgleich füllt nur bis dahin auf, an harten Lauftagen ist es weniger. Er verfällt bis zum Ende des Plans nicht.</p>`:""}<p>Schaffst du nur dein normales Ziel, wird er dunkelgrün, und der Rest rutscht nach hinten. Isst du noch weniger, sinkt der offene Ausgleich zusätzlich um bis zu ${EK.AUS.SAVE} kcal am Tag.</p>
  <h3>Topf</h3><p>Verplant werden immer die nächsten ${EK.AUS.MAXDAYS} Tage. Was nicht hineinpasst, wartet im Topf und rückt später nach. Nach ${EK.AUS.POT} Tagen verfällt es.</p>
  <h3>Cheat Days</h3><p>Mehrere hintereinander zählen zusammen, verteilt wird erst danach. Das Pizza-Symbol zeigt geplante Cheat Days.</p>
  <h3>Bedienung</h3><p>Tag antippen öffnet das Tagebuch, auch für die nächsten 31 Tage. Den Ausgleich schaltest du im Profil unter „Überschuss ausgleichen“ aus.${cnt.a?` Ausgeglichen in diesem Monat: ${cnt.a}.`:""}</p></details>`}
@@ -1991,6 +1999,8 @@ function vProfil(){
  <label class="f">Zielgewicht (kg, optional)</label><input class="inp" name="zielGewicht" type="text" inputmode="decimal" value="${pr.zielGewicht!=null?dz(pr.zielGewicht):""}" placeholder="z. B. 77">
  <label class="f">Alltag (ohne Sport)</label><select class="inp" name="job">${opt(EK.JOBS,p.job)}</select>
  <label class="f">Ziel-Tempo</label><select class="inp" name="rate">${EK.RATES.map(([v,l])=>`<option value="${v}" ${v===rateOf(p)?"selected":""}>${l}</option>`).join("")}</select>
+ ${(pr.phasen||[]).length&&TODAY()<=pr.phasen[pr.phasen.length-1].bis?`<div class="tg"><span>Phasenplan bis ${dm(pr.phasen[pr.phasen.length-1].bis)}<br><small class="mute">Ersetzt so lange das Ziel-Tempo.</small></span><input type="checkbox" switch name="phasenOn" ${pr.phasenAus!==true?"checked":""}></div>
+ ${pr.phasen.map(x=>`<div class="cmp"><span>${h(x.name||"Phase")}<br><small class="mute">${dm(x.ab)} bis ${dm(x.bis)}</small></span><b>${+x.rate?`${+x.rate<0?"−":"+"}${dz(Math.abs(x.rate))} kg/Woche`:"Gewicht halten"}</b></div>`).join("")}`:""}
  <label class="f">Zieltempo gilt ab (Startpunkt der Soll-Linie)</label><input class="inp" name="zielStartD" type="date" value="${(pr.zielStart&&pr.zielStart.d)||ZSTART0}">
  <label class="f">Eigene Zielanpassung in kcal (optional, ersetzt das Ziel)</label><input class="inp" name="adj" type="number" inputmode="numeric" value="${pr.adj??""}" placeholder="z. B. −300">
  <h2 style="margin-top:18px">Verbrauch & Quelle</h2>
@@ -2021,7 +2031,7 @@ const rateOf=p=>p.rate!=null?+p.rate:(()=>{const v=Math.round(EK.goalAdj({...p,r
 function saveProfil(f){const pr0=C.profil||{};
  const v=k=>f.elements[k]?f.elements[k].value.trim():"",nm=k=>v(k)===""?null:+v(k).replace(",",".").replace("−","-");
  const p={...(C.profil||{}),sex:v("sex"),age:nm("age"),height:nm("height"),weight:nm("weight"),zielGewicht:nm("zielGewicht"),job:v("job"),rate:nm("rate"),adj:nm("adj"),yazio:nm("yazio"),src:v("src"),
-  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,wasser:f.elements.wasser.checked?true:null,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
+  train:f.elements.train.checked,ausgleich:f.elements.ausgleich.checked?null:false,laufExtra:f.elements.laufExtra.checked?null:false,...(f.elements.phasenOn?{phasenAus:f.elements.phasenOn.checked?null:true}:{}),wasser:f.elements.wasser.checked?true:null,zielStart:(()=>{const d=v("zielStartD"),z=pr0.zielStart;if(!/^\d{4}-\d\d-\d\d$/.test(d)||(z&&z.d===d))return z||null;const w=wAvgAt(wPoints(59),d)||GW();return w?{d,w:Math.round(w*10)/10}:null})(),fib:nm("fib"),sugMax:nm("sugMax"),saltMax:nm("saltMax")};
  if(f.elements.fixon.checked){p.fix=f.elements.fp?{p:nm("fp"),c:nm("fc"),f:nm("ff")}:(()=>{const m=EK.macros(prof(),EK.target(prof(),G(),TODAY()).kcal);return{p:m.p,c:m.c,f:m.f}})()}
  else{p.fix=null;if(f.elements.protKg){p.protKg=nm("protKg");p.fatPct=nm("fatPct")}}
  for(const k in p)if(p[k]===null&&k!=="fix")delete p[k];
@@ -2112,9 +2122,10 @@ function renderWizard(){const sh=$("sheet");sh.classList.add("on");const r=wizCa
  ${r.weeks&&r.dirOk?`<p class="s" style="margin:8px 0 0">${ic("clock")} Ziel ${n1(r.ziel)} kg in ca. <b>${Math.ceil(r.weeks)} Wochen</b> (bis ${new Date(Date.now()+r.weeks*7*864e5).toLocaleDateString("de-DE",{day:"numeric",month:"long"})}).</p>`:r.ziel&&!r.dirOk?`<p class="s warn" style="margin:8px 0 0">Zielgewicht und Richtung passen nicht zusammen.</p>`:""}
  ${r.floored?`<p class="s warn" style="margin:6px 0 0">Das Ziel an Ruhetagen bleibt bei deinem Grundumsatz (${n0(r.b.bmr)} kcal) – darunter solltest du nicht gehen. Das Defizit beträgt deshalb ${n0(Math.abs(r.adj))} statt ${n0(Math.abs(W.rate*1100))} kcal.</p>`:""}
  ${Math.abs(W.rate)>0.5?`<p class="s warn" style="margin:6px 0 0">Mit Marathontraining ist mehr als 0,5 kg pro Woche hart: Regeneration und Leistung leiden schnell.</p>`:""}
+ ${phOn(prof())?`<p class="s warn" style="margin:6px 0 0">Übernehmen schaltet deinen Phasenplan aus. Im Profil kannst du ihn wieder einschalten.</p>`:""}
  <button class="btn p w" style="margin-top:12px" data-wapply="1">Übernehmen</button></div>
  <p class="foot">Grundlage: Garmin-Ruheverbrauch (Median der letzten 14 Tage, ohne Aktivkalorien). Deine Aktivkalorien – Schritte, Training, alles was die Uhr misst – kommen jeden Tag als Bonus dazu, sobald du sie verbrannt hast. Für künftige Tage wird nichts vorab dazugerechnet. 1 kg ≈ 7.700 kcal.</p></main>`}
-function applyWizard(){const r=wizCalc(),p={...(C.profil||{}),rate:W.rate,adj:null,src:r.src,train:true,job:W.job};if(r.ziel)p.zielGewicht=r.ziel;delete p.goal;
+function applyWizard(){const r=wizCalc(),p={...(C.profil||{}),rate:W.rate,adj:null,src:r.src,train:true,job:W.job};if(phOn(p))p.phasenAus=true;if(r.ziel)p.zielGewicht=r.ziel;delete p.goal;
  change(P_PROF,{t:"profil",v:p});closeSheet();toast(`Neues Ziel: ${n0(r.day)} kcal + Training`,3500)}
 
 /* ===== Gerichte ===== */
@@ -3119,7 +3130,7 @@ addEventListener("scroll",()=>{const v=scrollY>40;if(v!==document.body.classList
 const TIPS=LS.get("tipps",0);LS.set("tipps",TIPS+1);
 /* Neue App-Version automatisch laden: der Workflow „App veröffentlichen“ stempelt APPV und version.txt.
    Geprüft beim Start und bei jeder Rückkehr in die App; nie während ein Eingabefenster offen ist. */
-const APPV="3f0e34f";
+const APPV="4f5275c";
 async function checkUpdate(){if(APPV.startsWith("__"))return;
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(!v||v===APPV||$("sheet").classList.contains("on"))return;

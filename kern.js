@@ -54,7 +54,21 @@ const EK=(()=>{
 
  const bmr=p=>10*p.weight+6.25*p.height-5*p.age+(p.sex==="w"?-161:5);
  const pal=p=>(JOBS.find(j=>j[0]===p.job)||JOBS[0])[1];
- const goalAdj=p=>p.adj!=null&&p.adj!==""?+p.adj:p.rate!=null&&p.rate!==""?Math.round(+p.rate*1100):(GOALS.find(g=>g[0]===p.goal)||GOALS[2])[1];
+ /* Phasenplan (29.12.2026, Jonas' Wunsch): profil.phasen = [{ab,bis,rate,max,maxHart,name}, …] – in diesen Zeiträumen gilt das Tempo der Phase
+    (rate, kg/Woche) statt profil.rate. Außerhalb, mit phasenAus=true oder mit eigener Zielanpassung (adj) gilt alles wie ohne Phasen. */
+ const phaseAt=(p,date)=>date&&Array.isArray(p.phasen)&&p.phasenAus!==true&&!(p.adj!=null&&p.adj!=="")?p.phasen.find(x=>x&&x.ab<=date&&date<=x.bis)||null:null;
+ /* harter Lauftag: langer Lauf ab 14 km, Intervalle, Schwelle, Marathontempo, Test, Wettkampf */
+ const hart=pd=>!!pd&&(pd.type==="race"||(pd.type==="run"&&(+pd.km>=LX.KM||/interval|schwelle|marathon-pace|-test\b/i.test(pd.title||""))));
+ /* Höchster Ausgleich eines Tages im Phasenplan: max bzw. maxHart (harte Lauftage) ist das GESAMTE Defizit des Tages. Der Ausgleich füllt nur auf,
+    was die Zielanpassung (wegen der Untergrenze Grundumsatz) davon offen lässt, er kommt nicht obendrauf. Nie über AUS.PHCAP.
+    undefined = kein Phasenplan an diesem Tag → AUS.CAP. */
+ function ausCap(p,date,pd,t){const f=phaseAt(p,date);if(!f)return undefined;
+  return Math.max(0,Math.min(AUS.PHCAP,Math.round((+(hart(pd)?f.maxHart:f.max)||0)+Math.min(0,t.adj||0))))}
+ /* Solange ein Phasenplan läuft, verfällt der Ausgleich aus profil.phasenAusgleich {ab,bis} nicht nach 90 Tagen, sondern erst nach bis –
+    er steckt in der Rechnung fürs Zielgewicht. ausVon: erster Tag, ab dem der Ausgleich gerechnet wird (sonst 100 Tage zurück, höchstens AUS.BACK). */
+ const phPot=p=>p&&Array.isArray(p.phasen)&&p.phasenAus!==true&&!(p.adj!=null&&p.adj!=="")&&p.phasenAusgleich||null;
+ const ausVon=(p,today)=>{const z=phPot(p),a=add(today,-100),b=add(today,-AUS.BACK);return z&&z.ab<a?(z.ab>b?z.ab:b):a};
+ const goalAdj=(p,date)=>p.adj!=null&&p.adj!==""?+p.adj:phaseAt(p,date)?Math.round((+phaseAt(p,date).rate||0)*1100):p.rate!=null&&p.rate!==""?Math.round(+p.rate*1100):(GOALS.find(g=>g[0]===p.goal)||GOALS[2])[1];
  /* aktive Trainingskalorien: Aktivitäts-kcal minus darin enthaltener Grundumsatz */
  const trainKcal=(acts,date)=>(acts||[]).filter(a=>a.date===date).reduce((s,a)=>s+Math.max(0,(a.kcal||0)-(a.bmr||0)),0);
  /* geschätzte Trainingskalorien einer Plan-Einheit (für künftige Tage): Laufen ≈ 0,8 kcal je kg und km, Gym ≈ 4,5 kcal/min */
@@ -85,9 +99,9 @@ const EK=(()=>{
   p=prof(p);const b=bases(p,g);let src=p.src,base=b[src];
   if(base==null){src="formel";base=b.formel}
   const base0=base;let kx=src==="garmin"?korrAt(p,date):0;base+=kx;
-  let adj=src==="yazio"?0:goalAdj(p),floored=false;
+  let adj=src==="yazio"?0:goalAdj(p,date),floored=false;
   if(base+adj<b.bmr){adj=Math.round(b.bmr-base);floored=true}
-  if(kx)kx=Math.round(base+adj-Math.max(base0+goalAdj(p),b.bmr)); /* was nach der Untergrenze wirklich ankommt */
+  if(kx)kx=Math.round(base+adj-Math.max(base0+goalAdj(p,date),b.bmr)); /* was nach der Untergrenze wirklich ankommt */
   let tr=0;const all=src==="garmin";
   if(p.train&&g&&date<=g.today){const x=g.days&&g.days[date];tr=all?(x&&x.kcal_active!=null?Math.max(x.kcal_active,trainKcal(g.acts,date)):trainKcal(g.acts,date)):trainKcal(g.acts,date)}
   const lx=p.laufExtra===false?0:laufExtra(g&&g.plan,date);
@@ -140,7 +154,7 @@ const EK=(()=>{
     Mehrere Cheat Days hintereinander zählen als Block: Ein Cheat Day trägt selbst nie einen Ausgleich (sein Ziel wird
     nicht gesenkt) – verteilt wird erst auf die Tage NACH dem letzten Cheat Day. Cheat Day ist ein abgeschlossener Tag,
     der über seinem eigenen (ungesenkten) Ziel liegt (außerhalb ±10 %), oder ein im Profil markierter Tag (auch heute/künftig).
-    days = [{d, has, eaten, target, w}] für Vergangenheit UND Zukunft (w = Gewichtung aus dem Plan).
+    days = [{d, has, eaten, target, w, cap}] für Vergangenheit UND Zukunft (w = Gewichtung aus dem Plan, cap = eigener Tages-Deckel im Phasenplan, siehe ausCap).
     set  = ausSet(profil): {on, tage, cheat} – on=false: nichts verteilen; tage[Datum]=true/false: Ausnahme für diesen Tag;
            cheat: Menge markierter Cheat Days. Nicht verteilte Überschüsse bekommen state "off". */
  /* Vollständig eingetragen: ab 50 % des Kalorienziels des Tages. Darunter zählt der Tag wie „nicht eingetragen“
@@ -149,15 +163,15 @@ const EK=(()=>{
  function voll(eaten,target){return target>0?(+eaten||0)>=VOLL*target:(+eaten||0)>0}
  /* POT: Rest-Topf (10.12.2026, Jonas' Wunsch): Was nicht mehr in die 31 Tage passt, verfällt nicht sofort, sondern wartet im Rest-Topf –
     höchstens 90 Tage ab dem Überschuss-Tag, danach verfällt der Rest. WIN: Gutschrift-Fenster (wie bisher die 45 Tage, die die App rechnet). */
- const AUS={DAYS:3,TARGET:14,MAXDAYS:31,CAP:250,PCT:.2,MINRATE:60,SAVE:350,POT:90,WIN:45};
+ const AUS={DAYS:3,TARGET:14,MAXDAYS:31,CAP:250,PCT:.2,MINRATE:60,SAVE:350,POT:90,WIN:45,PHCAP:350,BACK:160};
  function weight(pd){if(!pd)return 1;if(pd.type==="rest")return .6;if((pd.type==="run"||pd.type==="race")&&pd.km)return Math.min(3,1+pd.km/10);
   if(pd.type==="gym")return 1.5;if(pd.type==="flex")return 1.2;return 1}
- const ausSet=p=>({on:!(p&&p.ausgleich===false),tage:(p&&p.ausTage)||{},cheat:new Set((p&&p.cheat)||[])});
+ const ausSet=p=>({on:!(p&&p.ausgleich===false),tage:(p&&p.ausTage)||{},cheat:new Set((p&&p.cheat)||[]),pot:phPot(p)});
  function ausgleich(days,today,set,opt){
   set=set||{};opt=opt||{};const on=set.on!==false,tage=set.tage||{},mark=set.cheat||new Set();
   const L=days.slice().sort((a,b)=>a.d<b.d?-1:1),idx=Object.fromEntries(L.map((x,i)=>[x.d,i])),share={},cheats={},carry={},credits={},eased={},shifts={};
   /* Rest-Topf: [[Überschuss-Tag, kcal]], ältester zuerst. c.pot = davon noch im Topf, c.potIn = je hineingelegt, c.left = verfallen (älter als 90 Tage). */
-  const pot=[];
+  const pot=[],verfall=k=>{const e=add(k,AUS.POT),z=set.pot;return z&&k>=z.ab&&k<=z.bis&&z.bis>e?z.bis:e};
   function toPot(c,k,amt){if(!(amt>10))return;c.pot=(c.pot||0)+amt;c.potIn=(c.potIn||0)+amt;const e=pot.find(z=>z[0]===k);if(e)e[1]+=amt;else{pot.push([k,amt]);pot.sort((a,b)=>a[0]<b[0]?-1:1)}}
   function potTake(k,amt){const e=pot.find(z=>z[0]===k);if(!e)return;e[1]-=amt;cheats[k].pot=Math.max(0,(cheats[k].pot||0)-amt);if(e[1]<1){cheats[k].pot=0;pot.splice(pot.indexOf(e),1)}}
   const isCheat=x=>mark.has(x.d)||(x.d<today&&x.has&&x.eaten>x.target&&ampel("kcal",x.eaten,x.target)!=="g");
@@ -183,7 +197,7 @@ const EK=(()=>{
   function place(c,k,rest,i,span0,until){const after=L.slice(i+1).filter(y=>y.target>0&&!isCheat(y)&&(!until||y.d<=until));
    for(let span=Math.max(1,span0);span<=AUS.MAXDAYS&&rest>0;span++){
     const cand=after.slice(0,span);if(!cand.length)break;
-    const room=y=>Math.max(0,Math.min(AUS.CAP,y.target*AUS.PCT)-(share[y.d]||0));
+    const room=y=>Math.max(0,Math.min(y.cap!=null?y.cap:AUS.CAP,y.target*AUS.PCT)-(share[y.d]||0));
     const W=cand.reduce((a,y)=>a+(room(y)>0?y.w||1:0),0);if(!W){continue}
     let given=0;for(const y of cand){const r0=room(y);if(r0<=0)continue;const amt=Math.min(r0,Math.round(rest*(y.w||1)/W));if(amt<=0)continue;
      share[y.d]=(share[y.d]||0)+amt;given+=amt;const ex=c.carriers.find(z=>z[0]===y.d);if(ex)ex[1]+=amt;else c.carriers.push([y.d,amt]);
@@ -209,7 +223,7 @@ const EK=(()=>{
   /* Rest-Topf leeren: nach jedem Tag i wird verteilt, was in die 31 Tage nach i noch passt (frei gewordene Tage am Ende des Zeitraums),
      höchstens bis 90 Tage nach dem Überschuss-Tag. past: Tag ist abgeschlossen – was dann älter als 90 Tage ist, verfällt (c.left). */
   function drain(i,past){if(!pot.length)return;const x=L[i];
-   for(const[k,a]of pot.slice()){const c=cheats[k],until=add(k,AUS.POT);
+   for(const[k,a]of pot.slice()){const c=cheats[k],until=verfall(k);
     if(past&&x.d>=until){potTake(k,a);c.left=(c.left||0)+a;continue}
     const rest=place(c,k,Math.round(a),i,AUS.MAXDAYS,until);if(a-rest>=1)potTake(k,a-rest)}}
   for(let i=0;i<L.length;i++){const x=L[i];if(x.d>=today)break;
@@ -255,7 +269,7 @@ const EK=(()=>{
    if(c.left>0)c.state="part";else if(c.open<1&&!((c.pot||0)>=1))c.state="full";else if(c.state==="full")c.state="run"}
   /* carry: zusammengefasst je Tag & Überschuss-Tag; Reste unter 1 kcal fallen weg */
   for(const k in carry){const m={};for(const[d,a]of carry[k])m[d]=(m[d]||0)+a;carry[k]=Object.entries(m).filter(([,a])=>a>=1);if(!(share[k]>=1)||!carry[k].length){delete carry[k];delete share[k]}}
-  return{share,cheats,carry,credits,eased,shifts,pot:pot.map(([k,a])=>[k,Math.round(a),add(k,AUS.POT)])}}
+  return{share,cheats,carry,credits,eased,shifts,pot:pot.map(([k,a])=>[k,Math.round(a),verfall(k)])}}
  /* Lebensmittel-Bewertung (eigene, einfache Punkteregel – keine Wissenschaft, nur Orientierung). Grundlage: Nährwerte je 100 g.
     Punkte: Protein-Anteil an den kcal ≥ 30 % +2, ≥ 20 % +1, < 8 % −1 · leicht (≤ 100 kcal) +1, sehr kaloriendicht (≥ 400 kcal) −1 ·
     Ballaststoffe ≥ 3 g je 100 kcal oder ≥ 6 g +1 · Zucker > 22,5 g −2, > 12,5 g −1 (Ampelgrenzen der britischen Lebensmittelbehörde FSA);
@@ -275,5 +289,5 @@ const EK=(()=>{
   return{a,pt,label:{g:"Top",y:"Okay",r:"Sparsam"}[a],why}}
  const norm=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9 ]+/g," ");
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- return{LX,runExtra,laufExtra,VOLL,voll,MEALS,NUTR,MICRO,JOBS,GOALS,RATES,SRC,PROFIL,prof,bmr,pal,goalAdj,trainKcal,planKcal,garminBase,bases,target,macros,sum,scale,ampel,dayGrade,weight,ausgleich,ausSet,AUS,bewertung,norm,uid,day,add,monday,r}
+ return{LX,runExtra,laufExtra,VOLL,voll,MEALS,NUTR,MICRO,JOBS,GOALS,RATES,SRC,PROFIL,prof,bmr,pal,goalAdj,phaseAt,hart,ausCap,ausVon,trainKcal,planKcal,garminBase,bases,target,macros,sum,scale,ampel,dayGrade,weight,ausgleich,ausSet,AUS,bewertung,norm,uid,day,add,monday,r}
 })();
