@@ -3,7 +3,7 @@
    Ehrliche Schätzung aus echten Garmin-Werten, nichts erfunden. Bausteine:
    1) Tempo-Basis: beste harte Leistung der letzten 180 Tage draußen (schnellste 5-/10-km-Abschnitte, ganze Läufe ab 5 km
       mit Ø-Puls ≥ 150, echte Marathons). Laufband zählt hier nicht (Distanz ungenau), aber als Umfang und Formsignal.
-   2) Ausdauer: T = t × (42,195 / d)^e; e 1,06 (langer Lauf ≥ 32 km, ~55 km/Woche) bis 1,15 (kaum Umfang), plus halbe
+   2) Ausdauer: T = t × (42,195 / d)^e, lange Leistungen vorher um die damalige Ausdauer bereinigt (siehe hoch()); e 1,06 (langer Lauf ≥ 32 km, ~55 km/Woche) bis 1,15 (kaum Umfang), plus halbe
       persönliche Korrektur aus dem letzten echten Marathon.
    3) Form seit der Basis-Leistung – der vorsichtigere von zwei Werten zählt:
       a) Pausen (Daniels-Tabelle, baut sich mit Wiedereinstieg ab) × Gewicht (0,75 % Zeit je 1 % Körpergewicht),
@@ -69,6 +69,9 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
  const E=efforts(runs,add(today,-180),today);if(!E.length)return null;
  const meta=(plan&&plan.meta)||{},race=meta.race&&meta.race.date||null,goal=(()=>{const m=/(\d+):(\d{2})/.exec(meta.race&&meta.race.goal||"");return m?+m[1]*3600+ +m[2]*60:null})();
  const P=personal(runs,today),ld=load(runs,today),eNow=expo(ld.L,ld.V)+P.off;
+ /* Hochrechnung (01.01.2027): erst mit der Ausdauer von DAMALS auf 5 km zurück, dann mit Exponent ex auf den Marathon. Für 5 km ist das die
+    alte Formel. Vorher blieb ein alter Marathon als Basis unverändert, auch wenn die Ausdauer seitdem weg ist, und war dann zu schnell. */
+ const hoch=(x,ex)=>{if(x.e0==null){const l=load(runs,add(x.date,-1));x.e0=expo(l.L,l.V)+P.off}return x.t*Math.pow(5/x.d,x.e0)*Math.pow(M/5,ex)};
  /* Gewicht (Mittel ±7 Tage) */
  const W=Object.entries(days).filter(([,v])=>v&&v.weight>0).map(([d,v])=>({d,v:v.weight}));
  const wAt=d=>{const v=W.filter(x=>Math.abs(di(x.d)-di(d))<=7).map(x=>x.v);if(v.length)return avg(v);const n=near(W,d,30);return n?n.v:null};
@@ -86,7 +89,7 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
  const rec={sl,hv,hlo,rh,rb,flags,f:1+.01*flags.length};
  /* heute */
  let now=null;E.forEach(e=>{const G=gaps(runs,e.date,today),dan=G.reduce((x,g)=>x*(1+g.rest),1),wf=wF(e.date),vv=v2F(e.date),a=dan*wf,f=vv&&vv.f>a?vv.f:a;
-  const t=e.t*Math.pow(M/e.d,eNow)*f*rec.f;if(!now||t<now.t)now={t,e,G,dan,wf,vv,f,src:vv&&vv.f>a?"vo2":"pause",wRef:wAt(e.date)}});
+  const t=hoch(e,eNow)*f*rec.f;if(!now||t<now.t)now={t,e,G,dan,wf,vv,f,src:vv&&vv.f>a?"vo2":"pause",wRef:wAt(e.date)}});
  /* Trainingsquote: gelaufene km (auch Laufband) gegen geplante km der letzten 4 Wochen */
  const pd=planDayOf(plan,anp);let kmP=0,kmI=0;for(let k=1;k<=28;k++){const d=add(today,-k);kmP+=planKm(pd(d));kmI+=runs.filter(a=>a.date===d).reduce((s,a)=>s+(a.km||0),0)}
  const q=kmP>5?clamp(kmI/kmP):null;
@@ -99,11 +102,11 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
   /* Aufbau-Grenze (23.12.2026): Der Peak muss vom heutigen Stand aus erreichbar sein – je Aufbauwoche höchstens +2,5 km beim langen Lauf
      und +3 km im Wochenumfang, jede 4. Woche ist Entlastung. Sonst steigt die Prognose, nur weil der Plan gekürzt wurde. */
   const bw=Math.max(0,(di(taper||add(race,-14))-di(today))/7*.75);
-  const sc=(qv,w=wNow)=>{const L=Math.min(pl.L*Math.min(1,.4+.6*qv),ld.L+BAU_L*bw*qv),V=Math.min(pl.V*qv,ld.V+BAU_V*bw*qv),e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=x.t*Math.pow(M/x.d,e)*wF(x.date,w);if(!b||t<b.t)b={t,e:x}});
+  const sc=(qv,w=wNow)=>{const L=Math.min(pl.L*Math.min(1,.4+.6*qv),ld.L+BAU_L*bw*qv),V=Math.min(pl.V*qv,ld.V+BAU_V*bw*qv),e=expo(L,V)+P.off;let b=null;E.forEach(x=>{const t=hoch(x,e)*wF(x.date,w);if(!b||t<b.t)b={t,e:x}});
    const pr=s=>Phi(Math.log(s/b.t)/sd);return{q:qv,L,V,e,t:b.t,ref:b.e,p4:goal?pr(goal):null,p415:pr(4.25*3600),p430:pr(4.5*3600)}};
   day={race,weeks,sd,goal,pl,full:sc(1),half:sc(.5),cur:q!=null?sc(Math.max(q,.05)):null};
   /* Was einfließt (23.12.2026): Renntag-Zeit in Schritte zerlegt; die Summe ergibt genau die Prognose */
-  { const S=day.cur||day.full,x=S.ref,p=ex=>x.t*Math.pow(M/x.d,ex),a=p(1.06),b=p(expo(S.L,1e3)),c=p(expo(S.L,S.V)),d=p(S.e);
+  { const S=day.cur||day.full,x=S.ref,p=ex=>hoch(x,ex),a=p(1.06),b=p(expo(S.L,1e3)),c=p(expo(S.L,S.V)),d=p(S.e);
    day.teile={tempo:a,lang:b-a,umfang:c-b,eigen:d-c,gewicht:S.t-d,wRef:wAt(x.date)};
    /* Hebel: je eine Sache ändern, Rest bleibt; Minuten gegenüber der jetzigen Prognose */
    const q2=Math.min(1,S.q+.25),kg=wNow?3:0;day.hebel={q:S.q,q2,mehr:S.t-sc(q2).t,kg,leichter:kg?S.t-sc(S.q,wNow-kg).t:0,beides:kg?S.t-sc(q2,wNow-kg).t:0}}
@@ -123,7 +126,7 @@ function calc(o){const{acts,days={},plan,anp,today}=o;
  const dr=runs.filter(a=>outdoor(a)&&a.km>=12&&a.sp&&a.date>add(today,-365)).map(drift).filter(Boolean);
  const pd2=dr.length?dr[dr.length-1]:null,pdRecent=pd2&&pd2.date>add(today,-60)?pd2:null;
  const dE=pdRecent?(pdRecent.dec>.1?.04:pdRecent.dec>.05?.02:pdRecent.dec<.03?-.01:0):0;
- if(dE&&now){now.t*=Math.pow(M/now.e.d,dE);now.dE=dE}
+ if(dE&&now){now.t*=Math.pow(M/5,dE);now.dE=dE}
  /* Konstanz: Wochen in Folge (vor dieser) mit ≥ 70 % der geplanten Lauf-km */
  const mon=d=>add(d,-((new Date(d+"T12:00:00Z").getUTCDay()+6)%7)),wk0=mon(today);let streak=0;
  for(let w=1;w<=26;w++){const m=add(wk0,-7*w);let p=0,i=0;for(let k=0;k<7;k++){const d=add(m,k);p+=planKm(pd(d));i+=runs.filter(a=>a.date===d).reduce((s,a)=>s+(a.km||0),0)}if(p<3)continue;if(i>=.7*p)streak++;else break}
